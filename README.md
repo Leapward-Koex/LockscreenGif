@@ -12,17 +12,17 @@
 ## Demos
 
 <table align="left">
-  <tr><th width="500">Video file input demo</th></tr>
+  <tr><th width="720">Video file input demo</th></tr>
   <tr>
-    <td width="500">
+    <td width="720">
       <video controls width="100%" src="https://github.com/user-attachments/assets/c0a92d7f-977e-4e26-9f02-4ba1aab49b82"></video>
     </td>
   </tr>
 </table>
 <table align="left">
-  <tr><th width="500">GIF file input demo</th></tr>
+  <tr><th width="720">GIF file input demo</th></tr>
   <tr>
-    <td width="500">
+    <td width="720">
       <video controls width="100%" src="https://github.com/user-attachments/assets/f88d6dac-55b6-412e-8341-e46a92b6b9a1"></video>
     </td>
   </tr>
