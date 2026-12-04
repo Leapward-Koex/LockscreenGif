@@ -6,9 +6,7 @@ Open **Windows Settings → Personalization → Lock screen**. Choose **Picture*
 
 ## Why is my lock screen showing a still image?
 
-1. Open **Prerequisites** in the app. If it offers **Disable Windows feature**, select it and approve the administrator prompt. This changes a Windows setting for the whole PC. If the app offers **Reboot**, save your work before restarting.
-2. In **Windows Settings → Accessibility → Visual effects**, check that **Animation effects** is on.
-3. If you already applied the GIF, press **Win+L** and watch the clock screen for a few seconds. Dismiss the clock and check the sign-in screen too. If you still see the old picture, return to the app, preview your GIF, and select **Set lock screen** again.
+Open **Prerequisites** in the app. If it offers **Disable Windows feature**, select it and approve the administrator prompt. This changes a Windows setting for the whole PC. If the app offers **Reboot**, save your work before restarting.
 
 ## How do I remove the animation?
 
