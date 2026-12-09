@@ -41,29 +41,30 @@
             </Setter>
         </Style>
     </UserControl.Resources>
-    <Grid x:Name="Root" Height="108" SizeChanged="Root_SizeChanged">
-        <Grid x:Name="Filmstrip" Margin="32,32,32,12" Background="Black" IsHitTestVisible="False" />
-        <StackPanel x:Name="ThumbnailLoadingPanel" Margin="32,32,32,12" Orientation="Horizontal" Spacing="8"
-                    HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed">
+    <Grid x:Name="Root" MinHeight="108" FlowDirection="LeftToRight" SizeChanged="Root_SizeChanged">
+        <Grid x:Name="Filmstrip" Margin="32,32,32,12" Background="Black" IsHitTestVisible="False" VerticalAlignment="Top" Height="64" />
+        <Grid x:Name="ThumbnailLoadingPanel" Margin="32,32,32,12" ColumnSpacing="8"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed" Background="Black">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
             <ProgressRing x:Name="ThumbnailLoadingRing" Width="18" Height="18" MinWidth="18" MinHeight="18"
-                          Foreground="White" IsActive="False" AutomationProperties.Name="Loading timeline thumbnails" />
-            <TextBlock Text="Loading thumbnails…" Foreground="White" FontSize="12" VerticalAlignment="Center" />
-        </StackPanel>
+                          Foreground="White" IsActive="False" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_ThumbnailsName}" />
+            <TextBlock Grid.Column="1" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_Thumbnails}" Foreground="White" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </Grid>
         <Canvas x:Name="Track" Background="Transparent" PointerPressed="Track_PointerPressed">
             <Border x:Name="LeftShade" Canvas.Top="32" Height="64" Background="#B0000000" IsHitTestVisible="False" />
             <Border x:Name="RightShade" Canvas.Top="32" Height="64" Background="#B0000000" IsHitTestVisible="False" />
             <Border x:Name="Selection" Canvas.Top="32" Height="64" BorderThickness="2" CornerRadius="6"
                     BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" IsHitTestVisible="False" />
             <local:FrameHandle x:Name="StartHandle" Canvas.Top="32" Style="{StaticResource StartHandleStyle}"
-                               AutomationProperties.Name="Clip start frame" ToolTipService.ToolTip="Start: drag or use arrow keys to move one frame" />
+                               AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_StartHandle}" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_StartTip}" />
             <local:FrameHandle x:Name="EndHandle" FrameNumberOffset="0" Canvas.Top="32" Style="{StaticResource EndHandleStyle}"
-                               AutomationProperties.Name="Clip end frame" ToolTipService.ToolTip="End: drag or use arrow keys to move one frame" />
+                               AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_EndHandle}" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_EndTip}" />
             <Border x:Name="PlayheadShadow" Canvas.Top="31" Height="65" Width="4"
                     Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" IsHitTestVisible="False" />
             <Border x:Name="PlayheadLine" Canvas.Top="31" Height="65" Width="2"
                     Background="{ThemeResource TextFillColorPrimaryBrush}" IsHitTestVisible="False" />
             <local:FrameHandle x:Name="PlayheadHandle" Width="32" Height="32" IsTabStop="True" UseSystemFocusVisuals="True"
-                               AutomationProperties.Name="Preview frame" ToolTipService.ToolTip="Preview: drag or use arrow keys to step frames">
+                               AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_Playhead}" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=VideoTimelineUI_PlayheadTip}">
                 <local:FrameHandle.Template>
                     <ControlTemplate TargetType="local:FrameHandle">
                         <Grid Background="Transparent">

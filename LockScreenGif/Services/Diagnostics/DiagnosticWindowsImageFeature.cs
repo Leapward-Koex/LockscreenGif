@@ -24,7 +24,23 @@ internal static class DiagnosticWindowsImageFeature
                     + ". Applying the GIF only read this configuration; it did not change the feature. "
                     + OverrideDescription(state)
                     + " Configuration readback does not prove visible animation; observe the lock and sign-in screens separately.";
-            yield return new(title, detail, known && state!.RuntimeState == 2 ? "Warning" : "Info", "Configuration evidence");
+            var titleKey =
+                !known ? "Diag_FeatureUnknown"
+                : state!.RuntimeState == 1 ? "Diag_FeatureDisabled"
+                : "Diag_FeatureEnabled";
+            yield return new(title, detail, known && state!.RuntimeState == 2 ? "Warning" : "Info", "Configuration evidence")
+            {
+                Presentation = state is null
+                    ? new(titleKey, "Diag_FeatureNoSnapshot")
+                    : new(
+                        titleKey,
+                        new DiagnosticMessage(
+                            "Diag_FeatureSnapshot",
+                            state.FeatureId.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                        ),
+                        new DiagnosticMessage(OverrideDiffers(state) ? "Diag_OverrideDifferent" : "Diag_OverrideSeparate")
+                    ),
+            };
         }
 
         if (
@@ -38,7 +54,10 @@ internal static class DiagnosticWindowsImageFeature
                 "The baseline recorded Animation effects off. The feature workaround was demonstrated with this setting on; disabled effects can still prevent animation. Enable Animation effects in Windows Settings > Accessibility > Visual effects and repeat the test.",
                 "Warning",
                 "Configuration evidence"
-            );
+            )
+            {
+                Presentation = new("Diag_EffectsTitle", "Diag_EffectsDetail"),
+            };
         }
     }
 
@@ -115,11 +134,14 @@ internal static class DiagnosticWindowsImageFeature
     private static string Describe(WindowsImageFeatureState? state) =>
         state is null ? "Not recorded." : WindowsImageFeature.Describe(state);
 
-    private static string OverrideDescription(WindowsImageFeatureState state) =>
+    private static bool OverrideDiffers(WindowsImageFeatureState state) =>
         state.OverrideExists == true
         && state.OverrideError is null
         && state.OverrideState is 1 or 2
-        && state.OverrideState != state.RuntimeState
+        && state.OverrideState != state.RuntimeState;
+
+    private static string OverrideDescription(WindowsImageFeatureState state) =>
+        OverrideDiffers(state)
             ? "The stored override differs from the caller runtime state; this snapshot alone does not identify which action wrote it."
             : "The stored override is separate configuration evidence; it does not establish that a feature change occurred during this test.";
 }

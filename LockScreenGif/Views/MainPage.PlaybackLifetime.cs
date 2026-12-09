@@ -1,3 +1,4 @@
+using LockscreenGif.Localization;
 using Microsoft.UI.Xaml;
 
 namespace LockscreenGif.Views;
@@ -66,7 +67,7 @@ public sealed partial class MainPage
 
     private void UpdatePlaybackButtons()
     {
-        PlaySelectionButton.Content = _playing ? "Pause" : "Play";
+        PlaySelectionButton.Content = _playing ? Loc.Get("Main_Pause") : Loc.Get("Main_Play");
         PlaySelectionButton.IsEnabled = VideoPreview.MediaPlayer is not null;
         SelectionStartButton.IsEnabled = !_playing;
         SelectionEndButton.IsEnabled = !_playing;

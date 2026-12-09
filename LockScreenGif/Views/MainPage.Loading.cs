@@ -1,3 +1,4 @@
+using LockscreenGif.Localization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Input;
 using Windows.Media.Core;
@@ -10,14 +11,41 @@ namespace LockscreenGif.Views;
 public sealed partial class MainPage
 {
     private bool _isVideoLoading;
+    private (string Key, int? Count) _videoLoadStatus;
+    private int _loadingFrame;
+
+    private void SetVideoLoadStatus(string key, int? count = null)
+    {
+        _videoLoadStatus = (key, count);
+        VideoLoadStatus.Text = count switch
+        {
+            null => Loc.Get(key),
+            int total when key == "Main_VideoOpening" => Loc.Plural("Main_VideoOpening", total),
+            int found => Loc.Get(key, found.ToString("N0")),
+        };
+    }
+
+    private void RefreshLoadingText()
+    {
+        if (_isVideoLoading)
+        {
+            SetVideoLoadStatus(_videoLoadStatus.Key, _videoLoadStatus.Count);
+            CancelVideoLoadButton.Content = CancelVideoLoadButton.IsEnabled ? Loc.Get("Main_VideoCancel") : Loc.Get("Main_VideoCancelling");
+            RefreshVideoPercentage();
+        }
+        if (PreviewLoadingRing.IsActive)
+        {
+            PreviewLoadingText.Text = Loc.Get("Main_LoadingFrame", _loadingFrame.ToString("N0"));
+        }
+    }
 
     private void BeginVideoLoading(string fileName)
     {
         _isVideoLoading = true;
         PageContent.IsEnabled = false;
-        VideoLoadFileName.Text = fileName;
-        VideoLoadStatus.Text = "Reading video details…";
-        CancelVideoLoadButton.Content = "Cancel";
+        VideoLoadFileName.Text = Loc.Isolate(fileName);
+        SetVideoLoadStatus("Main_VideoReading");
+        CancelVideoLoadButton.Content = Loc.Get("Main_VideoCancel");
         CancelVideoLoadButton.IsEnabled = true;
         VideoLoadPanel.Visibility = Visibility.Visible;
         UpdateVideoLoadProgress(null);
@@ -45,7 +73,14 @@ public sealed partial class MainPage
         VideoLoadProgress.IsIndeterminate = !known;
         VideoLoadProgress.Value = known ? Math.Clamp(fraction!.Value * 100, 0, 100) : 0;
         VideoLoadPercentage.Visibility = known ? Visibility.Visible : Visibility.Collapsed;
-        VideoLoadPercentage.Text = known ? $"Frame loading: about {Math.Floor(VideoLoadProgress.Value):0}%" : string.Empty;
+        RefreshVideoPercentage();
+    }
+
+    private void RefreshVideoPercentage()
+    {
+        VideoLoadPercentage.Text = VideoLoadProgress.IsIndeterminate
+            ? string.Empty
+            : Loc.Get("Main_VideoPercentage", (Math.Floor(VideoLoadProgress.Value) / 100).ToString("P0"));
     }
 
     private async void CancelVideoLoad_Click(object sender, RoutedEventArgs e) => await CancelVideoLoadingAsync();
@@ -69,8 +104,8 @@ public sealed partial class MainPage
         }
 
         CancelVideoLoadButton.IsEnabled = false;
-        CancelVideoLoadButton.Content = "Cancelling…";
-        VideoLoadStatus.Text = "Stopping frame loading…";
+        CancelVideoLoadButton.Content = Loc.Get("Main_VideoCancelling");
+        SetVideoLoadStatus("Main_VideoStopping");
         UpdateVideoLoadProgress(null);
         // Process cancellation callbacks must not delay rendering the cancelling state.
         await source.CancelAsync();
@@ -82,7 +117,8 @@ public sealed partial class MainPage
         PreviewLoadingPanel.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
         if (loading)
         {
-            PreviewLoadingText.Text = $"Loading frame {frame + 1:N0}…";
+            _loadingFrame = frame + 1;
+            PreviewLoadingText.Text = Loc.Get("Main_LoadingFrame", _loadingFrame.ToString("N0"));
         }
     }
 

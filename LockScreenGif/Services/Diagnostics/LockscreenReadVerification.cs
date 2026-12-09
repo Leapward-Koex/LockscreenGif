@@ -9,15 +9,14 @@ internal static class LockscreenReadVerification
     {
         if (HasConfirmedRead(session, sessionId))
         {
-            return new(true, true, "Lock-screen read confirmed", "LogonUI read the copied GIF after it was applied.");
+            return new(true, LockscreenReadOutcome.Observed);
         }
 
-        var message =
-            timedOut ? "Monitoring reached its time limit without confirming a LogonUI read. The GIF was applied."
-            : session.ProcessTrace.State != "Completed" || session.ProcessTrace.HasCollectionGaps
-                ? "File monitoring was incomplete, so a LogonUI read could not be confirmed. The GIF was applied."
-            : "No LogonUI read was captured. Windows may have reused a cached image. The GIF was applied.";
-        return new(false, true, "Lock-screen read not confirmed", message);
+        var outcome =
+            timedOut ? LockscreenReadOutcome.TimedOut
+            : session.ProcessTrace.State != "Completed" || session.ProcessTrace.HasCollectionGaps ? LockscreenReadOutcome.IncompleteTrace
+            : LockscreenReadOutcome.NoReadObserved;
+        return new(true, outcome);
     }
 
     internal static bool HasConfirmedRead(DiagnosticSession session, int sessionId)

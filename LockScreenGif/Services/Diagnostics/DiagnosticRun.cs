@@ -89,7 +89,7 @@ internal sealed class DiagnosticRun
         string? referenceDirectory = null;
         try
         {
-            Recorder.Phase("Preparing");
+            Recorder.Phase(DiagnosticPhase.Preparing);
             Recorder.Update(s => s.MonitoringComplete = _windows.IsRegistered && _windows.PowerNotificationsAvailable);
             if (!_windows.IsRegistered)
             {
@@ -132,7 +132,7 @@ internal sealed class DiagnosticRun
             await _trace.StartAsync(new(_lockscreen.CacheDirectory, original), _stop.Token);
             _cache.Start();
             await CaptureAsync("Baseline", true);
-            Recorder.Phase("Applying");
+            Recorder.Phase(DiagnosticPhase.Applying);
             var result = await _lockscreen.ApplyAsync(
                 original,
                 session.UseWindowsApi,
@@ -151,11 +151,11 @@ internal sealed class DiagnosticRun
             if (!result.Success)
             {
                 Recorder.Update(s => s.Error = result.Error ?? "Not every destination was verified.");
-                await FinishAsync(result.Cancelled ? "Cancelled" : "Results");
+                await FinishAsync(result.Cancelled ? DiagnosticPhase.Cancelled : DiagnosticPhase.Results);
                 return;
             }
             _ready = true;
-            Recorder.Phase("Waiting for lock");
+            Recorder.Phase(DiagnosticPhase.WaitingForLock);
             Recorder.Add(
                 "Instructions",
                 "Check whether the GIF animates, then unlock when you're ready. Monitoring continues for up to five minutes."
@@ -170,7 +170,7 @@ internal sealed class DiagnosticRun
         {
             ReportError(ex);
             Recorder.Update(s => s.Error = $"{ex.GetType().Name} (0x{ex.HResult:X8}): {ex.Message}");
-            await FinishAsync("Results");
+            await FinishAsync(DiagnosticPhase.Results);
         }
         finally
         {
@@ -207,7 +207,7 @@ internal sealed class DiagnosticRun
             Recorder.Update(s =>
             {
                 s.LockObserved = true;
-                s.Phase = "Locked";
+                s.Phase = DiagnosticPhase.Locked;
             });
         }
         else if (name == "SessionUnlock" && _ready && Recorder.Snapshot(includeTraceDetails: false).LockObserved)
@@ -215,7 +215,7 @@ internal sealed class DiagnosticRun
             Recorder.Update(s =>
             {
                 s.UnlockObserved = true;
-                s.Phase = "Collecting final evidence";
+                s.Phase = DiagnosticPhase.Collecting;
             });
         }
         else if (name is "SystemSuspend" or "ConsoleDisconnected" or "RemoteDisconnected")
@@ -235,14 +235,14 @@ internal sealed class DiagnosticRun
                 _stop.Token.ThrowIfCancellationRequested();
                 if (_elapsed.Elapsed >= TimeSpan.FromMinutes(5))
                 {
-                    await FinishAsync("Timed out");
+                    await FinishAsync(DiagnosticPhase.TimedOut);
                     return;
                 }
                 if (Recorder.Snapshot(includeTraceDetails: false).UnlockObserved)
                 {
                     await Task.Delay(TimeSpan.FromSeconds(3), _stop.Token);
                     await CaptureAsync("AfterUnlock", true);
-                    await FinishAsync("Results");
+                    await FinishAsync(DiagnosticPhase.Results);
                     return;
                 }
                 var reason = "Reconciliation";
@@ -278,7 +278,7 @@ internal sealed class DiagnosticRun
                 s.MonitoringComplete = false;
                 s.Error = $"Monitoring failed: {ex.GetType().Name}: {ex.Message}";
             });
-            await FinishAsync("Interrupted");
+            await FinishAsync(DiagnosticPhase.Interrupted);
         }
     }
 
@@ -323,9 +323,9 @@ internal sealed class DiagnosticRun
     }
 
     private string CancellationPhase =>
-        _interruptionReason is not null ? "Interrupted"
-        : _elapsed.Elapsed >= _limit ? "Timed out"
-        : "Cancelled";
+        _interruptionReason is not null ? DiagnosticPhase.Interrupted
+        : _elapsed.Elapsed >= _limit ? DiagnosticPhase.TimedOut
+        : DiagnosticPhase.Cancelled;
 
     public async Task StopAsync(string? interruptionReason = null)
     {
@@ -372,7 +372,7 @@ internal sealed class DiagnosticRun
         {
             s.Error = message;
             s.MonitoringComplete = false;
-            s.Phase = "Interrupted";
+            s.Phase = DiagnosticPhase.Interrupted;
         });
         _ = StopAsync(message);
     }
@@ -413,7 +413,7 @@ internal sealed class DiagnosticRun
         }
         if (_interruptionReason is not null)
         {
-            phase = "Interrupted";
+            phase = DiagnosticPhase.Interrupted;
         }
 
         Recorder.Update(s =>

@@ -12,10 +12,10 @@
     <ROW Property="ARPURLINFOABOUT" Value="https://github.com/Leapward-Koex/LockscreenGif"/>
     <ROW Property="CTRLS" Value="2"/>
     <ROW Property="Manufacturer" Value="Leapward-Koex"/>
-    <ROW Property="ProductCode" Value="1033:{D7A1CECE-E9A0-4E7C-8388-12C706F4AAA5} " Type="16"/>
+    <ROW Property="ProductCode" Value="1033:{8C4DB37A-7B1F-4D63-8B75-9D35FE19A2B0} " Type="16"/>
     <ROW Property="ProductLanguage" Value="1033"/>
     <ROW Property="ProductName" Value="Lockscreen Gif"/>
-    <ROW Property="ProductVersion" Value="1.0.0" Options="32"/>
+    <ROW Property="ProductVersion" Value="3.1.0" Options="32"/>
     <ROW Property="RUNAPPLICATION" Value="1" Type="4"/>
     <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND;LOCKSCREENGIF_WINDOWS_BUILD"/>
     <ROW Property="UpgradeCode" Value="{7220BFE6-1277-492D-8552-B88B8303F6DE}"/>

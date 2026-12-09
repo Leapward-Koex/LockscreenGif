@@ -1,5 +1,15 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- Applies to string-valued control content, including labels set in code. -->
+    <DataTemplate x:Key="WrappingLabelTemplate">
+        <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+    </DataTemplate>
+
+    <!-- The WinUI switch measures its state in an Auto column. Allow long states to grow vertically. -->
+    <DataTemplate x:Key="WrappingSwitchStateTemplate">
+        <TextBlock MaxWidth="240" Text="{Binding}" TextWrapping="Wrap" />
+    </DataTemplate>
+
     <Style x:Key="PageTitleStyle" TargetType="TextBlock">
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontWeight" Value="SemiLight" />

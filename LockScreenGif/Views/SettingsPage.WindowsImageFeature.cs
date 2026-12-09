@@ -1,5 +1,6 @@
 using System.Globalization;
 using LockscreenGif.Contracts.Services;
+using LockscreenGif.Localization;
 using LockscreenGif.Privileged;
 using LockscreenGif.Services.Diagnostics;
 using LockscreenGif.Services.Lockscreen;
@@ -14,6 +15,9 @@ public sealed partial class SettingsPage
     private bool _loaded;
     private bool _refreshing;
     private ContentDialog? _featureIdDialog;
+    private uint _pendingFeatureId;
+    private WindowsImageFeatureState? _featureState;
+    private bool _featureReadFailed;
     private Microsoft.UI.Dispatching.DispatcherQueueTimer? _refreshTimer;
 
     private void InitializeWindowsImageFeatureSettings()
@@ -22,7 +26,7 @@ public sealed partial class SettingsPage
         {
             _loaded = true;
             FeatureIdInput.Text = WindowsImageFeatureSettings.Current.FeatureId.ToString(CultureInfo.InvariantCulture);
-            DefaultFeatureIdText.Text = $"Default ID: {WindowsImageFeature.DefaultFeatureId}.";
+            RefreshFeatureText();
             UpdatePreferenceControls();
             _refreshTimer ??= DispatcherQueue.CreateTimer();
             _refreshTimer.Interval = TimeSpan.FromSeconds(5);
@@ -70,11 +74,9 @@ public sealed partial class SettingsPage
             {
                 return;
             }
-            var known = state.QueryStatus == 0 && state.QueryError is null;
-            FeatureStateText.Text =
-                known && state.RuntimeState == 2 ? $"Feature {state.FeatureId}: Enabled."
-                : known && state.RuntimeState == 1 ? $"Feature {state.FeatureId}: Disabled."
-                : $"The state of feature {state.FeatureId} could not be read. Check the ID or run a diagnostic test for details.";
+            _featureState = state;
+            _featureReadFailed = false;
+            RefreshFeatureText();
             EnableWindowsImageFeatureButton.IsEnabled =
                 !IsOperationBusy && WindowsImageFeature.Evaluate(state, enabled: true).Outcome == "NeedsChange";
             UpdatePreferenceControls();
@@ -84,7 +86,9 @@ public sealed partial class SettingsPage
             Logger.Error("Windows feature settings inspection failed", ex);
             if (_loaded)
             {
-                FeatureStateText.Text = "The current Windows feature state could not be read. Run a diagnostic test for details.";
+                _featureState = null;
+                _featureReadFailed = true;
+                RefreshFeatureText();
                 EnableWindowsImageFeatureButton.IsEnabled = false;
                 UpdatePreferenceControls();
             }
@@ -92,6 +96,35 @@ public sealed partial class SettingsPage
         finally
         {
             _refreshing = false;
+        }
+    }
+
+    private static string FormatFeatureId(uint id) => Loc.Isolate(id.ToString(CultureInfo.InvariantCulture));
+
+    private void RefreshFeatureText()
+    {
+        DefaultFeatureIdText.Text = Loc.Get("Settings_FeatureDefault", FormatFeatureId(WindowsImageFeature.DefaultFeatureId));
+        FeatureStateText.Text = _featureState switch
+        {
+            null when _featureReadFailed => Loc.Get("Settings_FeatureReadFailed"),
+            null => Loc.Get("Settings_FeatureReading"),
+            { QueryStatus: 0, QueryError: null, RuntimeState: 2 } state => Loc.Get(
+                "Settings_FeatureEnabled",
+                FormatFeatureId(state.FeatureId)
+            ),
+            { QueryStatus: 0, QueryError: null, RuntimeState: 1 } state => Loc.Get(
+                "Settings_FeatureDisabled",
+                FormatFeatureId(state.FeatureId)
+            ),
+            var state => Loc.Get("Settings_FeatureUnreadable", FormatFeatureId(state.FeatureId)),
+        };
+        if (_featureIdDialog is { Content: TextBlock body } dialog)
+        {
+            dialog.FlowDirection = Loc.Current.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            dialog.Title = Loc.Get("Settings_FeatureIdConfirm");
+            body.Text = Loc.Get("Settings_FeatureIdRisk", FormatFeatureId(_pendingFeatureId));
+            dialog.PrimaryButtonText = Loc.Get("Settings_FeatureIdConfirmSave");
+            dialog.CloseButtonText = Loc.Get("Settings_FeatureIdCancel");
         }
     }
 
@@ -122,10 +155,10 @@ public sealed partial class SettingsPage
         if (IsOperationBusy)
         {
             DiagnosticsActionLog.Record(action, "Blocked", "Another apply, Windows feature action, or diagnostic test is running.");
-            ShowFeatureIdStatus(
-                "Wait for the current operation",
-                "Finish applying or stop the diagnostic test before changing the feature ID.",
-                InfoBarSeverity.Warning
+            ShowStatus(
+                FeatureIdStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_FeatureWait"), Loc.Get("Settings_FeatureIdWait"))
             );
             return;
         }
@@ -133,7 +166,11 @@ public sealed partial class SettingsPage
         if (!reset && !WindowsImageFeatureSettings.TryParseFeatureId(FeatureIdInput.Text, out featureId))
         {
             DiagnosticsActionLog.Record(action, "InvalidInput", "The feature ID must be a positive 32-bit decimal number.");
-            ShowFeatureIdStatus("Enter a valid feature ID", "Use a whole number from 1 to 4294967295.", InfoBarSeverity.Warning);
+            ShowStatus(
+                FeatureIdStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_FeatureIdInvalid"), Loc.Get("Settings_FeatureIdRange"))
+            );
             return;
         }
         var settings = WindowsImageFeatureSettings.Current;
@@ -168,10 +205,15 @@ public sealed partial class SettingsPage
                 "Succeeded",
                 $"PreviousFeatureId={previous}; FeatureId={settings.FeatureId}; WindowsFeaturesChanged=False."
             );
-            ShowFeatureIdStatus(
-                reset ? "Default feature ID restored" : "Feature ID saved",
-                $"The app now uses feature {settings.FeatureId}. No Windows feature state was changed.",
-                InfoBarSeverity.Success
+            var savedId = settings.FeatureId;
+            ShowStatus(
+                FeatureIdStatus,
+                InfoBarSeverity.Success,
+                () =>
+                    (
+                        reset ? Loc.Get("Settings_FeatureIdReset") : Loc.Get("Settings_FeatureIdSaved"),
+                        Loc.Get("Settings_FeatureIdSelected", FormatFeatureId(savedId))
+                    )
             );
         }
         catch (Exception ex)
@@ -181,10 +223,11 @@ public sealed partial class SettingsPage
                 "Failed",
                 $"PreviousFeatureId={previous}; RequestedFeatureId={featureId}; {ex.GetType().Name} (0x{ex.HResult:X8}): {ex.Message}"
             );
-            ShowFeatureIdStatus(
-                "The feature ID could not be saved",
-                $"The app still uses feature {settings.FeatureId}. {ex.Message}",
-                InfoBarSeverity.Warning
+            var retainedId = settings.FeatureId;
+            ShowStatus(
+                FeatureIdStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_FeatureIdSaveFailed"), Loc.Get("Settings_FeatureIdUnchanged", FormatFeatureId(retainedId)))
             );
         }
         finally
@@ -205,18 +248,12 @@ public sealed partial class SettingsPage
         {
             XamlRoot = XamlRoot,
             RequestedTheme = (XamlRoot.Content as FrameworkElement)?.RequestedTheme ?? ElementTheme.Default,
-            Title = "Change the Windows feature ID?",
-            Content = new TextBlock
-            {
-                Text =
-                    $"Only change this ID if you're sure you know what you're doing. The app will check and control Windows feature {featureId}. Using the wrong ID could affect an unrelated Windows feature.",
-                TextWrapping = TextWrapping.Wrap,
-            },
-            PrimaryButtonText = "Save ID",
-            CloseButtonText = "Cancel",
+            Content = new TextBlock { TextWrapping = TextWrapping.Wrap },
             DefaultButton = ContentDialogButton.Close,
         };
+        _pendingFeatureId = featureId;
         _featureIdDialog = dialog;
+        RefreshFeatureText();
         try
         {
             var choice = await dialog.ShowAsync();
@@ -228,14 +265,6 @@ public sealed partial class SettingsPage
         }
     }
 
-    private void ShowFeatureIdStatus(string title, string message, InfoBarSeverity severity)
-    {
-        FeatureIdStatus.Title = title;
-        FeatureIdStatus.Message = message;
-        FeatureIdStatus.Severity = severity;
-        FeatureIdStatus.IsOpen = true;
-    }
-
     private async void EnableWindowsImageFeature_Click(object sender, RoutedEventArgs args)
     {
         const string action = "EnableWindowsImageFeature";
@@ -243,10 +272,11 @@ public sealed partial class SettingsPage
         if (IsOperationBusy)
         {
             DiagnosticsActionLog.Record(action, "Blocked", "Another apply, Windows feature action, or diagnostic test is running.");
-            FeatureActionStatus.Title = "Wait for the current operation";
-            FeatureActionStatus.Message = "Finish applying or stop the diagnostic test before changing the Windows feature.";
-            FeatureActionStatus.Severity = InfoBarSeverity.Warning;
-            FeatureActionStatus.IsOpen = true;
+            ShowStatus(
+                FeatureActionStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_FeatureWait"), Loc.Get("Settings_FeatureActionWait"))
+            );
             return;
         }
         _busy = true;
@@ -254,37 +284,48 @@ public sealed partial class SettingsPage
         UpdatePreferenceControls();
         FeatureActionStatus.IsOpen = false;
         DiagnosticsActionLog.Record(action, "Started");
+        var requestedId = WindowsImageFeatureSettings.Current.FeatureId;
         try
         {
             var result = await service.SetEnabledAsync(true);
             DiagnosticsActionLog.Record(action, result.Outcome, feature: result);
             var success = result.Outcome is "Enabled" or "AlreadyEnabled";
-            FeatureActionStatus.Title = success
-                ? $"Windows feature {result.FeatureId} enabled"
-                : $"Windows feature {result.FeatureId} was not enabled";
-            FeatureActionStatus.Message = success
-                ? result.FeatureId == WindowsImageFeature.DefaultFeatureId
-                    ? "Animated GIF lockscreens will no longer work on Windows 11 25H2 or later. Disable the feature in Prerequisites to use them again."
-                    : "The selected feature is enabled. A custom feature ID requires separate verification of lock-screen behavior."
-                : result.Error ?? "The setting could not be changed. Run a diagnostic test for details.";
-            if (success)
-            {
-                FeatureActionStatus.Message += " Restart Windows if the lock screen does not use the changed setting.";
-            }
-            if (result.ChangeOutcomeUnknown)
-            {
-                FeatureActionStatus.Message += " The final setting could not be confirmed. Check its status before trying again.";
-            }
-            FeatureActionStatus.Severity = InfoBarSeverity.Warning;
-            FeatureActionStatus.IsOpen = true;
+            var id = result.FeatureId;
+            var unknown = result.ChangeOutcomeUnknown;
+            var cancelled = result.Outcome == "Cancelled";
+            ShowStatus(
+                FeatureActionStatus,
+                InfoBarSeverity.Warning,
+                () =>
+                {
+                    if (unknown)
+                    {
+                        return (Loc.Get("Settings_FeatureUnconfirmed", FormatFeatureId(id)), Loc.Get("Settings_FeatureActionUnknown"));
+                    }
+                    if (success)
+                    {
+                        return (
+                            Loc.Get("Settings_FeatureOn", FormatFeatureId(id)),
+                            id == WindowsImageFeature.DefaultFeatureId
+                                ? Loc.Get("Settings_FeatureDefaultOn")
+                                : Loc.Get("Settings_FeatureCustomOn")
+                        );
+                    }
+                    return (
+                        Loc.Get("Settings_FeatureNotEnabled", FormatFeatureId(id)),
+                        cancelled ? Loc.Get("Settings_FeatureActionCancelled") : Loc.Get("Settings_FeatureActionFailed")
+                    );
+                }
+            );
         }
         catch (Exception ex)
         {
             DiagnosticsActionLog.Record(action, "Failed", $"{ex.GetType().Name} (0x{ex.HResult:X8}): {ex.Message}");
-            FeatureActionStatus.Title = "Windows feature was not enabled";
-            FeatureActionStatus.Message = ex.Message;
-            FeatureActionStatus.Severity = InfoBarSeverity.Warning;
-            FeatureActionStatus.IsOpen = true;
+            ShowStatus(
+                FeatureActionStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_FeatureNotEnabled", FormatFeatureId(requestedId)), Loc.Get("Settings_FeatureActionFailed"))
+            );
         }
         finally
         {

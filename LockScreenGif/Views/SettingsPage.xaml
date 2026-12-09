@@ -1,126 +1,133 @@
 <Page
     x:Class="LockscreenGif.Views.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="using:LockscreenGif.CustomControls"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="using:LockscreenGif.Helpers">
-    <ScrollViewer>
+    <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
         <StackPanel Margin="32" Spacing="20" MaxWidth="760" HorizontalAlignment="Left">
-            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Lockscreen" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_Title}" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
+            <StackPanel Spacing="12">
+                <ComboBox x:Name="LanguagePicker" Header="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_Language}" MinWidth="220"
+                    SelectionChanged="LanguagePicker_SelectionChanged" HeaderTemplate="{StaticResource WrappingLabelTemplate}" />
+                <InfoBar x:Name="LanguageSaveWarning" IsClosable="False" Severity="Warning"
+                    Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_LanguageSaveTitle}"
+                    Message="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_LanguageSaveMessage}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_LockSection}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
             <Border Padding="24" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="16">
-                    <ToggleSwitch x:Name="WindowsApiToggle" Header="Enable Windows lockscreen API"
+                    <ToggleSwitch x:Name="WindowsApiToggle" Header="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_ApiToggle}"
                         IsOn="{x:Bind ViewModel.Preferences.UseWindowsApi, Mode=TwoWay}"
-                        OnContent="Enabled" OffContent="Disabled" />
+                        OnContent="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_ApiEnabled}" OffContent="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_ApiDisabled}" HeaderTemplate="{StaticResource WrappingLabelTemplate}" OnContentTemplate="{StaticResource WrappingSwitchStateTemplate}" OffContentTemplate="{StaticResource WrappingSwitchStateTemplate}" />
                     <TextBlock TextWrapping="Wrap"
-                        Text="May help with applying the lockscreen in some scenarios. Windows sets the lockscreen image before the app applies the GIF. Off by default. This setting is shared with Diagnostics and saved between restarts." />
+                        Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_ApiDescription}" />
                     <InfoBar IsOpen="{x:Bind ViewModel.Preferences.HasSaveError, Mode=OneWay}"
-                        IsClosable="False" Severity="Warning" Title="Could not save the lockscreen preference"
-                        Message="The setting applies for this session, but could not be saved. Toggle it again to retry before closing the app." />
+                        IsClosable="False" Severity="Warning" Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_ApiSaveTitle}"
+                        Message="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_PreferenceSaveMessage}" />
                 </StackPanel>
             </Border>
-            <TextBlock Text="Video editing" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_VideoSection}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
             <Border Padding="24" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="16">
-                    <ToggleSwitch x:Name="HardwareDecodingToggle" Header="Use hardware decoding"
-                        IsEnabled="False" OnContent="Enabled" OffContent="Disabled"
-                        Toggled="HardwareDecodingToggle_Toggled" />
+                    <ToggleSwitch x:Name="HardwareDecodingToggle" Header="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_HardwareToggle}"
+                        IsEnabled="False" OnContent="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_HardwareOn}" OffContent="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_HardwareOff}"
+                        Toggled="HardwareDecodingToggle_Toggled" HeaderTemplate="{StaticResource WrappingLabelTemplate}" OnContentTemplate="{StaticResource WrappingSwitchStateTemplate}" OffContentTemplate="{StaticResource WrappingSwitchStateTemplate}" />
                     <TextBlock TextWrapping="Wrap"
-                        Text="Accelerates initial frame loading when supported. Videos automatically use CPU decoding when needed. Changes apply the next time you select a video." />
+                        Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_HardwareDescription}" />
                     <TextBlock x:Name="HardwareDecodingAvailabilityText" TextWrapping="Wrap"
-                        Text="Checking hardware decoding availability…" />
+                        />
                     <InfoBar IsOpen="{x:Bind ViewModel.VideoEditingPreferences.HasSaveError, Mode=OneWay}"
-                        IsClosable="False" Severity="Warning" Title="Could not save the video editing preference"
-                        Message="The setting applies for this session, but could not be saved. Toggle it again to retry before closing the app." />
+                        IsClosable="False" Severity="Warning" Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_VideoSaveTitle}"
+                        Message="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_PreferenceSaveMessage}" />
                 </StackPanel>
             </Border>
-            <TextBlock Text="Logs" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_LogsSection}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
             <Border Padding="24" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="16">
-                    <TextBlock TextWrapping="Wrap" Text="Open the application logs or save a ZIP copy for troubleshooting." />
-                    <StackPanel Orientation="Horizontal" Spacing="12">
-                        <Button x:Name="OpenLogFolderButton" Content="Open log folder" Click="OpenLogFolder_Click" />
-                        <Button x:Name="SaveLogsButton" Content="Save logs as ZIP…" Click="SaveLogs_Click" />
-                    </StackPanel>
-                    <StackPanel x:Name="LogExportProgress" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+                    <TextBlock TextWrapping="Wrap" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_LogsDescription}" />
+                    <local:WrappingPanel Spacing="12">
+                        <Button x:Name="OpenLogFolderButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_OpenLogs}" Click="OpenLogFolder_Click" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                        <Button x:Name="SaveLogsButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_SaveLogs}" Click="SaveLogs_Click" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                    </local:WrappingPanel>
+                    <Grid x:Name="LogExportProgress" ColumnSpacing="12" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <ProgressRing x:Name="LogExportRing" Width="20" Height="20" IsActive="False" />
-                        <TextBlock Text="Saving logs…" VerticalAlignment="Center" />
-                    </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_SavingLogs}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </Grid>
                     <InfoBar x:Name="LogsStatus" IsOpen="False" IsClosable="True" />
                 </StackPanel>
             </Border>
-            <TextBlock Text="Analytics" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsSection}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
             <Border Padding="24" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="16">
-                    <ToggleSwitch x:Name="AnalyticsToggle" Header="Share usage analytics"
-                        OnContent="Enabled" OffContent="Disabled" Toggled="AnalyticsToggle_Toggled" />
+                    <ToggleSwitch x:Name="AnalyticsToggle" Header="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsToggle}"
+                        OnContent="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsOn}" OffContent="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsOff}" Toggled="AnalyticsToggle_Toggled" HeaderTemplate="{StaticResource WrappingLabelTemplate}" OnContentTemplate="{StaticResource WrappingSwitchStateTemplate}" OffContentTemplate="{StaticResource WrappingSwitchStateTemplate}" />
                     <TextBlock TextWrapping="Wrap"
-                        Text="Help improve Lockscreen Gif by sharing which features are used, whether operations succeed, how long they take, and compatibility details: app and Windows versions, Windows edition, languages and locales, system and app architecture, and whether the app runs as administrator or in a remote session." />
+                        Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsScope}" />
                     <TextBlock TextWrapping="Wrap"
-                        Text="Events are sent to PostHog in the EU with a random installation ID. Filenames, file paths, media, diagnostic logs, and exception messages are never included." />
+                        Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsDestination}" />
                     <TextBlock TextWrapping="Wrap"
-                        Text="Turning this off records one final opt-out event, stops usage analytics, and discards other pending events on this PC. Data already sent is not removed. Turning it back on creates a new installation ID." />
+                        Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsOptOut}" />
                     <InfoBar x:Name="AnalyticsStatus" IsOpen="False" IsClosable="False" Severity="Informational" />
                     <InfoBar x:Name="AnalyticsSettingsError" IsOpen="False" Severity="Warning"
-                        Title="Could not save the analytics preference"
-                        Message="Sharing is off for this session, but the preference could not be saved. Try again before closing the app." />
+                        Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsSaveTitle}"
+                        Message="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_AnalyticsSaveMessage}" />
                 </StackPanel>
             </Border>
             <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="Lock-screen feature ID" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                    <TextBlock Text="This feature ID may change in future versions of Windows. Only use a replacement ID that has been verified for your Windows version."
-                               TextWrapping="Wrap" />
-                    <TextBox x:Name="FeatureIdInput" Header="Feature ID" InputScope="Number"
-                             MaxWidth="300" HorizontalAlignment="Left" MinWidth="220" />
+                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureIdSection}" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureIdCaution}"
+                              TextWrapping="Wrap" />
+                    <TextBox x:Name="FeatureIdInput" Header="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureIdLabel}" InputScope="Number"
+                             MaxWidth="300" HorizontalAlignment="Left" MinWidth="220" HeaderTemplate="{StaticResource WrappingLabelTemplate}" />
                     <TextBlock x:Name="DefaultFeatureIdText" TextWrapping="Wrap" />
-                    <StackPanel Orientation="Horizontal" Spacing="12">
-                        <Button x:Name="SaveFeatureIdButton" Content="Save ID" Click="SaveFeatureId_Click" />
-                        <Button x:Name="ResetFeatureIdButton" Content="Reset to default" Click="ResetFeatureId_Click" />
-                    </StackPanel>
-                    <TextBlock Text="Saving or resetting the ID updates which feature the app checks and controls. It does not enable, disable, or restore any Windows feature."
-                               TextWrapping="Wrap" />
+                    <local:WrappingPanel Spacing="12">
+                        <Button x:Name="SaveFeatureIdButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_SaveId}" Click="SaveFeatureId_Click" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                        <Button x:Name="ResetFeatureIdButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_ResetId}" Click="ResetFeatureId_Click" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                    </local:WrappingPanel>
+                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureIdEffect}"
+                              TextWrapping="Wrap" />
                     <InfoBar x:Name="FeatureIdStatus" IsOpen="False" />
                 </StackPanel>
             </Border>
             <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="Windows lock-screen feature" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                    <TextBlock Text="Enable the Windows image-loading feature that animated GIF support disables."
-                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureSection}" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureDescription}"
+                              TextWrapping="Wrap" />
                     <InfoBar IsOpen="True" IsClosable="False" Severity="Warning"
-                             Title="This will break animated GIF lockscreens"
-                             Message="Enabling this feature will break animated GIF lockscreens on Windows 11 25H2 or later. Keep it disabled to use animated GIFs." />
-                    <TextBlock x:Name="FeatureStateText" Text="Reading the current Windows feature state…" TextWrapping="Wrap" />
-                    <Button x:Name="EnableWindowsImageFeatureButton" Content="Enable Windows lock-screen feature"
-                            Click="EnableWindowsImageFeature_Click" IsEnabled="False" />
+                             Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureWarningTitle}"
+                             Message="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_FeatureWarning}" />
+                    <TextBlock x:Name="FeatureStateText" TextWrapping="Wrap" />
+                    <Button x:Name="EnableWindowsImageFeatureButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_EnableFeature}"
+                           Click="EnableWindowsImageFeature_Click" IsEnabled="False" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
                     <InfoBar x:Name="FeatureActionStatus" IsOpen="False" />
                 </StackPanel>
             </Border>
-            <Grid Padding="16" ColumnSpacing="16"
+            <Border Padding="16"
                 Background="{StaticResource SystemFillColorCriticalBackgroundBrush}"
                 CornerRadius="{StaticResource ControlCornerRadius}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Spacing="4">
-                    <TextBlock FontWeight="SemiBold" Text="Remove Animated Lockscreen" />
-                    <TextBlock Foreground="{StaticResource TextFillColorSecondaryBrush}"
-                        Text="This will clear any saved animated GIFs and revert back to your existing lockscreen"
-                        TextWrapping="Wrap" />
-                </StackPanel>
-                <Button x:Name="RemoveLockscreenButton" Grid.Column="1" VerticalAlignment="Center"
-                    Click="RemoveLockscreen_Click" Content="Remove" />
-            </Grid>
+                <local:TextActionPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock FontWeight="SemiBold" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_RemoveSection}" TextWrapping="Wrap" />
+                        <TextBlock Foreground="{StaticResource TextFillColorSecondaryBrush}"
+                            Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_RemoveDescription}"
+                           TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button x:Name="RemoveLockscreenButton" VerticalAlignment="Center"
+                       Click="RemoveLockscreen_Click" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                </local:TextActionPanel>
+            </Border>
             <InfoBar x:Name="RemovalStatus" IsOpen="False" IsClosable="True" />
-            <TextBlock Text="About" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_About}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
             <Border Padding="24" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind helpers:BuildInfo.DisplayVersion, Mode=OneTime}"
-                        TextWrapping="Wrap" IsTextSelectionEnabled="True" />
-                    <HyperlinkButton Content="GitHub repository" HorizontalAlignment="Left" Padding="0"
-                        NavigateUri="https://github.com/Leapward-Koex/LockscreenGif" />
+                       TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <HyperlinkButton Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=SettingsUI_Repository}" HorizontalAlignment="Left" Padding="0"
+                        NavigateUri="https://github.com/Leapward-Koex/LockscreenGif" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
                 </StackPanel>
             </Border>
         </StackPanel>

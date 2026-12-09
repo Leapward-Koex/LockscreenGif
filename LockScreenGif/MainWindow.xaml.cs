@@ -1,4 +1,5 @@
 ﻿using LockscreenGif.Helpers;
+using LockscreenGif.Localization;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI.ViewManagement;
 
@@ -16,7 +17,8 @@ public sealed partial class MainWindow : WindowEx
 
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets/WindowIcon.ico"));
         Content = null;
-        Title = "AppDisplayName".GetLocalized();
+        Title = Loc.Get("AppDisplayName");
+        Loc.Changed += (_, _) => Title = Loc.Get("AppDisplayName");
         SystemBackdrop = new DesktopAcrylicBackdrop();
 
         // Theme change code picked from https://github.com/microsoft/WinUI-Gallery/pull/1239

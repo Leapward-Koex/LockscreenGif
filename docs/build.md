@@ -31,15 +31,15 @@ prerelease with an x64 MSI, app ZIP, checksums, and a commit changelog. Pull
 requests build and test with read-only permissions. Only the `master` release
 job can publish.
 
-The installer and app share version `3.<run / 65535 rounded down>.<run modulo 65535>`.
-For example, run 42 is `3.0.42`. Epoch 3 sorts after older `2.1.N` installers,
-and the rollover respects MSI and .NET version limits. Advance the epoch before
-resetting the workflow counter. Counters above 16,776,959 fail explicitly.
+The first release from the app project's `3.1.0` version prefix ships the app
+and MSI as `3.1.0`. Its published build tag anchors later versions. For example,
+if run 70 first publishes `3.1.0`, run 73 builds `3.1.3`. After patch 65534,
+the minor version increases to stay within MSI and .NET limits.
 
 Reruns keep their version and tag. The embedded informational version records
-the commit and attempt, for example `3.0.42-ci+<commit>.attempt.2`. The release
+the commit and attempt, for example `3.1.0-ci+<commit>.attempt.2`. The release
 job skips stale reruns after `master` advances. Local builds display
-`3.0.0-local` plus the source revision supplied by the .NET SDK. Startup logs
+`3.1.0-local` plus the source revision supplied by the .NET SDK. Startup logs
 and the Diagnostics footer show the informational version.
 
 Run `./Tests/BuildVersion.Tests.ps1` to check version boundaries and reruns.

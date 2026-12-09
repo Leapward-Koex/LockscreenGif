@@ -1,4 +1,5 @@
 using LockscreenGif.Contracts.Services;
+using LockscreenGif.Localization;
 using LockscreenGif.Services.Analytics;
 using LockscreenGif.ViewModels;
 using Microsoft.UI.Xaml.Controls;
@@ -17,9 +18,24 @@ public sealed partial class ShellPage : Page
     public ShellPage()
     {
         InitializeComponent();
+        UpdateLanguage(this, EventArgs.Empty);
         _analytics = App.GetService<AnalyticsService>();
         _navigationService = App.GetService<INavigationService>();
         _navigationService.Frame = ContentFrame;
+        Loaded += (_, _) =>
+        {
+            Loc.Changed += RefreshLockscreenFeedback;
+            Loc.Changed += UpdateLanguage;
+            RefreshLockscreenFeedback(this, EventArgs.Empty);
+        };
+        Unloaded += (_, _) => Loc.Changed -= RefreshLockscreenFeedback;
+        Unloaded += (_, _) => Loc.Changed -= UpdateLanguage;
+    }
+
+    private void UpdateLanguage(object? sender, EventArgs args)
+    {
+        Language = Loc.Current.Tag;
+        FlowDirection = Loc.IsRtl ? Microsoft.UI.Xaml.FlowDirection.RightToLeft : Microsoft.UI.Xaml.FlowDirection.LeftToRight;
     }
 
     private void Navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)

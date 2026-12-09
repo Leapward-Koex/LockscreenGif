@@ -23,6 +23,8 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -43,10 +45,14 @@ jobs:
         shell: pwsh
         run: ./Tests/AnalyticsBuild.Tests.ps1
 
+      - name: Validate localization resources, UI text and language preferences
+        shell: pwsh
+        run: dotnet run --project Tests/Localization.Tests -c Release
+
       - name: Run regression checks
         shell: pwsh
         run: |
-          Get-ChildItem Tests -Recurse -Filter *.csproj | ForEach-Object {
+          Get-ChildItem Tests -Recurse -Filter *.csproj | Where-Object Name -ne 'Localization.Tests.csproj' | ForEach-Object {
             Write-Host "Running regression checks: $($_.FullName)"
             dotnet run --project $_.FullName -c Release
             $testExitCode = $LASTEXITCODE

@@ -2,7 +2,8 @@ using LockscreenGif.Privileged;
 
 namespace LockscreenGif.Services.Lockscreen;
 
-internal sealed record PrerequisiteStatus(bool Satisfied, bool CanAct, string Detail);
+// Presentation resolves these complete messages on demand, including after a language change.
+internal sealed record PrerequisiteStatus(bool Satisfied, bool CanAct, string DetailKey, string? CacheKey = null, uint? FeatureId = null);
 
 internal sealed record LockscreenPrerequisiteStatus(PrerequisiteStatus PictureAndCache, PrerequisiteStatus ImageFeature)
 {
@@ -51,54 +52,41 @@ internal static class LockscreenPrerequisites
     )
     {
         var picture = mode == LockscreenService.LockScreenMode.PictureOrOther;
-        var modeText = mode switch
+        var modeKey = mode switch
         {
-            LockscreenService.LockScreenMode.PictureOrOther => "Picture is selected.",
-            LockscreenService.LockScreenMode.Slideshow => "Slideshow is selected. Change it to Picture.",
-            LockscreenService.LockScreenMode.Spotlight => "Windows Spotlight is selected. Change it to Picture.",
-            _ => "Picture mode could not be confirmed. Select Picture in Windows Settings.",
+            LockscreenService.LockScreenMode.PictureOrOther => "Main_PictureActive",
+            LockscreenService.LockScreenMode.Slideshow => "Main_PictureSlideshow",
+            LockscreenService.LockScreenMode.Spotlight => "Main_PictureSpotlight",
+            _ => "Main_PictureUnknown",
         };
-        var cacheText = folders switch
+        var cacheKey = folders switch
         {
-            > 0 => "A lock-screen cache folder is present.",
-            0 => "No lock-screen cache folder exists yet. Choose a picture, then lock and unlock Windows once.",
-            _ => "The lock-screen cache could not be checked. Choose a picture, then lock and unlock Windows once.",
+            > 0 => "Main_CacheReady",
+            0 => "Main_CacheAbsent",
+            _ => "Main_CacheUnknown",
         };
-        return new(new(picture && folders > 0, true, modeText + " " + cacheText), ImageFeature(version, feature));
+        return new(new(picture && folders > 0, true, modeKey, cacheKey), ImageFeature(version, feature));
     }
 
     internal static PrerequisiteStatus ImageFeature(Version version, WindowsImageFeatureState feature)
     {
-        var description = $"Windows feature {feature.FeatureId}: ";
-        var custom = feature.FeatureId != WindowsImageFeature.DefaultFeatureId;
-        var compatibility = custom
-            ? "This custom feature ID has not been verified for animated GIF compatibility."
-            : "The animated GIF compatibility setting is configured.";
+        var id = feature.FeatureId;
+        var custom = id != WindowsImageFeature.DefaultFeatureId;
         if (!Is25H2OrLater(version))
         {
-            return new(
-                true,
-                false,
-                description + "Not required on this version of Windows. This prerequisite applies to Windows 11 25H2 and later."
-            );
+            return new(true, false, "Main_FeatureNotRequired", FeatureId: id);
         }
-        var evaluation = WindowsImageFeature.Evaluate(feature);
-        return evaluation.Outcome switch
+        return WindowsImageFeature.Evaluate(feature).Outcome switch
         {
-            "AlreadyDisabled" => new(true, false, description + "Disabled. " + compatibility),
-            "NeedsChange" => new(
+            "AlreadyDisabled" => new(true, false, custom ? "Main_FeatureCustomOff" : "Main_FeatureOff", FeatureId: id),
+            "NeedsChange" when feature.RuntimeState == 1 => new(
                 false,
                 true,
-                description
-                    + (feature.RuntimeState == 1 ? "Currently disabled, but its saved setting is enabled. " : "Enabled. ")
-                    + (custom ? compatibility : "Disable it to configure the animated GIF compatibility setting.")
+                custom ? "Main_FeatureCustomPending" : "Main_FeaturePending",
+                FeatureId: id
             ),
-            _ => new(
-                false,
-                false,
-                description
-                    + "Its status could not be confirmed or changed. The feature may be absent on this Windows build. If your GIF already animates, you can continue. Run a diagnostic test for details."
-            ),
+            "NeedsChange" => new(false, true, custom ? "Main_FeatureCustomOn" : "Main_FeatureOn", FeatureId: id),
+            _ => new(false, false, "Main_FeatureUnknown", FeatureId: id),
         };
     }
 }

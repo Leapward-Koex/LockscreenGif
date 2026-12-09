@@ -33,7 +33,10 @@ internal static class DiagnosticImageReadFinding
                         "A verified copy and its verification time are needed to identify reads of the applied GIF.",
                         "Info",
                         "Unverified timing"
-                    );
+                    )
+                    {
+                        Presentation = new(null, "Diag_ReadNeedsVerification"),
+                    };
                 }
 
                 var afterVerification = reads.Where(file => DiagnosticActivityTiming.HasReadAfterVerification(session, file)).ToArray();
@@ -51,7 +54,15 @@ internal static class DiagnosticImageReadFinding
                         ),
                         "Success",
                         "Observed"
-                    );
+                    )
+                    {
+                        Presentation = new(
+                            null,
+                            applicationReads
+                                .Select(file => new DiagnosticMessage("Diag_ReadBy", DiagnosticTraceFindings.DisplayIdentity(file)))
+                                .ToArray()
+                        ),
+                    };
                 }
 
                 var detail =
@@ -60,7 +71,15 @@ internal static class DiagnosticImageReadFinding
                     : reads.Length > 0
                         ? "Earlier reads or reads without verified timing do not establish access to the applied GIF. Windows does not need to read every cached image."
                     : "No read captured for this variant after verification. Windows does not need to read every cached image.";
-                return new DiagnosticFinding(group.Key, detail, "Info", "Not observed");
+                return new DiagnosticFinding(group.Key, detail, "Info", "Not observed")
+                {
+                    Presentation = new(
+                        null,
+                        afterVerification.Length > 0 ? "Diag_ReadSystemOnly"
+                            : reads.Length > 0 ? "Diag_ReadEarlier"
+                            : "Diag_ReadMissing"
+                    ),
+                };
             })
             .ToList();
         var accessed = children.Any(child => child.Severity == "Success");
@@ -75,6 +94,7 @@ internal static class DiagnosticImageReadFinding
             accessed ? "Observed" : "Inconclusive"
         )
         {
+            Presentation = new("Diag_ReadsTitle", accessed ? "Diag_ReadsObserved" : "Diag_ReadsUnknown"),
             Children = children.OrderBy(child => child.Severity != "Success").ToList(),
         };
     }

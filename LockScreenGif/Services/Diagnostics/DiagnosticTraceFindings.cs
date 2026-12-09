@@ -27,7 +27,15 @@ internal static class DiagnosticTraceFindings
                     ? "Info"
                     : "Success"
                 : "Warning"
-        );
+        )
+        {
+            Presentation = new(
+                "Diag_TraceTitle",
+                !complete ? "Diag_TraceIncomplete"
+                    : trace.HasUnresolvedActivity ? "Diag_TraceUnresolved"
+                    : "Diag_TraceComplete"
+            ),
+        };
         if (trace.StartedAt is null)
         {
             yield break;
@@ -41,11 +49,12 @@ internal static class DiagnosticTraceFindings
 
         // Our own probes/repairs stay in the report. Apply and hash checks already
         // surface their actual outcome, so they are not external image-access failures.
-        var warnings = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        var routine = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        var warnings = new Dictionary<string, List<ActivityLine>>(StringComparer.OrdinalIgnoreCase);
+        var routine = new Dictionary<string, List<ActivityLine>>(StringComparer.OrdinalIgnoreCase);
         foreach (var (file, retainedOnly) in external)
         {
             var countScope = retainedOnly ? "retained" : "whole test";
+            var scope = new DiagnosticMessage(retainedOnly ? "Diag_ActivityRetained" : "Diag_ActivityWhole");
             var retained = DiagnosticActivityTiming.Operations(trace, file).ToArray();
             var retainedFallbacks = retained.LongCount(operation => operation.IsFastIoFallback);
             var failures = file.Failures;
@@ -64,19 +73,31 @@ internal static class DiagnosticTraceFindings
                 var total = file.FastIoFallbacks is null
                     ? $"{file.Failures} unsuccessful operation(s), whole test; the legacy total may include Fast I/O fallback."
                     : $"{file.Failures} failed operation(s), {countScope}.";
-                Add(warning ? warnings : routine, file.Path, $"{Identity(file)}: {total} {DescribeTiming(timing)}{AttributionNote(file)}");
+                Add(
+                    warning ? warnings : routine,
+                    file,
+                    timing,
+                    $"{Identity(file)}: {total} {DescribeTiming(timing)}{AttributionNote(file)}",
+                    file.FastIoFallbacks is null
+                        ? new("Diag_ActivityLegacy", DisplayIdentity(file), file.Failures)
+                        : new("Diag_ActivityFailed", DisplayIdentity(file), scope, file.Failures)
+                );
             }
 
             if (file.Modifications > 0)
             {
                 var timing = DiagnosticActivityTiming.Classify(session, file, DiagnosticActivityKind.Modification, !retainedOnly);
+                var correlation = TraceHashCorrelation.Describe(session, file.Path, out var evidence);
                 Add(
                     routine,
-                    file.Path,
+                    file,
+                    timing,
                     $"{Identity(file)}: {file.Modifications} completed write, rename, or delete operation(s), {countScope}. "
                         + $"{DescribeTiming(timing)}{AttributionNote(file)} "
                         + "File operations alone do not establish changed image contents."
-                        + TraceHashCorrelation.Describe(session, file.Path)
+                        + correlation,
+                    new("Diag_ActivityChanged", DisplayIdentity(file), scope, file.Modifications),
+                    evidence
                 );
             }
 
@@ -88,9 +109,14 @@ internal static class DiagnosticTraceFindings
                 var timing = DiagnosticActivityTiming.Classify(session, file, DiagnosticActivityKind.FastIoFallback, !retainedOnly);
                 Add(
                     routine,
-                    file.Path,
+                    file,
+                    timing,
                     $"{Identity(file)}: {total} STATUS_FLT_DISALLOW_FAST_IO (0xC01C0004) can select another I/O path; "
-                        + $"it is neither a successful operation nor a terminal access failure. {DescribeTiming(timing)}{AttributionNote(file)}"
+                        + $"it is neither a successful operation nor a terminal access failure. {DescribeTiming(timing)}{AttributionNote(file)}",
+                    file.FastIoFallbacks is { } totalCount
+                        ? new("Diag_ActivityFallback", DisplayIdentity(file), scope, totalCount)
+                        : new("Diag_ActivityFallbackLegacy", DisplayIdentity(file), retainedFallbacks),
+                    new("Diag_FallbackMeaning")
                 );
             }
         }
@@ -103,6 +129,7 @@ internal static class DiagnosticTraceFindings
                     + "Later successful operations do not erase that attempt; it does not establish a playback failure. "
                     + "If visible behavior is unexplained, compare selected and reference GIF runs and describe the screen and symptom.",
                 "Warning",
+                new("Diag_AccessTitle", "Diag_AccessDetail"),
                 warnings
             );
         }
@@ -114,6 +141,7 @@ internal static class DiagnosticTraceFindings
                 "Setup activity, inconclusive attempts, I/O fallback and completed modifications provide context. "
                     + "Counts identify whole-test totals or retained records when an aggregate is unavailable. Expand for timing and process details.",
                 "Info",
+                new("Diag_OtherActivityTitle", "Diag_OtherActivityDetail"),
                 routine
             );
         }
@@ -121,6 +149,17 @@ internal static class DiagnosticTraceFindings
 
     internal static string Identity(TraceAggregate file) =>
         $"{file.ProcessName} (PID {file.ProcessId}, instance {file.ProcessInstance}, session {file.SessionId?.ToString() ?? "unknown"})";
+
+    internal static DiagnosticMessage DisplayIdentity(TraceAggregate file) =>
+        new(
+            "Diag_Identity",
+            file.ProcessName,
+            file.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            file.ProcessInstance.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            file.SessionId is { } id
+                ? id.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : new DiagnosticMessage("Diag_Unknown")
+        );
 
     private static IEnumerable<(TraceAggregate File, bool RetainedOnly)> ActivityFiles(ProcessTraceEvidence trace)
     {
@@ -190,19 +229,64 @@ internal static class DiagnosticTraceFindings
             : phase;
     }
 
-    private static void Add(Dictionary<string, List<string>> groups, string path, string detail)
+    private sealed record ActivityLine(string Report, List<DiagnosticMessage> Messages);
+
+    private static void Add(
+        Dictionary<string, List<ActivityLine>> groups,
+        TraceAggregate file,
+        DiagnosticActivityClassification timing,
+        string detail,
+        DiagnosticMessage activity,
+        DiagnosticMessage? evidence = null
+    )
     {
-        if (!groups.TryGetValue(path, out var details))
+        if (!groups.TryGetValue(file.Path, out var details))
         {
-            groups[path] = details = [];
+            groups[file.Path] = details = [];
         }
 
-        details.Add(detail);
+        var phaseKey = timing.Phase switch
+        {
+            DiagnosticActivityPhase.BeforeVerification => "Diag_TimingBefore",
+            DiagnosticActivityPhase.AfterVerification => "Diag_TimingAfter",
+            DiagnosticActivityPhase.OverlapsVerification => "Diag_TimingAcross",
+            _ => "Diag_TimingUnknown",
+        };
+        var messages = new List<DiagnosticMessage> { activity, new(phaseKey) };
+        if (timing.Witness is { } witness)
+        {
+            messages.Add(new("Diag_Witness", witness.Operation, $"0x{witness.Status:X8}", witness.StartedAt, witness.CompletedAt));
+        }
+        if (file.ProcessId == 4)
+        {
+            messages.Add(new("Diag_SystemIo"));
+        }
+        else if (!file.AttributionResolved || file.ProcessId <= 4)
+        {
+            messages.Add(new("Diag_Unresolved"));
+        }
+        if (evidence is not null)
+        {
+            messages.Add(evidence);
+        }
+        details.Add(new(detail, messages));
     }
 
-    private static DiagnosticFinding Group(string title, string detail, string severity, Dictionary<string, List<string>> groups) =>
+    private static DiagnosticFinding Group(
+        string title,
+        string detail,
+        string severity,
+        DiagnosticPresentation presentation,
+        Dictionary<string, List<ActivityLine>> groups
+    ) =>
         new(title, detail, severity)
         {
-            Children = groups.Select(group => new DiagnosticFinding(group.Key, string.Join(" ", group.Value), severity)).ToList(),
+            Presentation = presentation,
+            Children = groups
+                .Select(group => new DiagnosticFinding(group.Key, string.Join(" ", group.Value.Select(line => line.Report)), severity)
+                {
+                    Presentation = new(null, group.Value.SelectMany(line => line.Messages).ToArray()),
+                })
+                .ToList(),
         };
 }

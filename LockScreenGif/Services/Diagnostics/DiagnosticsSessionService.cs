@@ -141,7 +141,7 @@ public sealed class DiagnosticsSessionService
 
     public bool TryLock(out string? error)
     {
-        if (CurrentForDisplay?.Phase != "Waiting for lock")
+        if (CurrentForDisplay?.Phase != DiagnosticPhase.WaitingForLock)
         {
             error = "Wait until the GIF is applied and the test is ready to lock.";
             return false;

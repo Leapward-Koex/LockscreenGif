@@ -1,4 +1,5 @@
 using LockscreenGif.Contracts.Services;
+using LockscreenGif.Localization;
 using LockscreenGif.ViewModels;
 using LockscreenGif.Views.Dialogs;
 using Microsoft.UI.Xaml;
@@ -32,7 +33,7 @@ public sealed partial class DiagnosticsPage : Page
         ViewModel.Attach(DispatcherQueue);
         if (ViewModel.CanConfigure)
         {
-            await ViewModel.RefreshReadinessAsync();
+            await ViewModel.RefreshReadinessAsync(clearNotice: false);
         }
     }
 
@@ -102,7 +103,7 @@ public sealed partial class DiagnosticsPage : Page
                 SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
                 SuggestedFileName = $"LockscreenGif-diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}",
             };
-            picker.FileTypeChoices.Add("Diagnostics report", new List<string> { ".zip" });
+            picker.FileTypeChoices.Add(Loc.Get("Diag_ReportType"), new List<string> { ".zip" });
             InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow));
             var destination = await picker.PickSaveFileAsync();
             if (destination is not null)

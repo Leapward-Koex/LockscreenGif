@@ -32,99 +32,103 @@
     </Page.Resources>
     <Grid>
         <ContentControl x:Name="PageContent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-            <Grid MaxWidth="1000" Margin="20" RowSpacing="16">
-                <Grid.RowDefinitions>
+            <local:PageRegionsGrid MaxWidth="1000" Margin="20" RowSpacing="16">
+                <local:PageRegionsGrid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+                </local:PageRegionsGrid.RowDefinitions>
 
-                <StackPanel Grid.Row="0" Spacing="10">
-                    <StackPanel Orientation="Horizontal" Spacing="8" AutomationProperties.Name="Animation setup steps">
-                        <Grid>
-                            <Button x:Name="ChooseStepButton" Content="1 · Choose" Click="ChooseStep_Click"
-                                    AutomationProperties.Name="Choose source" Visibility="Collapsed" IsEnabled="False" />
-                            <Border x:Name="ChooseStepCurrent" Style="{StaticResource CurrentStepStyle}">
-                                <TextBlock x:Name="ChooseStepCurrentText" Text="1 · Choose" Style="{StaticResource CurrentStepTextStyle}"
-                                           AutomationProperties.Name="Choose, current step" />
+                <ScrollViewer Grid.Row="0" IsTabStop="False" HorizontalContentAlignment="Stretch" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="10">
+                        <local:WrappingPanel Spacing="8" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Steps}">
+                            <Grid>
+                                <Button x:Name="ChooseStepButton" Click="ChooseStep_Click"
+                                        AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ChooseLink}" Visibility="Collapsed" IsEnabled="False" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                <Border x:Name="ChooseStepCurrent" Style="{StaticResource CurrentStepStyle}">
+                                    <TextBlock x:Name="ChooseStepCurrentText" Style="{StaticResource CurrentStepTextStyle}"
+                                               AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ChooseCurrent}" TextWrapping="Wrap" />
+                                </Border>
+                            </Grid>
+                            <Grid x:Name="EditStepItem" Visibility="Collapsed">
+                                <Button x:Name="EditStepButton" Click="EditStep_Click"
+                                        AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EditLink}" IsEnabled="False" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                <Border x:Name="EditStepCurrent" Style="{StaticResource CurrentStepStyle}" Visibility="Collapsed">
+                                    <TextBlock x:Name="EditStepCurrentText" Style="{StaticResource CurrentStepTextStyle}"
+                                               AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EditCurrent}" TextWrapping="Wrap" />
+                                </Border>
+                            </Grid>
+                            <Grid>
+                                <Button x:Name="SetStepButton" Click="SetStep_Click"
+                                        AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_SetLink}" IsEnabled="False" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                <Border x:Name="SetStepCurrent" Style="{StaticResource CurrentStepStyle}" Visibility="Collapsed">
+                                    <TextBlock x:Name="SetStepCurrentText" Style="{StaticResource CurrentStepTextStyle}"
+                                               AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_SetCurrent}" TextWrapping="Wrap" />
+                                </Border>
+                            </Grid>
+                            <Border x:Name="AppliedStepCurrent" Style="{StaticResource CurrentStepStyle}" Visibility="Collapsed">
+                                <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_AppliedBadge}" Style="{StaticResource CurrentStepTextStyle}"
+                                           AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_AppliedCurrent}" TextWrapping="Wrap" />
                             </Border>
-                        </Grid>
-                        <Grid x:Name="EditStepItem" Visibility="Collapsed">
-                            <Button x:Name="EditStepButton" Content="2 · Edit" Click="EditStep_Click"
-                                    AutomationProperties.Name="Edit video" IsEnabled="False" />
-                            <Border x:Name="EditStepCurrent" Style="{StaticResource CurrentStepStyle}" Visibility="Collapsed">
-                                <TextBlock x:Name="EditStepCurrentText" Text="2 · Edit" Style="{StaticResource CurrentStepTextStyle}"
-                                           AutomationProperties.Name="Edit, current step" />
-                            </Border>
-                        </Grid>
-                        <Grid>
-                            <Button x:Name="SetStepButton" Content="Set" Click="SetStep_Click"
-                                    AutomationProperties.Name="Preview and set lock screen" IsEnabled="False" />
-                            <Border x:Name="SetStepCurrent" Style="{StaticResource CurrentStepStyle}" Visibility="Collapsed">
-                                <TextBlock x:Name="SetStepCurrentText" Style="{StaticResource CurrentStepTextStyle}"
-                                           AutomationProperties.Name="Set, current step" />
-                            </Border>
-                        </Grid>
-                        <Border x:Name="AppliedStepCurrent" Style="{StaticResource CurrentStepStyle}" Visibility="Collapsed">
-                            <TextBlock Text="✓ Applied" Style="{StaticResource CurrentStepTextStyle}"
-                                       AutomationProperties.Name="Applied, current step" />
-                        </Border>
+                        </local:WrappingPanel>
+                        <ContentControl x:Name="StageFocusTarget" IsTabStop="True" HorizontalContentAlignment="Stretch">
+                            <TextBlock x:Name="StageHeading" Style="{ThemeResource TitleTextBlockStyle}"
+                                      TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
+                        </ContentControl>
+                        <TextBlock x:Name="StageDescription"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                     </StackPanel>
-                    <ContentControl x:Name="StageFocusTarget" IsTabStop="True" HorizontalContentAlignment="Stretch">
-                        <TextBlock x:Name="StageHeading" Text="Choose your animation" Style="{ThemeResource TitleTextBlockStyle}"
-                                   TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
-                    </ContentControl>
-                    <TextBlock x:Name="StageDescription" Text="Start with a video or an existing GIF."
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                </StackPanel>
+                </ScrollViewer>
 
                 <ScrollViewer x:Name="StageScrollViewer" Grid.Row="1" IsTabStop="False" HorizontalContentAlignment="Stretch"
-                            HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
                     <StackPanel Spacing="16" Padding="0,0,4,8">
                         <InfoBar x:Name="OperationStatus" Severity="Informational" IsOpen="False"
                                  AutomationProperties.LiveSetting="Polite" />
 
                         <StackPanel x:Name="ChooseStagePanel" Spacing="16">
                             <Border x:Name="PrerequisitesPanel" Padding="16"
-                                    Style="{StaticResource PrerequisitesWarningStyle}" CornerRadius="8">
+                                   Style="{StaticResource PrerequisitesWarningStyle}" CornerRadius="8">
                                 <Expander x:Name="PrerequisitesExpander" IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
-                                          Background="Transparent" AutomationProperties.Name="Prerequisites">
+                                          Background="Transparent" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Prerequisites}">
                                     <Expander.Resources>
                                         <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
                                     </Expander.Resources>
                                     <Expander.Header>
-                                        <TextBlock Text="Prerequisites" FontSize="18" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Prerequisites}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
                                     </Expander.Header>
                                     <StackPanel Spacing="12" Margin="0,12,0,0">
                                         <Grid ColumnSpacing="12">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <FontIcon x:Name="PicturePrerequisiteIcon" Style="{StaticResource PrerequisiteWarningIconStyle}"
                                                       Glyph="&#xE7BA;" FontSize="20" VerticalAlignment="Top" Margin="0,3,0,0" />
-                                            <StackPanel Grid.Column="1" Spacing="4">
-                                                <TextBlock Text="Picture lock screen and image cache" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="PicturePrerequisiteDetail" Text="Checking Picture mode and the lock-screen cache…" TextWrapping="Wrap" />
-                                            </StackPanel>
-                                            <Button x:Name="OpenLockscreenSettingsButton" Grid.Column="2" Content="Open lock-screen settings"
-                                                    Click="OpenLockscreenSettings_Click" VerticalAlignment="Center" />
+                                            <local:TextActionPanel Grid.Column="1">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_PictureCheck}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock x:Name="PicturePrerequisiteDetail" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_PictureChecking}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <Button x:Name="OpenLockscreenSettingsButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_OpenWindowsSettings}"
+                                                       Click="OpenLockscreenSettings_Click" VerticalAlignment="Center" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                            </local:TextActionPanel>
                                         </Grid>
                                         <Grid ColumnSpacing="12">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <FontIcon x:Name="FeaturePrerequisiteIcon" Style="{StaticResource PrerequisiteWarningIconStyle}"
                                                       Glyph="&#xE7BA;" FontSize="20" VerticalAlignment="Top" Margin="0,3,0,0" />
-                                            <StackPanel Grid.Column="1" Spacing="4">
-                                                <TextBlock Text="Animated GIF support on Windows 11 25H2 or later" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="FeaturePrerequisiteDetail" Text="Checking the Windows lock-screen feature…" TextWrapping="Wrap" />
-                                            </StackPanel>
-                                            <Button x:Name="DisableWindowsImageFeatureButton" Grid.Column="2" Content="Disable Windows feature"
-                                                    Click="DisableWindowsImageFeature_Click" VerticalAlignment="Center" IsEnabled="False" />
+                                            <local:TextActionPanel Grid.Column="1">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_GifCheck}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock x:Name="FeaturePrerequisiteDetail" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_FeatureChecking}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <Button x:Name="DisableWindowsImageFeatureButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_DisableFeature}"
+                                                       Click="DisableWindowsImageFeature_Click" VerticalAlignment="Center" IsEnabled="False" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                            </local:TextActionPanel>
                                         </Grid>
                                     </StackPanel>
                                 </Expander>
@@ -138,8 +142,8 @@
                                     </Grid.ColumnDefinitions>
                                     <FontIcon Glyph="&#xE714;" VerticalAlignment="Center" />
                                     <StackPanel Grid.Column="1" Spacing="4">
-                                        <TextBlock Text="Choose video" Style="{ThemeResource BodyStrongTextBlockStyle}" />
-                                        <TextBlock Text="Trim an MP4 or MKV video and turn it into a GIF."
+                                        <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ChooseVideo}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_VideoDescription}"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Grid>
@@ -153,67 +157,68 @@
                                     </Grid.ColumnDefinitions>
                                     <FontIcon Glyph="&#xE8B9;" VerticalAlignment="Center" />
                                     <StackPanel Grid.Column="1" Spacing="4">
-                                        <TextBlock Text="Choose GIF" Style="{ThemeResource BodyStrongTextBlockStyle}" />
-                                        <TextBlock Text="Preview and use a GIF from your device."
+                                        <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ChooseGif}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_GifDescription}"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Grid>
                             </Button>
                             <TextBlock x:Name="CurrentSelectionSummary" Visibility="Collapsed" TextWrapping="Wrap"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <HyperlinkButton x:Name="RemoveAnimationLink" Content="Remove animation in Settings"
-                                             Click="OpenSettings_Click" HorizontalAlignment="Left" />
+                            <HyperlinkButton x:Name="RemoveAnimationLink" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_RemoveLink}"
+                                            Click="OpenSettings_Click" HorizontalAlignment="Left" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
                         </StackPanel>
 
                         <StackPanel x:Name="EditStagePanel" Spacing="16" Visibility="Collapsed">
                             <Grid x:Name="VideoPreviewPanel" Visibility="Collapsed" MaxWidth="800" MaxHeight="340">
-                                <MediaPlayerElement x:Name="VideoPreview" AreTransportControlsEnabled="False" />
-                                <Image x:Name="PreviewStill" Stretch="Uniform" Visibility="Collapsed" IsHitTestVisible="False" />
+                                <MediaPlayerElement x:Name="VideoPreview" FlowDirection="LeftToRight" AreTransportControlsEnabled="False" />
+                                <Image x:Name="PreviewStill" FlowDirection="LeftToRight" Stretch="Uniform" Visibility="Collapsed" IsHitTestVisible="False" />
                                 <Border x:Name="PreviewLoadingPanel" Visibility="Collapsed" Background="#99000000" IsHitTestVisible="False">
                                     <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                                         <ProgressRing x:Name="PreviewLoadingRing" Width="32" Height="32" IsActive="False" Foreground="White" />
-                                        <TextBlock x:Name="PreviewLoadingText" Text="Loading frame…" Foreground="White" TextAlignment="Center" TextWrapping="Wrap" />
-                                        <TextBlock Text="You can keep adjusting the clip." Foreground="White" FontSize="12" TextAlignment="Center" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="PreviewLoadingText" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_LoadingFrame}" Foreground="White" TextAlignment="Center" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_PreviewHint}" Foreground="White" FontSize="12" TextAlignment="Center" TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Border>
                             </Grid>
                             <ContentControl x:Name="TrimEditorHost" HorizontalContentAlignment="Stretch">
                             <StackPanel x:Name="TrimControlsPanel" Spacing="12" Visibility="Collapsed" SizeChanged="TrimControlsPanel_SizeChanged">
-                                <Grid Margin="0,4,0,0" ColumnSpacing="12">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <local:TextActionPanel Margin="0,4,0,0">
                                     <StackPanel Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock Text="Choose your clip" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ClipHeading}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                         <TextBlock x:Name="SelectionSummary" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="Reset trim" Click="ResetTrim_Click" VerticalAlignment="Center"
-                                            ToolTipService.ToolTip="Select the full video and return the preview to its first frame" />
-                                </Grid>
+                                    <Button Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ResetTrim}" Click="ResetTrim_Click" VerticalAlignment="Center"
+                                            ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ResetTrimTip}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                </local:TextActionPanel>
                                 <local:VideoTimeline x:Name="TrimTimeline"
                                     InteractionStarted="Timeline_InteractionStarted"
                                     InteractionCompleted="Timeline_InteractionCompleted"
                                     FrameChanged="Timeline_FrameChanged" />
-                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                <local:WrappingPanel Spacing="8" HorizontalAlignment="Center">
                                     <Button x:Name="SelectionStartButton" Click="SkipToSelectionBoundary_Click" MinWidth="88"
-                                            AutomationProperties.Name="Jump to start of selection"
-                                            ToolTipService.ToolTip="Jump to the first frame of the selection">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_JumpStartName}"
+                                            ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_JumpStartTip}">
+                                        <Grid ColumnSpacing="6">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                                             <SymbolIcon Symbol="Previous" />
-                                            <TextBlock Text="Start" VerticalAlignment="Center" />
-                                        </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_JumpStart}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        </Grid>
                                     </Button>
-                                    <Button x:Name="PlaySelectionButton" Content="Play" Click="PlaySelection_Click" MinWidth="96"
-                                            ToolTipService.ToolTip="Play or pause the selected clip. Playback loops automatically." />
+                                    <Button x:Name="PlaySelectionButton" Click="PlaySelection_Click" MinWidth="96"
+                                            ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_PlayTip}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
                                     <Button x:Name="SelectionEndButton" Click="SkipToSelectionBoundary_Click" MinWidth="88"
-                                            AutomationProperties.Name="Jump to end of selection"
-                                            ToolTipService.ToolTip="Jump to the last frame of the selection">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <TextBlock Text="End" VerticalAlignment="Center" />
-                                            <SymbolIcon Symbol="Next" />
-                                        </StackPanel>
+                                            AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_JumpEndName}"
+                                            ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_JumpEndTip}">
+                                        <Grid ColumnSpacing="6">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_JumpEnd}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                            <SymbolIcon Grid.Column="1" Symbol="Next" />
+                                        </Grid>
                                     </Button>
-                                </StackPanel>
+                                </local:WrappingPanel>
                                 <TextBlock x:Name="PreviewStatus" Visibility="Collapsed" Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                                           TextWrapping="Wrap" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+                                          TextWrapping="Wrap" FontSize="12" AutomationProperties.LiveSetting="Polite" />
                                 <Grid x:Name="TrimBoundaryGrid">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
@@ -224,21 +229,21 @@
                                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                                         <StackPanel Spacing="8">
                                             <Grid ColumnSpacing="8">
-                                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                                                <TextBlock x:Name="StartTimeHeading" Text="Start" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                                <TextBlock x:Name="StartTimeHeading" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartHeading}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                                 <TextBlock x:Name="StartFrameLabel" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" TextWrapping="Wrap" />
                                             </Grid>
-                                            <TextBox x:Name="StartTimeTextBox" AutomationProperties.Name="Clip start time" AutomationProperties.LabeledBy="{Binding ElementName=StartTimeHeading}"
-                                                TextChanged="TimeTextBox_TextChanged" LostFocus="TimeTextBox_LostFocus" KeyDown="TimeTextBox_KeyDown" PlaceholderText="Seconds or mm:ss.fff" />
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <RepeatButton x:Name="StartBackButton" Content="−1 frame" Tag="StartBack" Click="NudgeBoundary_Click"
-                                                    AutomationProperties.Name="Move start one frame earlier" ToolTipService.ToolTip="Move start exactly one frame earlier" />
-                                                <RepeatButton x:Name="StartForwardButton" Content="+1 frame" Tag="StartForward" Click="NudgeBoundary_Click"
-                                                    AutomationProperties.Name="Move start one frame later" ToolTipService.ToolTip="Move start exactly one frame later" />
-                                            </StackPanel>
-                                            <Button Click="StartHere_Click" ToolTipService.ToolTip="Use the current preview frame as the first included frame">
-                                                <TextBlock Text="Set start to current frame" TextWrapping="Wrap" />
+                                            <TextBox x:Name="StartTimeTextBox" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartTimeName}" AutomationProperties.LabeledBy="{Binding ElementName=StartTimeHeading}"
+                                                TextChanged="TimeTextBox_TextChanged" LostFocus="TimeTextBox_LostFocus" KeyDown="TimeTextBox_KeyDown" PlaceholderText="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_TimePlaceholder}" FlowDirection="LeftToRight" />
+                                            <local:WrappingPanel Spacing="8">
+                                                <RepeatButton x:Name="StartBackButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_BackFrame}" Tag="StartBack" Click="NudgeBoundary_Click"
+                                                    AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartBackName}" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartBackTip}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                                <RepeatButton x:Name="StartForwardButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ForwardFrame}" Tag="StartForward" Click="NudgeBoundary_Click"
+                                                    AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartForwardName}" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartForwardTip}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                            </local:WrappingPanel>
+                                            <Button Click="StartHere_Click" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartHereTip}">
+                                                <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_StartHere}" TextWrapping="Wrap" />
                                             </Button>
                                         </StackPanel>
                                     </Border>
@@ -247,22 +252,22 @@
                                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                                         <StackPanel Spacing="8">
                                             <Grid ColumnSpacing="8">
-                                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                                                <TextBlock x:Name="EndTimeHeading" Text="End" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                                <TextBlock x:Name="EndTimeHeading" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndHeading}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                                 <TextBlock x:Name="EndFrameLabel" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" TextWrapping="Wrap" />
                                             </Grid>
-                                            <TextBox x:Name="EndTimeTextBox" AutomationProperties.Name="Clip end time" AutomationProperties.LabeledBy="{Binding ElementName=EndTimeHeading}"
-                                                ToolTipService.ToolTip="End time is just after the last included frame."
-                                                TextChanged="TimeTextBox_TextChanged" LostFocus="TimeTextBox_LostFocus" KeyDown="TimeTextBox_KeyDown" PlaceholderText="Seconds or mm:ss.fff" />
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <RepeatButton x:Name="EndBackButton" Content="−1 frame" Tag="EndBack" Click="NudgeBoundary_Click"
-                                                    AutomationProperties.Name="Move end one frame earlier" ToolTipService.ToolTip="Move end exactly one frame earlier" />
-                                                <RepeatButton x:Name="EndForwardButton" Content="+1 frame" Tag="EndForward" Click="NudgeBoundary_Click"
-                                                    AutomationProperties.Name="Move end one frame later" ToolTipService.ToolTip="Move end exactly one frame later" />
-                                            </StackPanel>
-                                            <Button Click="EndHere_Click" ToolTipService.ToolTip="Include the current preview frame as the last frame">
-                                                <TextBlock Text="Set end to current frame" TextWrapping="Wrap" />
+                                            <TextBox x:Name="EndTimeTextBox" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndTimeName}" AutomationProperties.LabeledBy="{Binding ElementName=EndTimeHeading}"
+                                                ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndTimeTip}"
+                                                TextChanged="TimeTextBox_TextChanged" LostFocus="TimeTextBox_LostFocus" KeyDown="TimeTextBox_KeyDown" PlaceholderText="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_TimePlaceholder}" FlowDirection="LeftToRight" />
+                                            <local:WrappingPanel Spacing="8">
+                                                <RepeatButton x:Name="EndBackButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_BackFrame}" Tag="EndBack" Click="NudgeBoundary_Click"
+                                                    AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndBackName}" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndBackTip}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                                <RepeatButton x:Name="EndForwardButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ForwardFrame}" Tag="EndForward" Click="NudgeBoundary_Click"
+                                                    AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndForwardName}" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndForwardTip}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                            </local:WrappingPanel>
+                                            <Button Click="EndHere_Click" ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndHereTip}">
+                                                <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_EndHere}" TextWrapping="Wrap" />
                                             </Button>
                                         </StackPanel>
                                     </Border>
@@ -277,135 +282,140 @@
                                           HorizontalContentAlignment="Stretch">
                                     <Expander.Header>
                                         <StackPanel Spacing="4">
-                                            <TextBlock Text="Output settings" />
-                                            <TextBlock x:Name="OutputSettingsSummary" Text="Original resolution and frame rate"
+                                            <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_OutputHeading}" TextWrapping="Wrap" />
+                                            <TextBlock x:Name="OutputSettingsSummary" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_OutputOriginal}"
                                                        FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Expander.Header>
                                     <StackPanel x:Name="ComboSettingsStack" Spacing="12" Visibility="Collapsed">
-                                        <ComboBox x:Name="ComboResolution" Header="Resolution" HorizontalAlignment="Stretch"
-                                                  SelectionChanged="ComboResolution_SelectionChanged" />
-                                        <ComboBox x:Name="ComboFps" Header="Frame rate" HorizontalAlignment="Stretch"
-                                                  SelectionChanged="ComboResolution_SelectionChanged" />
+                                        <ComboBox x:Name="ComboResolution" Header="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Resolution}" HorizontalAlignment="Stretch"
+                                                  SelectionChanged="ComboResolution_SelectionChanged" HeaderTemplate="{StaticResource WrappingLabelTemplate}" />
+                                        <ComboBox x:Name="ComboFps" Header="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_FrameRate}" HorizontalAlignment="Stretch"
+                                                  SelectionChanged="ComboResolution_SelectionChanged" HeaderTemplate="{StaticResource WrappingLabelTemplate}" />
                                     </StackPanel>
                                 </Expander>
                             </ContentControl>
-                            <InfoBar x:Name="FileSizeWarning" Title="Temporary space estimate" IsClosable="False"
+                            <InfoBar x:Name="FileSizeWarning" Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_SpaceTitle}" IsClosable="False"
                                      IsOpen="False" Message="" Severity="Warning" />
                         </StackPanel>
 
                         <StackPanel x:Name="PreviewStagePanel" Spacing="16" Visibility="Collapsed">
-                            <InfoBar x:Name="CompletionPanel" Title="Applied successfully" IsOpen="True" IsClosable="False"
+                            <InfoBar x:Name="CompletionPanel" Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_AppliedTitle}" IsOpen="True" IsClosable="False"
                                      Visibility="Collapsed" Severity="Success" AutomationProperties.LiveSetting="Polite"
-                                     Message="The lock-screen files were updated. Lock your PC to check the animation." />
+                                     Message="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_AppliedMessage}" />
                             <Border MaxHeight="340" MinHeight="120" HorizontalAlignment="Stretch" Padding="4"
                                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
-                                <Image x:Name="currentImage" Stretch="Uniform" MaxHeight="330"
-                                       AutomationProperties.Name="Prepared lock-screen animation" />
+                                <Image x:Name="currentImage" FlowDirection="LeftToRight" Stretch="Uniform" MaxHeight="330"
+                                       AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_PreviewName}" />
                             </Border>
                             <TextBlock x:Name="PreparedSummary" TextWrapping="Wrap"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <InfoBar x:Name="SetModeWarning" Title="Check your lock screen mode" IsClosable="False"
+                            <InfoBar x:Name="SetModeWarning" Title="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ModeTitle}" IsClosable="False"
                                      IsOpen="False" Severity="Warning"
-                                     Message="Windows may be using Slideshow or Spotlight. Choose Picture in Windows Settings before setting your animation." />
+                                     Message="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_ModeMessage}" />
                             <StackPanel x:Name="SaveGeneratedGifPanel" Spacing="6" Visibility="Collapsed">
                                 <Button x:Name="SaveGeneratedGifButton" Click="SaveGeneratedGifButton_Click"
-                                        ToolTipService.ToolTip="Save a copy of the generated GIF to a folder you choose">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_SaveGifTip}">
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                                         <FontIcon Glyph="&#xE74E;" FontSize="16" />
-                                        <TextBlock Text="Save GIF…" />
-                                    </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_SaveGif}" TextWrapping="Wrap" />
+                                    </Grid>
                                 </Button>
-                                <TextBlock Text="Keep a copy to use again with Choose GIF."
+                                <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_SaveGifHint}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                             </StackPanel>
-                            <Button x:Name="DiagnosticsButton" Content="Open Diagnostics" Click="OpenDiagnostics_Click"
-                                    Visibility="Collapsed" HorizontalAlignment="Left" />
+                            <Button x:Name="DiagnosticsButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_OpenDiagnostics}" Click="OpenDiagnostics_Click"
+                                    Visibility="Collapsed" HorizontalAlignment="Left" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
 
-                <StackPanel Grid.Row="2" Spacing="10">
-                    <StackPanel x:Name="OperationProgressPanel" Spacing="8" Visibility="Collapsed">
-                        <Grid ColumnSpacing="10">
+                <ScrollViewer Grid.Row="2" IsTabStop="False" HorizontalContentAlignment="Stretch" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="10">
+                        <StackPanel x:Name="OperationProgressPanel" Spacing="8" Visibility="Collapsed">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ProgressRing x:Name="OperationProgressRing" Width="20" Height="20" IsActive="False" />
+                                <TextBlock x:Name="OperationProgressText" Grid.Column="1" VerticalAlignment="Center"
+                                          TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                            </Grid>
+                        </StackPanel>
+                        <ProgressBar x:Name="GenerateLoading" Visibility="Collapsed" Value="0"
+                                     AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_GenerateProgress}" />
+                        <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <ProgressRing x:Name="OperationProgressRing" Width="20" Height="20" IsActive="False" />
-                            <TextBlock x:Name="OperationProgressText" Grid.Column="1" VerticalAlignment="Center"
-                                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                            <Button x:Name="BackButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Back}" Click="Back_Click" Visibility="Collapsed" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                            <StackPanel Grid.Column="1" Spacing="8" HorizontalAlignment="Right">
+                                <Button x:Name="ContinueSelectionButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Continue}" Click="ContinueSelection_Click"
+                                        Visibility="Collapsed" Style="{ThemeResource AccentButtonStyle}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                <Button x:Name="GenerateButton" Content="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Generate}" Click="GenerateButton_Click" IsEnabled="False"
+                                        Visibility="Collapsed" Style="{ThemeResource AccentButtonStyle}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                                <Button x:Name="ApplyButton" Click="SetLockscreenButton_click" IsEnabled="False"
+                                        Visibility="Collapsed" Style="{ThemeResource AccentButtonStyle}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                            </StackPanel>
+                            <Button x:Name="HelpButton" Grid.Column="2" Width="32" Height="32" Padding="0"
+                                    ToolTipService.ToolTip="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Help}" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_Help}">
+                                <FontIcon FontSize="16" Glyph="&#xE897;" />
+                                <Button.Flyout>
+                                    <Flyout Placement="Top">
+                                        <StackPanel MaxWidth="280" Margin="8" Spacing="12">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock FontWeight="SemiBold" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_HelpHow}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_HelpSteps}"
+                                                          TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <StackPanel Spacing="4">
+                                                <TextBlock FontWeight="SemiBold" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_HelpProblem}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_HelpPicture}"
+                                                          TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <StackPanel Spacing="4">
+                                                <TextBlock FontWeight="SemiBold" Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_HelpMonitor}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_HelpReapply}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
                         </Grid>
                     </StackPanel>
-                    <ProgressBar x:Name="GenerateLoading" Visibility="Collapsed" Value="0"
-                                 AutomationProperties.Name="GIF generation progress" />
-                    <Grid ColumnSpacing="8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Button x:Name="BackButton" Content="Back" Click="Back_Click" Visibility="Collapsed" />
-                        <StackPanel Grid.Column="1" Spacing="8" HorizontalAlignment="Right">
-                            <Button x:Name="ContinueSelectionButton" Content="Continue" Click="ContinueSelection_Click"
-                                    Visibility="Collapsed" Style="{ThemeResource AccentButtonStyle}" />
-                            <Button x:Name="GenerateButton" Content="Continue" Click="GenerateButton_Click" IsEnabled="False"
-                                    Visibility="Collapsed" Style="{ThemeResource AccentButtonStyle}" />
-                            <Button x:Name="ApplyButton" Content="Set lock screen" Click="SetLockscreenButton_click" IsEnabled="False"
-                                    Visibility="Collapsed" Style="{ThemeResource AccentButtonStyle}" />
-                        </StackPanel>
-                        <Button x:Name="HelpButton" Grid.Column="2" Width="32" Height="32" Padding="0"
-                                ToolTipService.ToolTip="Lock-screen help" AutomationProperties.Name="Lock-screen help">
-                            <FontIcon FontSize="16" Glyph="&#xE897;" />
-                            <Button.Flyout>
-                                <Flyout Placement="Top">
-                                    <StackPanel MaxWidth="280" Margin="8" Spacing="12">
-                                        <StackPanel Spacing="4">
-                                            <TextBlock FontWeight="SemiBold" Text="How does this work?" TextWrapping="Wrap" />
-                                            <TextBlock Text="Choose a video or GIF. For video, edit the clip and select Continue to generate a preview. Then select Set lock screen."
-                                                       TextWrapping="Wrap" />
-                                        </StackPanel>
-                                        <StackPanel Spacing="4">
-                                            <TextBlock FontWeight="SemiBold" Text="Animation not showing?" TextWrapping="Wrap" />
-                                            <TextBlock Text="Choose a picture in Windows lock-screen settings first, then try Set lock screen again. A successful apply confirms the files were updated; lock your PC to check playback."
-                                                       TextWrapping="Wrap" />
-                                        </StackPanel>
-                                        <StackPanel Spacing="4">
-                                            <TextBlock FontWeight="SemiBold" Text="Changed your monitor resolution?" TextWrapping="Wrap" />
-                                            <TextBlock Text="Set the GIF again after changing your primary monitor's resolution." TextWrapping="Wrap" />
-                                        </StackPanel>
-                                    </StackPanel>
-                                </Flyout>
-                            </Button.Flyout>
-                        </Button>
-                    </Grid>
-                </StackPanel>
-            </Grid>
+                </ScrollViewer>
+            </local:PageRegionsGrid>
         </ContentControl>
     <!-- Outside the ScrollView so loading is always visible and blocks inactive controls. -->
     <Grid x:Name="VideoLoadPanel" Visibility="Collapsed" Background="#99000000"
           KeyDown="VideoLoadPanel_KeyDown" TabFocusNavigation="Cycle">
-        <Border MaxWidth="440" Margin="24" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center"
-                Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
-                BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12">
-            <StackPanel Spacing="16">
-                <TextBlock Text="Preparing your video" Style="{ThemeResource SubtitleTextBlockStyle}"
-                           TextAlignment="Center" TextWrapping="Wrap" />
-                <TextBlock x:Name="VideoLoadFileName" TextTrimming="CharacterEllipsis" TextAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <TextBlock Text="Reading the video so you can select exact frames. Editing will be available when this finishes. Longer videos can take a little while."
-                           TextWrapping="Wrap" TextAlignment="Center" />
-                <ProgressBar x:Name="VideoLoadProgress" Minimum="0" Maximum="100" Value="0"
-                             HorizontalAlignment="Stretch" AutomationProperties.Name="Video frame loading progress" />
-                <TextBlock x:Name="VideoLoadPercentage" Visibility="Collapsed" TextAlignment="Center"
-                           TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <TextBlock x:Name="VideoLoadStatus" Text="Reading video details…" TextWrapping="Wrap"
-                           TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
-                <Button x:Name="CancelVideoLoadButton" Content="Cancel" Click="CancelVideoLoad_Click"
-                        HorizontalAlignment="Center" MinWidth="120" AutomationProperties.Name="Cancel video loading" />
-            </StackPanel>
-        </Border>
+        <ScrollViewer IsTabStop="False" HorizontalContentAlignment="Stretch" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center">
+            <Border MaxWidth="440" Margin="24" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                    BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_PreparingTitle}" Style="{ThemeResource SubtitleTextBlockStyle}"
+                               TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock x:Name="VideoLoadFileName" TextWrapping="Wrap" TextAlignment="Center"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_PreparingDescription}"
+                              TextWrapping="Wrap" TextAlignment="Center" />
+                    <ProgressBar x:Name="VideoLoadProgress" Minimum="0" Maximum="100" Value="0"
+                                 HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_LoadProgress}" />
+                    <TextBlock x:Name="VideoLoadPercentage" Visibility="Collapsed" TextAlignment="Center"
+                              TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="VideoLoadStatus" TextWrapping="Wrap"
+                               TextAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                    <Button x:Name="CancelVideoLoadButton" Click="CancelVideoLoad_Click"
+                            HorizontalAlignment="Center" MinWidth="120" AutomationProperties.Name="{Binding Revision, Source={StaticResource Strings}, Converter={StaticResource Strings}, ConverterParameter=MainUI_CancelLoadName}" ContentTemplate="{StaticResource WrappingLabelTemplate}" />
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
     </Grid>
 
     </Grid>

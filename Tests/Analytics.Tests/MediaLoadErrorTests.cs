@@ -247,14 +247,15 @@ internal static class MediaLoadErrorTests
             }
         )
         {
-            var message = MediaFailureGuidance.Message(error, "Generic failure.");
+            var message = MediaFailureGuidance.MessageKey(error, "Generic failure.");
             Check(
-                message != "Generic failure." && !message.Contains("private", StringComparison.OrdinalIgnoreCase),
-                "Known failures have safe, actionable guidance."
+                message.StartsWith("Main_Media", StringComparison.Ordinal)
+                    && !message.Contains("private", StringComparison.OrdinalIgnoreCase),
+                "Known failures have a safe, localized guidance key."
             );
         }
         Check(
-            MediaFailureGuidance.Message(new COMException(PrivateDetail, -2147467259), "Generic failure.") == "Generic failure.",
+            MediaFailureGuidance.MessageKey(new COMException(PrivateDetail, -2147467259), "Generic failure.") == "Generic failure.",
             "E_FAIL does not invent a specific cause."
         );
     }

@@ -103,7 +103,7 @@ internal static class FeaturePreferenceTests
             };
             var status = LockscreenPrerequisites.ImageFeature(new Version(10, 0, 26200), custom);
             check(
-                status.Detail.Contains("73") && status.Detail.Contains("not been verified"),
+                status is { FeatureId: 73, DetailKey: "Main_FeatureCustomOff" },
                 "Custom feature prerequisites display the selected ID without promising GIF compatibility"
             );
         }

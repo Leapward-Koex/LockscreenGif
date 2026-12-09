@@ -9,16 +9,25 @@ public static class DiagnosticAnalyzer
         var findings = new List<DiagnosticFinding>();
         if (!string.IsNullOrEmpty(session.Error))
         {
-            findings.Add(new("Test needs attention", session.Error, "Warning"));
+            findings.Add(
+                new("Test needs attention", session.Error, "Warning") { Presentation = new("Diag_AttentionTitle", "Diag_AttentionDetail") }
+            );
         }
 
         if (session.Gif is { Error: not null } gifError)
         {
-            findings.Add(new("Source inspection failed", gifError.Error!, "Error"));
+            findings.Add(
+                new("Source inspection failed", gifError.Error!, "Error") { Presentation = new("Diag_InspectTitle", "Diag_InspectDetail") }
+            );
         }
         else if (session.Gif is { IsAnimated: false })
         {
-            findings.Add(new("Source is not a multi-frame GIF", "Use an animated source or run the reference-animation test.", "Error"));
+            findings.Add(
+                new("Source is not a multi-frame GIF", "Use an animated source or run the reference-animation test.", "Error")
+                {
+                    Presentation = new("Diag_StaticTitle", "Diag_StaticDetail"),
+                }
+            );
         }
 
         if (session.ApplyResult is { } apply)
@@ -42,11 +51,19 @@ public static class DiagnosticAnalyzer
                     "Both events must be observed in this Windows session for a complete test. Repeat the lock/unlock cycle and retain the export if it remains incomplete.",
                     "Warning"
                 )
+                {
+                    Presentation = new("Diag_CycleIncompleteTitle", "Diag_CycleIncompleteDetail"),
+                }
             );
         }
         else
         {
-            findings.Add(new("Lock/unlock cycle observed", "Windows reported both locking and unlocking during this test.", "Success"));
+            findings.Add(
+                new("Lock/unlock cycle observed", "Windows reported both locking and unlocking during this test.", "Success")
+                {
+                    Presentation = new("Diag_CycleObservedTitle", "Diag_CycleObservedDetail"),
+                }
+            );
         }
 
         if (!session.MonitoringComplete || session.Snapshots.Any(s => !s.Complete))
@@ -57,6 +74,9 @@ public static class DiagnosticAnalyzer
                     "Some evidence was unavailable, unstable, or outside the collection budget. Unobserved changes cannot be ruled out. Repeat the capture and retain the export if the gap recurs.",
                     "Warning"
                 )
+                {
+                    Presentation = new("Diag_GapsTitle", "Diag_GapsDetail"),
+                }
             );
         }
 
@@ -69,6 +89,11 @@ public static class DiagnosticAnalyzer
                     session.Observation == "Animated correctly" ? "Success" : "Warning",
                     "User reported"
                 )
+                {
+                    Presentation = string.IsNullOrWhiteSpace(session.ObservationSurface)
+                        ? new("Diag_ObservationTitle", "Diag_ObservationText", session.Observation)
+                        : new("Diag_ObservationTitle", "Diag_ObservationSurface", session.Observation, session.ObservationSurface),
+                }
             );
         }
 
@@ -81,6 +106,9 @@ public static class DiagnosticAnalyzer
                     "Info",
                     "Experimental"
                 )
+                {
+                    Presentation = new("Diag_ComparisonTitle", "Diag_ComparisonDetail"),
+                }
             );
         }
 

@@ -59,79 +59,2098 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppDisplayName" xml:space="preserve">
-    <value>LockscreenGif</value>
+    <value>Lockscreen Gif</value>
+    <comment>Main window title. Official product name. Keep Lockscreen Gif in Latin letters in every language.</comment>
   </data>
-	<data name="AppDescription" xml:space="preserve">
-		<value>LockscreenGif</value>
-  	</data>
-  <data name="Main_Title.Text" xml:space="preserve">
-    <value>Main</value>
-    <comment>Page title for MainPage</comment>
+  <data name="App_FatalTitle" xml:space="preserve">
+    <value>Fatal error</value>
+    <comment>Title of the emergency Windows dialog before the app shuts down due to an unrecoverable error. Short and serious.</comment>
   </data>
-  <data name="AppNotificationSuccess" xml:space="preserve">
-    <value>&lt;toast&gt;
-  &lt;visual&gt;
-    &lt;binding template="ToastGeneric"&gt;
-      &lt;text&gt;Successfully applied as lockscreen&lt;/text&gt;
-      &lt;text&gt;&lt;/text&gt;
-      &lt;image placement="appLogoOverride" hint-crop="circle" src="{0}Assets/WindowIcon.ico"/&gt;
-    &lt;/binding&gt;
-  &lt;/visual&gt;
-&lt;/toast&gt;</value>
+  <data name="App_FatalMessage" xml:space="preserve">
+    <value>Lockscreen Gif encountered an unexpected error and must close.</value>
+    <comment>Body of the crash dialog, followed by technical details in their original language. Keep the product name Lockscreen Gif. No recovery is possible in this session.</comment>
   </data>
-  <data name="AppNotificationFailure" xml:space="preserve">
-    <value>&lt;toast&gt;
-  &lt;visual&gt;
-    &lt;binding template="ToastGeneric"&gt;
-      &lt;text&gt;Failed to apply lockscreen&lt;/text&gt;
-      &lt;text&gt;&lt;/text&gt;
-      &lt;image placement="appLogoOverride" hint-crop="circle" src="{0}Assets/WindowIcon.ico"/&gt;
-    &lt;/binding&gt;
-  &lt;/visual&gt;
-&lt;/toast&gt;</value>
+  <data name="ShellUI_AnalyticsTitle" xml:space="preserve">
+    <value>Usage analytics are enabled</value>
+    <comment>First-launch information banner above navigation. Tell users usage analytics are already on, without inviting them to enable them.</comment>
   </data>
-  <data name="AppVideoLoadNotificationFailure" xml:space="preserve">
-    <value>&lt;toast&gt;
-  &lt;visual&gt;
-    &lt;binding template="ToastGeneric"&gt;
-      &lt;text&gt;Failed to load video&lt;/text&gt;
-      &lt;text&gt;&lt;/text&gt;
-      &lt;image placement="appLogoOverride" hint-crop="circle" src="{0}Assets/WindowIcon.ico"/&gt;
-    &lt;/binding&gt;
-  &lt;/visual&gt;
-&lt;/toast&gt;</value>
+  <data name="ShellUI_AnalyticsMessage" xml:space="preserve">
+    <value>Lockscreen Gif shares feature use and operation outcomes with PostHog in the EU to help improve the app. You can opt out in Settings &gt; Analytics. Filenames, media, and diagnostic logs are never included.</value>
+    <comment>First-launch privacy notice. Preserve Lockscreen Gif, PostHog, EU location, the exclusion of all three types of data and the route through Settings to Analytics. Match menu labels.</comment>
   </data>
-  <data name="AppNotificationDeleteFailure" xml:space="preserve">
-    <value>&lt;toast&gt;
-  &lt;visual&gt;
-    &lt;binding template="ToastGeneric"&gt;
-      &lt;text&gt;Failed to remove animated lockscreen&lt;/text&gt;
-      &lt;text&gt;&lt;/text&gt;
-      &lt;image placement="appLogoOverride" hint-crop="circle" src="{0}Assets/WindowIcon.ico"/&gt;
-    &lt;/binding&gt;
-  &lt;/visual&gt;
-&lt;/toast&gt;</value>
+  <data name="ShellUI_OpenSettings" xml:space="preserve">
+    <value>Open settings</value>
+    <comment>Action on the first-launch privacy notice. Opens app Settings so the user can turn off analytics. Short imperative.</comment>
   </data>
-  <data name="AppNotificationDeletePartialFailure" xml:space="preserve">
-    <value>&lt;toast&gt;
-  &lt;visual&gt;
-    &lt;binding template="ToastGeneric"&gt;
-      &lt;text&gt;Failed to remove all files. {1} success and {2} failures&lt;/text&gt;
-      &lt;text&gt;&lt;/text&gt;
-      &lt;image placement="appLogoOverride" hint-crop="circle" src="{0}Assets/WindowIcon.ico"/&gt;
-    &lt;/binding&gt;
-  &lt;/visual&gt;
-&lt;/toast&gt;</value>
+  <data name="ShellUI_Home" xml:space="preserve">
+    <value>Lockscreen</value>
+    <comment>Top navigation tab for choosing, editing and applying the animation. Windows lock screen, not the command to lock the computer. Keep short.</comment>
   </data>
-  <data name="AppNotificationDeleteSuccess" xml:space="preserve">
-    <value>&lt;toast&gt;
-  &lt;visual&gt;
-    &lt;binding template="ToastGeneric"&gt;
-      &lt;text&gt;Successfully removed animated lockscreen&lt;/text&gt;
-      &lt;text&gt;&lt;/text&gt;
-      &lt;image placement="appLogoOverride" hint-crop="circle" src="{0}Assets/WindowIcon.ico"/&gt;
-    &lt;/binding&gt;
-  &lt;/visual&gt;
-&lt;/toast&gt;</value>
+  <data name="ShellUI_Diagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+    <comment>Top navigation tab for tests that explain lock-screen issues. Use the same noun as the Diagnostics page title.</comment>
+  </data>
+  <data name="ShellUI_Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Top navigation tab for app preferences. Match the Settings heading. Keep short for narrow windows.</comment>
+  </data>
+  <data name="SettingsUI_Title" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Settings page title. Same term as the navigation tab for app preferences.</comment>
+  </data>
+  <data name="SettingsUI_Language" xml:space="preserve">
+    <value>Language</value>
+    <comment>Settings dropdown label above a list of native language names. Refers to the app display language, independent of Windows.</comment>
+  </data>
+  <data name="SettingsUI_LanguageSaveTitle" xml:space="preserve">
+    <value>Could not save the language</value>
+    <comment>Settings warning heading after the chosen display language could not be written to disk. Switching the visible UI still succeeded.</comment>
+  </data>
+  <data name="SettingsUI_LanguageSaveMessage" xml:space="preserve">
+    <value>This language applies for this session. Select it again to retry before closing the app.</value>
+    <comment>Settings warning below the language picker. The new language lasts until the app closes. Reselecting it attempts to save again.</comment>
+  </data>
+  <data name="SettingsUI_LockSection" xml:space="preserve">
+    <value>Lockscreen</value>
+    <comment>Settings section heading for how the Windows lock-screen image is applied. Noun, not a command to lock the PC.</comment>
+  </data>
+  <data name="SettingsUI_ApiToggle" xml:space="preserve">
+    <value>Enable Windows lockscreen API</value>
+    <comment>Settings switch. When on, first ask Windows to set the lock-screen picture through its API. Keep Windows and API.</comment>
+  </data>
+  <data name="SettingsUI_ApiEnabled" xml:space="preserve">
+    <value>Enabled</value>
+    <comment>On state beside the optional Windows API switch. It describes this extra step, not whether animation currently works.</comment>
+  </data>
+  <data name="SettingsUI_ApiDisabled" xml:space="preserve">
+    <value>Disabled</value>
+    <comment>Off state beside the optional Windows API switch. The user can still apply GIFs. Keep short.</comment>
+  </data>
+  <data name="SettingsUI_ApiDescription" xml:space="preserve">
+    <value>May help with applying the lockscreen in some scenarios. Windows sets the lockscreen image before the app applies the GIF. Off by default. This setting is shared with Diagnostics and saved between restarts.</value>
+    <comment>Settings explanation for the optional Windows API step. Preserve order, default off, sharing with Diagnostics and persistence. Do not promise a fix.</comment>
+  </data>
+  <data name="SettingsUI_ApiSaveTitle" xml:space="preserve">
+    <value>Could not save the lockscreen preference</value>
+    <comment>Settings warning heading. The preference for using the Windows API failed to save, not the lock-screen picture.</comment>
+  </data>
+  <data name="SettingsUI_PreferenceSaveMessage" xml:space="preserve">
+    <value>The setting applies for this session, but could not be saved. Toggle it again to retry before closing the app.</value>
+    <comment>Settings warning for a toggle whose current value is active in memory only. Toggling again retries saving before exit.</comment>
+  </data>
+  <data name="SettingsUI_VideoSection" xml:space="preserve">
+    <value>Video editing</value>
+    <comment>Settings group heading for options affecting the video editor, not a button to open a file.</comment>
+  </data>
+  <data name="SettingsUI_HardwareToggle" xml:space="preserve">
+    <value>Use hardware decoding</value>
+    <comment>Settings switch for using the GPU to decode video frames. Decoding means reading video, not creating or encoding the GIF.</comment>
+  </data>
+  <data name="SettingsUI_HardwareOn" xml:space="preserve">
+    <value>Enabled</value>
+    <comment>On label for accelerated video decoding. Refers to the selected preference, not a guarantee that the GPU is in use.</comment>
+  </data>
+  <data name="SettingsUI_HardwareOff" xml:space="preserve">
+    <value>Disabled</value>
+    <comment>Off label for accelerated video decoding. CPU decoding remains available.</comment>
+  </data>
+  <data name="SettingsUI_HardwareDescription" xml:space="preserve">
+    <value>Accelerates initial frame loading when supported. Videos automatically use CPU decoding when needed. Changes apply the next time you select a video.</value>
+    <comment>Settings explanation below hardware decoding. Applies to the next video opened. CPU fallback is automatic. Preserve CPU.</comment>
+  </data>
+  <data name="SettingsUI_VideoSaveTitle" xml:space="preserve">
+    <value>Could not save the video editing preference</value>
+    <comment>Settings warning heading about saving the hardware decoding preference, not about saving a media file.</comment>
+  </data>
+  <data name="SettingsUI_LogsSection" xml:space="preserve">
+    <value>Logs</value>
+    <comment>Settings section title for local application log files used in troubleshooting. Noun, unrelated to signing in.</comment>
+  </data>
+  <data name="SettingsUI_LogsDescription" xml:space="preserve">
+    <value>Open the application logs or save a ZIP copy for troubleshooting.</value>
+    <comment>Settings instructions. Users can inspect local application logs or export a ZIP archive, no automatic upload. Preserve ZIP.</comment>
+  </data>
+  <data name="SettingsUI_OpenLogs" xml:space="preserve">
+    <value>Open log folder</value>
+    <comment>Settings button. Opens the folder containing application logs in Windows File Explorer. Short imperative.</comment>
+  </data>
+  <data name="SettingsUI_SaveLogs" xml:space="preserve">
+    <value>Save logs as ZIP…</value>
+    <comment>Settings button opening a file picker for a ZIP archive of application logs. Keep ZIP and trailing ellipsis.</comment>
+  </data>
+  <data name="SettingsUI_SavingLogs" xml:space="preserve">
+    <value>Saving logs…</value>
+    <comment>Settings progress beside a spinner while a local ZIP of logs is written. Ongoing action, retain ellipsis.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsSection" xml:space="preserve">
+    <value>Analytics</value>
+    <comment>Settings heading for optional usage analytics. Use the same term as the destination in the first-launch notice.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsToggle" xml:space="preserve">
+    <value>Share usage analytics</value>
+    <comment>Settings switch label. Share anonymous app usage analytics, not the user's GIF, logs or screen. Keep neutral.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsOn" xml:space="preserve">
+    <value>Enabled</value>
+    <comment>State of the Settings switch for sending usage analytics. Concise enabled status.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsOff" xml:space="preserve">
+    <value>Disabled</value>
+    <comment>State of the Settings switch for sending usage analytics. Concise disabled status.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsScope" xml:space="preserve">
+    <value>Help improve Lockscreen Gif by sharing which features are used, whether operations succeed, how long they take, and compatibility details: app and Windows versions, Windows edition, languages and locales, system and app architecture, and whether the app runs as administrator or in a remote session.</value>
+    <comment>Settings privacy explanation. Preserve each category collected. Administrator and remote session are execution conditions. Languages and regional formats are different.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsDestination" xml:space="preserve">
+    <value>Events are sent to PostHog in the EU with a random installation ID. Filenames, file paths, media, diagnostic logs, and exception messages are never included.</value>
+    <comment>Settings privacy disclosure. Preserve PostHog, EU hosting, random installation ID, and the complete list of data that is never included.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsOptOut" xml:space="preserve">
+    <value>Turning this off records one final opt-out event, stops usage analytics, and discards other pending events on this PC. Data already sent is not removed. Turning it back on creates a new installation ID.</value>
+    <comment>Settings privacy disclosure. Preserve the single final opt-out event, discarding pending data on this PC, retention of previously sent data and new ID after re-enabling.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsSaveTitle" xml:space="preserve">
+    <value>Could not save the analytics preference</value>
+    <comment>Settings warning heading. Saving the analytics preference to disk failed. Distinguish this from a failed upload.</comment>
+  </data>
+  <data name="SettingsUI_AnalyticsSaveMessage" xml:space="preserve">
+    <value>Sharing is off for this session, but the preference could not be saved. Try again before closing the app.</value>
+    <comment>Settings privacy warning. Sharing stays off for this session even though saving failed. Do not imply permanent opt-out.</comment>
+  </data>
+  <data name="SettingsUI_FeatureIdSection" xml:space="preserve">
+    <value>Lock-screen feature ID</value>
+    <comment>Advanced Settings heading for the numeric ID of the Windows lock-screen feature. ID identifies a feature, never a user.</comment>
+  </data>
+  <data name="SettingsUI_FeatureIdCaution" xml:space="preserve">
+    <value>This feature ID may change in future versions of Windows. Only use a replacement ID that has been verified for your Windows version.</value>
+    <comment>Advanced Settings caution. A replacement feature ID must be verified for the user's Windows version. Do not imply that any ID will work.</comment>
+  </data>
+  <data name="SettingsUI_FeatureIdLabel" xml:space="preserve">
+    <value>Feature ID</value>
+    <comment>Label of the numeric input in Settings. Windows feature identifier, unrelated to installation or analytics ID.</comment>
+  </data>
+  <data name="SettingsUI_SaveId" xml:space="preserve">
+    <value>Save ID</value>
+    <comment>Settings button saving the numeric Windows feature ID. This does not enable the feature. Keep concise.</comment>
+  </data>
+  <data name="SettingsUI_ResetId" xml:space="preserve">
+    <value>Reset to default</value>
+    <comment>Settings button restoring the built-in feature ID. Does not change the Windows feature state or reset other preferences.</comment>
+  </data>
+  <data name="SettingsUI_FeatureIdEffect" xml:space="preserve">
+    <value>Saving or resetting the ID updates which feature the app checks and controls. It does not enable, disable, or restore any Windows feature.</value>
+    <comment>Settings explanation. Saving or resetting this numeric identifier changes the target for future operations only. Preserve all three negated actions.</comment>
+  </data>
+  <data name="SettingsUI_FeatureSection" xml:space="preserve">
+    <value>Windows lock-screen feature</value>
+    <comment>Settings heading for a Windows feature controlling image loading on the lock screen. Distinct from the animation.</comment>
+  </data>
+  <data name="SettingsUI_FeatureDescription" xml:space="preserve">
+    <value>Enable the Windows image-loading feature that animated GIF support disables.</value>
+    <comment>Settings description. Enabling restores the Windows image loader that must be disabled for animated GIF support. Preserve the direction of the change.</comment>
+  </data>
+  <data name="SettingsUI_FeatureWarningTitle" xml:space="preserve">
+    <value>This will break animated GIF lockscreens</value>
+    <comment>Strong warning heading above a Windows setting. Enabling the OS feature breaks animated GIF playback. Do not soften this warning.</comment>
+  </data>
+  <data name="SettingsUI_FeatureWarning" xml:space="preserve">
+    <value>Enabling this feature will break animated GIF lockscreens on Windows 11 25H2 or later. Keep it disabled to use animated GIFs.</value>
+    <comment>Settings warning. To keep animated GIFs working, leave the Windows feature disabled. Preserve Windows 11 25H2 and the words meaning or later.</comment>
+  </data>
+  <data name="SettingsUI_EnableFeature" xml:space="preserve">
+    <value>Enable Windows lock-screen feature</value>
+    <comment>Settings button to turn ON the Windows image-loading feature, which can break animated GIF playback. This is the opposite of the prerequisite action.</comment>
+  </data>
+  <data name="SettingsUI_RemoveSection" xml:space="preserve">
+    <value>Remove Animated Lockscreen</value>
+    <comment>Settings heading in the destructive action area. Remove the applied lock-screen animation, not the app.</comment>
+  </data>
+  <data name="SettingsUI_RemoveDescription" xml:space="preserve">
+    <value>This will clear any saved animated GIFs and revert back to your existing lockscreen</value>
+    <comment>Settings explanation of removal. Clears stored animated lock-screen GIFs and restores the existing lock screen. Does not remove source media.</comment>
+  </data>
+  <data name="SettingsUI_About" xml:space="preserve">
+    <value>About</value>
+    <comment>Settings heading for the app version and link to its source code. Use the conventional software About label.</comment>
+  </data>
+  <data name="SettingsUI_Repository" xml:space="preserve">
+    <value>GitHub repository</value>
+    <comment>Settings link to the application's GitHub source code. Retain the brand GitHub.</comment>
+  </data>
+  <data name="MainUI_Steps" xml:space="preserve">
+    <value>Animation setup steps</value>
+    <comment>Accessible label for the step navigation above the GIF and video workflow. Summarizes the steps as a group.</comment>
+  </data>
+  <data name="MainUI_ChooseLink" xml:space="preserve">
+    <value>Choose source</value>
+    <comment>Accessible name for a clickable breadcrumb. Returns to choosing a video or GIF file.</comment>
+  </data>
+  <data name="MainUI_ChooseCurrent" xml:space="preserve">
+    <value>Choose, current step</value>
+    <comment>Accessible label on a non-clickable breadcrumb. The user is currently choosing the source file.</comment>
+  </data>
+  <data name="MainUI_EditLink" xml:space="preserve">
+    <value>Edit video</value>
+    <comment>Accessible name for a clickable breadcrumb. Returns to the video trim editor with previous edits intact.</comment>
+  </data>
+  <data name="MainUI_EditCurrent" xml:space="preserve">
+    <value>Edit, current step</value>
+    <comment>Accessible label on the active video editing step. State the step and that it is current.</comment>
+  </data>
+  <data name="MainUI_SetLink" xml:space="preserve">
+    <value>Preview and set lock screen</value>
+    <comment>Accessible name for a breadcrumb returning to the preview and apply step. This action does not itself apply anything.</comment>
+  </data>
+  <data name="MainUI_SetCurrent" xml:space="preserve">
+    <value>Set, current step</value>
+    <comment>Accessible label for the current preview and apply step. Set means apply the image to the lock screen.</comment>
+  </data>
+  <data name="MainUI_AppliedBadge" xml:space="preserve">
+    <value>✓ Applied</value>
+    <comment>Final breadcrumb after lock-screen files are updated. Keep the check mark ✓ and a very short completed status. Playback is unverified.</comment>
+  </data>
+  <data name="MainUI_AppliedCurrent" xml:space="preserve">
+    <value>Applied, current step</value>
+    <comment>Accessible name of the final step after applying the image. The operation is complete, visible animation is unverified.</comment>
+  </data>
+  <data name="MainUI_Prerequisites" xml:space="preserve">
+    <value>Prerequisites</value>
+    <comment>Choose page heading and accessible name for the collapsible list of Windows requirements to check before applying. Short plural noun.</comment>
+  </data>
+  <data name="MainUI_PictureCheck" xml:space="preserve">
+    <value>Picture lock screen and image cache</value>
+    <comment>Choose page prerequisite heading. Picture is the still-image option in Windows Settings. Cache means locally stored image files.</comment>
+  </data>
+  <data name="MainUI_PictureChecking" xml:space="preserve">
+    <value>Checking Picture mode and the lock-screen cache…</value>
+    <comment>Choose page temporary status while checking Windows Picture mode and the lock-screen image cache. Keep ellipsis.</comment>
+  </data>
+  <data name="MainUI_OpenWindowsSettings" xml:space="preserve">
+    <value>Open lock-screen settings</value>
+    <comment>Choose page button opening the Windows lock-screen settings page, not the app's Settings. Use a compact imperative.</comment>
+  </data>
+  <data name="MainUI_GifCheck" xml:space="preserve">
+    <value>Animated GIF support on Windows 11 25H2 or later</value>
+    <comment>Choose page prerequisite heading for Windows versions requiring a feature change. Keep GIF and Windows 11 25H2, include later versions.</comment>
+  </data>
+  <data name="MainUI_FeatureChecking" xml:space="preserve">
+    <value>Checking the Windows lock-screen feature…</value>
+    <comment>Choose page status while looking up whether the Windows image loader is enabled. Unknown result, keep ellipsis.</comment>
+  </data>
+  <data name="MainUI_DisableFeature" xml:space="preserve">
+    <value>Disable Windows feature</value>
+    <comment>Choose page button turning OFF the Windows feature so GIFs can animate. This is the opposite of the Settings restore action. Keep short.</comment>
+  </data>
+  <data name="MainUI_ChooseVideo" xml:space="preserve">
+    <value>Choose video</value>
+    <comment>Choose page file picker button for a video. Use an imperative verb and a short noun.</comment>
+  </data>
+  <data name="MainUI_VideoDescription" xml:space="preserve">
+    <value>Trim an MP4 or MKV video and turn it into a GIF.</value>
+    <comment>Choose page button description. Users trim an existing video to a shorter clip and generate a GIF. Keep MP4, MKV, GIF.</comment>
+  </data>
+  <data name="MainUI_ChooseGif" xml:space="preserve">
+    <value>Choose GIF</value>
+    <comment>Choose page button opening a picker for an existing GIF. Preserve GIF. Match this button's name in help text.</comment>
+  </data>
+  <data name="MainUI_GifDescription" xml:space="preserve">
+    <value>Preview and use a GIF from your device.</value>
+    <comment>Choose page button description. Preview a local GIF and choose it as a lock-screen animation.</comment>
+  </data>
+  <data name="MainUI_RemoveLink" xml:space="preserve">
+    <value>Remove animation in Settings</value>
+    <comment>Choose page link to removal controls in app Settings. Opening this link does not delete anything.</comment>
+  </data>
+  <data name="MainUI_LoadingFrame" xml:space="preserve">
+    <value>Loading frame…</value>
+    <comment>Editor overlay while decoding a single still frame for preview. Ongoing action, keep short and retain ellipsis.</comment>
+  </data>
+  <data name="MainUI_PreviewHint" xml:space="preserve">
+    <value>You can keep adjusting the clip.</value>
+    <comment>Editor overlay. The user can still trim the selected video segment while preview frames load.</comment>
+  </data>
+  <data name="MainUI_ClipHeading" xml:space="preserve">
+    <value>Choose your clip</value>
+    <comment>Editor title above the trim timeline. Select a range within the already opened video, not a different file.</comment>
+  </data>
+  <data name="MainUI_ResetTrim" xml:space="preserve">
+    <value>Reset trim</value>
+    <comment>Editor button restoring the full video selection. Does not erase the source video. Short imperative.</comment>
+  </data>
+  <data name="MainUI_ResetTrimTip" xml:space="preserve">
+    <value>Select the full video and return the preview to its first frame</value>
+    <comment>Editor tooltip explaining that resetting the trim selects the entire video and moves the preview to the beginning.</comment>
+  </data>
+  <data name="MainUI_JumpStartName" xml:space="preserve">
+    <value>Jump to start of selection</value>
+    <comment>Accessible name of editor transport control seeking to the first selected frame. Does not change the selection.</comment>
+  </data>
+  <data name="MainUI_JumpStartTip" xml:space="preserve">
+    <value>Jump to the first frame of the selection</value>
+    <comment>Editor tooltip for the previous icon. Seeks to the first included frame without moving either trim handle.</comment>
+  </data>
+  <data name="MainUI_JumpStart" xml:space="preserve">
+    <value>Start</value>
+    <comment>Very short label on the editor jump-to-start button next to a previous icon. Means beginning of clip, not play.</comment>
+  </data>
+  <data name="MainUI_PlayTip" xml:space="preserve">
+    <value>Play or pause the selected clip. Playback loops automatically.</value>
+    <comment>Editor tooltip for play and pause. The selected video range repeats until playback is paused.</comment>
+  </data>
+  <data name="MainUI_JumpEndName" xml:space="preserve">
+    <value>Jump to end of selection</value>
+    <comment>Accessible name of editor control seeking to the last included frame. Does not change the selection.</comment>
+  </data>
+  <data name="MainUI_JumpEndTip" xml:space="preserve">
+    <value>Jump to the last frame of the selection</value>
+    <comment>Editor tooltip for the next icon. Seeks to the final included frame without moving either trim handle.</comment>
+  </data>
+  <data name="MainUI_JumpEnd" xml:space="preserve">
+    <value>End</value>
+    <comment>Very short label on editor jump-to-end button next to a next icon. Means end of clip, not stop.</comment>
+  </data>
+  <data name="MainUI_StartHeading" xml:space="preserve">
+    <value>Start</value>
+    <comment>Editor heading above the start time field. Noun meaning the beginning boundary of the selected clip.</comment>
+  </data>
+  <data name="MainUI_StartTimeName" xml:space="preserve">
+    <value>Clip start time</value>
+    <comment>Accessible label of the editable start time for the selected video range.</comment>
+  </data>
+  <data name="MainUI_TimePlaceholder" xml:space="preserve">
+    <value>Seconds or mm:ss.fff</value>
+    <comment>Placeholder in editor trim time inputs. Accept seconds or minutes, seconds and milliseconds. Preserve the literal mask mm:ss.fff including dot and colon.</comment>
+  </data>
+  <data name="MainUI_BackFrame" xml:space="preserve">
+    <value>−1 frame</value>
+    <comment>Small editor button moving a trim boundary one video frame earlier. Keep the minus sign and digit −1. Frame means a single video image.</comment>
+  </data>
+  <data name="MainUI_StartBackName" xml:space="preserve">
+    <value>Move start one frame earlier</value>
+    <comment>Accessible name of editor button moving the first selected frame backward by one video frame.</comment>
+  </data>
+  <data name="MainUI_StartBackTip" xml:space="preserve">
+    <value>Move start exactly one frame earlier</value>
+    <comment>Editor tooltip. Decreases the start time by exactly one source video frame, extending the selection.</comment>
+  </data>
+  <data name="MainUI_ForwardFrame" xml:space="preserve">
+    <value>+1 frame</value>
+    <comment>Small editor button moving a trim boundary one video frame later. Preserve +1. Frame means a single video image.</comment>
+  </data>
+  <data name="MainUI_StartForwardName" xml:space="preserve">
+    <value>Move start one frame later</value>
+    <comment>Accessible name for moving the start boundary one source video frame later.</comment>
+  </data>
+  <data name="MainUI_StartForwardTip" xml:space="preserve">
+    <value>Move start exactly one frame later</value>
+    <comment>Editor tooltip. Increases the start time by exactly one source video frame, shortening the selection.</comment>
+  </data>
+  <data name="MainUI_StartHereTip" xml:space="preserve">
+    <value>Use the current preview frame as the first included frame</value>
+    <comment>Editor tooltip. The frame shown in the preview becomes the first frame included in the output clip.</comment>
+  </data>
+  <data name="MainUI_StartHere" xml:space="preserve">
+    <value>Set start to current frame</value>
+    <comment>Editor button setting the trim start to the current playhead frame. Does not apply the GIF. Compact imperative.</comment>
+  </data>
+  <data name="MainUI_EndHeading" xml:space="preserve">
+    <value>End</value>
+    <comment>Editor heading above the end time field. Noun meaning the closing boundary of the selected clip.</comment>
+  </data>
+  <data name="MainUI_EndTimeName" xml:space="preserve">
+    <value>Clip end time</value>
+    <comment>Accessible label of the editable end time for the selected video range.</comment>
+  </data>
+  <data name="MainUI_EndTimeTip" xml:space="preserve">
+    <value>End time is just after the last included frame.</value>
+    <comment>Editor end-time tooltip. The end boundary is exclusive, immediately after the last selected frame. Preserve this distinction.</comment>
+  </data>
+  <data name="MainUI_EndBackName" xml:space="preserve">
+    <value>Move end one frame earlier</value>
+    <comment>Accessible name for moving the clip end one source frame earlier.</comment>
+  </data>
+  <data name="MainUI_EndBackTip" xml:space="preserve">
+    <value>Move end exactly one frame earlier</value>
+    <comment>Editor tooltip. Decreases the end time by exactly one source video frame, shortening the selection.</comment>
+  </data>
+  <data name="MainUI_EndForwardName" xml:space="preserve">
+    <value>Move end one frame later</value>
+    <comment>Accessible name for moving the selected end boundary one source frame later.</comment>
+  </data>
+  <data name="MainUI_EndForwardTip" xml:space="preserve">
+    <value>Move end exactly one frame later</value>
+    <comment>Editor tooltip. Increases the end time by exactly one source video frame, extending the selection.</comment>
+  </data>
+  <data name="MainUI_EndHereTip" xml:space="preserve">
+    <value>Include the current preview frame as the last frame</value>
+    <comment>Editor tooltip. The current preview frame will be included as the final image of the selected clip.</comment>
+  </data>
+  <data name="MainUI_EndHere" xml:space="preserve">
+    <value>Set end to current frame</value>
+    <comment>Editor button setting the last included video frame to the current playhead frame. Compact imperative.</comment>
+  </data>
+  <data name="MainUI_OutputHeading" xml:space="preserve">
+    <value>Output settings</value>
+    <comment>Editor collapsible section title for the resolution and frame rate used to generate the GIF.</comment>
+  </data>
+  <data name="MainUI_OutputOriginal" xml:space="preserve">
+    <value>Original resolution and frame rate</value>
+    <comment>Editor summary before the user changes output settings. Use the input video's dimensions and frames per second.</comment>
+  </data>
+  <data name="MainUI_Resolution" xml:space="preserve">
+    <value>Resolution</value>
+    <comment>Editor dropdown label for the generated GIF's pixel dimensions. Image resolution, unrelated to resolving a problem.</comment>
+  </data>
+  <data name="MainUI_FrameRate" xml:space="preserve">
+    <value>Frame rate</value>
+    <comment>Editor dropdown label for the number of video frames per second in the generated GIF.</comment>
+  </data>
+  <data name="MainUI_SpaceTitle" xml:space="preserve">
+    <value>Temporary space estimate</value>
+    <comment>Editor information bar heading. Estimate of temporary disk space during conversion, not final GIF size.</comment>
+  </data>
+  <data name="MainUI_AppliedTitle" xml:space="preserve">
+    <value>Applied successfully</value>
+    <comment>Success notice on the Applied page. Lock-screen files were updated. Avoid implying playback was observed.</comment>
+  </data>
+  <data name="MainUI_AppliedMessage" xml:space="preserve">
+    <value>The lock-screen files were updated. Lock your PC to check the animation.</value>
+    <comment>Applied page success detail. Files were updated. User must lock the computer to visually verify animation.</comment>
+  </data>
+  <data name="MainUI_PreviewName" xml:space="preserve">
+    <value>Prepared lock-screen animation</value>
+    <comment>Accessible label for the prepared GIF preview image on the Set page. It may not have been applied yet.</comment>
+  </data>
+  <data name="MainUI_ModeTitle" xml:space="preserve">
+    <value>Check your lock screen mode</value>
+    <comment>Preview warning heading prompting the user to verify the Windows lock-screen picture mode.</comment>
+  </data>
+  <data name="MainUI_ModeMessage" xml:space="preserve">
+    <value>Windows may be using Slideshow or Spotlight. Choose Picture in Windows Settings before setting your animation.</value>
+    <comment>Preview warning. Use localized Windows names for Slideshow, Spotlight and Picture. Only Picture is the recommended mode here.</comment>
+  </data>
+  <data name="MainUI_SaveGifTip" xml:space="preserve">
+    <value>Save a copy of the generated GIF to a folder you choose</value>
+    <comment>Preview tooltip. Save a separate local copy of the generated GIF in a folder picked by the user.</comment>
+  </data>
+  <data name="MainUI_SaveGif" xml:space="preserve">
+    <value>Save GIF…</value>
+    <comment>Preview button opening a Save As dialog for the generated GIF. Keep GIF and ellipsis.</comment>
+  </data>
+  <data name="MainUI_SaveGifHint" xml:space="preserve">
+    <value>Keep a copy to use again with Choose GIF.</value>
+    <comment>Preview hint. A saved copy can later be selected with the Choose GIF button. Match the button label.</comment>
+  </data>
+  <data name="MainUI_OpenDiagnostics" xml:space="preserve">
+    <value>Open Diagnostics</value>
+    <comment>Button offered after an unsuccessful apply. Navigate to Diagnostics without starting a test.</comment>
+  </data>
+  <data name="MainUI_GenerateProgress" xml:space="preserve">
+    <value>GIF generation progress</value>
+    <comment>Accessible label of progress indicator while encoding the selected video range as a GIF.</comment>
+  </data>
+  <data name="MainUI_Back" xml:space="preserve">
+    <value>Back</value>
+    <comment>Workflow footer button returning to the previous step while preserving the draft. Short navigation label.</comment>
+  </data>
+  <data name="MainUI_Continue" xml:space="preserve">
+    <value>Continue</value>
+    <comment>Choose page footer button proceeding with the current file. Does not apply it yet. Very short imperative.</comment>
+  </data>
+  <data name="MainUI_Generate" xml:space="preserve">
+    <value>Continue</value>
+    <comment>Edit footer button. Accept the trim, prepare or reuse the GIF, then show preview. Same label as Continue in help.</comment>
+  </data>
+  <data name="MainUI_Help" xml:space="preserve">
+    <value>Lock-screen help</value>
+    <comment>Tooltip and accessible label for a question-mark button opening help about lock-screen animation.</comment>
+  </data>
+  <data name="MainUI_HelpHow" xml:space="preserve">
+    <value>How does this work?</value>
+    <comment>Short question heading in the workflow help flyout above basic instructions.</comment>
+  </data>
+  <data name="MainUI_HelpSteps" xml:space="preserve">
+    <value>Choose a video or GIF. For video, edit the clip and select Continue to generate a preview. Then select Set lock screen.</value>
+    <comment>Workflow help. Match the Continue and Set lock screen button labels. Only video input requires the editing step.</comment>
+  </data>
+  <data name="MainUI_HelpProblem" xml:space="preserve">
+    <value>Animation not showing?</value>
+    <comment>Question heading in the help flyout for users whose Windows lock screen stays static.</comment>
+  </data>
+  <data name="MainUI_HelpPicture" xml:space="preserve">
+    <value>Choose a picture in Windows lock-screen settings first, then try Set lock screen again. A successful apply confirms the files were updated; lock your PC to check playback.</value>
+    <comment>Troubleshooting help. Match the Windows Picture option and Set lock screen button. File update success does not establish playback.</comment>
+  </data>
+  <data name="MainUI_HelpMonitor" xml:space="preserve">
+    <value>Changed your monitor resolution?</value>
+    <comment>Question heading in the help flyout about changes to monitor pixel resolution.</comment>
+  </data>
+  <data name="MainUI_HelpReapply" xml:space="preserve">
+    <value>Set the GIF again after changing your primary monitor's resolution.</value>
+    <comment>Help flyout. After a resolution change on the primary display the user should apply the GIF again, not select a new video.</comment>
+  </data>
+  <data name="MainUI_PreparingTitle" xml:space="preserve">
+    <value>Preparing your video</value>
+    <comment>Modal video-loading overlay title while opening the selected video for frame-accurate editing.</comment>
+  </data>
+  <data name="MainUI_PreparingDescription" xml:space="preserve">
+    <value>Reading the video so you can select exact frames. Editing will be available when this finishes. Longer videos can take a little while.</value>
+    <comment>Video preparation overlay. Explain why editing is temporarily unavailable and how video length can affect the wait.</comment>
+  </data>
+  <data name="MainUI_LoadProgress" xml:space="preserve">
+    <value>Video frame loading progress</value>
+    <comment>Accessible label for progress while reading video frame timestamps, not GIF generation.</comment>
+  </data>
+  <data name="MainUI_CancelLoadName" xml:space="preserve">
+    <value>Cancel video loading</value>
+    <comment>Accessible name on Cancel during video preparation. Cancels loading only, leaving the previous draft intact.</comment>
+  </data>
+  <data name="VideoTimelineUI_ThumbnailsName" xml:space="preserve">
+    <value>Loading timeline thumbnails</value>
+    <comment>Accessible label for the spinner while preview images for the editor's timeline are generated.</comment>
+  </data>
+  <data name="VideoTimelineUI_Thumbnails" xml:space="preserve">
+    <value>Loading thumbnails…</value>
+    <comment>Short status over the video timeline while small preview images are loaded. Keep ellipsis.</comment>
+  </data>
+  <data name="VideoTimelineUI_StartHandle" xml:space="preserve">
+    <value>Clip start frame</value>
+    <comment>Accessible name for the draggable left trim handle marking the first included frame of the video clip.</comment>
+  </data>
+  <data name="VideoTimelineUI_StartTip" xml:space="preserve">
+    <value>Start: drag or use arrow keys to move one frame</value>
+    <comment>Start handle tooltip on the timeline. Drag freely or press an arrow key to adjust the trim start by one frame.</comment>
+  </data>
+  <data name="VideoTimelineUI_EndHandle" xml:space="preserve">
+    <value>Clip end frame</value>
+    <comment>Accessible name of the timeline trim handle controlling the clip's final frame.</comment>
+  </data>
+  <data name="VideoTimelineUI_EndTip" xml:space="preserve">
+    <value>End: drag or use arrow keys to move one frame</value>
+    <comment>End handle tooltip on the timeline. Drag freely or press an arrow key to adjust the trim end by one frame.</comment>
+  </data>
+  <data name="VideoTimelineUI_Playhead" xml:space="preserve">
+    <value>Preview frame</value>
+    <comment>Accessible label of the timeline playhead. Indicates the video frame shown in the preview.</comment>
+  </data>
+  <data name="VideoTimelineUI_PlayheadTip" xml:space="preserve">
+    <value>Preview: drag or use arrow keys to step frames</value>
+    <comment>Timeline playhead tooltip. Drag or use arrow keys to step through video frames without changing trim boundaries.</comment>
+  </data>
+  <data name="DiagnosticsUI_Heading" xml:space="preserve">
+    <value>Diagnostics</value>
+    <comment>Diagnostics page title. Match the navigation tab for tests and troubleshooting.</comment>
+  </data>
+  <data name="DiagnosticsUI_Intro" xml:space="preserve">
+    <value>Find out what happens when your screen locks</value>
+    <comment>Diagnostics subtitle describing what happens when Windows locks the user's session.</comment>
+  </data>
+  <data name="DiagnosticsUI_Instructions" xml:space="preserve">
+    <value>Apply a GIF, lock your computer, then unlock to review the findings. Results stay in memory until you start another test or close the app. Export a report if you want to keep it.</value>
+    <comment>Diagnostics introduction. Preserve the apply, lock, unlock sequence and the limited lifetime of results. Export is optional.</comment>
+  </data>
+  <data name="DiagnosticsUI_Setup" xml:space="preserve">
+    <value>Set up your test</value>
+    <comment>Diagnostics heading for configuration before running a test. Use a concise action phrase.</comment>
+  </data>
+  <data name="DiagnosticsUI_Source" xml:space="preserve">
+    <value>Source animation</value>
+    <comment>Diagnostics label for the GIF to use during a test, either user-selected or bundled.</comment>
+  </data>
+  <data name="DiagnosticsUI_ChooseSource" xml:space="preserve">
+    <value>Choose or convert a GIF on Lockscreen</value>
+    <comment>Diagnostics link taking the user to the Lockscreen tab to select a GIF or convert a video. Does not start a test.</comment>
+  </data>
+  <data name="DiagnosticsUI_Reference" xml:space="preserve">
+    <value>Use the bundled reference animation</value>
+    <comment>Diagnostics checkbox selecting the built-in known test animation instead of the user's GIF.</comment>
+  </data>
+  <data name="DiagnosticsUI_ApiName" xml:space="preserve">
+    <value>Set the lock screen through Windows before applying the GIF</value>
+    <comment>Accessible label for optional Windows API switch. Windows sets the image first, before applying the animated GIF.</comment>
+  </data>
+  <data name="DiagnosticsUI_ApiOff" xml:space="preserve">
+    <value>Windows API step off</value>
+    <comment>Diagnostics switch state. Only the preliminary Windows API step is off. Keep Windows API.</comment>
+  </data>
+  <data name="DiagnosticsUI_ApiOn" xml:space="preserve">
+    <value>Windows API step on</value>
+    <comment>Diagnostics switch state. The preliminary Windows API step is on. Keep Windows API.</comment>
+  </data>
+  <data name="DiagnosticsUI_ApiLabel" xml:space="preserve">
+    <value>Set the lock screen through Windows first</value>
+    <comment>Diagnostics toggle heading for the optional Windows API step before applying the GIF. Preserve action order.</comment>
+  </data>
+  <data name="DiagnosticsUI_ApiDescription" xml:space="preserve">
+    <value>If your GIF is not working, turning this on may help. Windows will set the lock-screen image before the app applies the GIF. This preference is shared with Settings, also applies to normal lockscreen applies, and is saved between restarts.</value>
+    <comment>Diagnostics help. Optional workaround also affects ordinary apply operations. Setting is shared with Settings and saved across sessions.</comment>
+  </data>
+  <data name="DiagnosticsUI_ApiSaveTitle" xml:space="preserve">
+    <value>Could not save the lockscreen preference</value>
+    <comment>Diagnostics warning. The shared Windows API preference could not be saved, distinct from failure to apply a GIF.</comment>
+  </data>
+  <data name="DiagnosticsUI_ApiSaveMessage" xml:space="preserve">
+    <value>The setting applies for this session, but could not be saved. Toggle it again to retry before closing the app.</value>
+    <comment>Diagnostics warning under the Windows API toggle. The current value is active for this session only. Toggle to retry.</comment>
+  </data>
+  <data name="DiagnosticsUI_RecheckName" xml:space="preserve">
+    <value>Check setup problems again</value>
+    <comment>Accessible label of the button repeating readiness checks before a diagnostics test.</comment>
+  </data>
+  <data name="DiagnosticsUI_Recheck" xml:space="preserve">
+    <value>Check again</value>
+    <comment>Compact Diagnostics button repeating setup checks without applying or locking the computer.</comment>
+  </data>
+  <data name="DiagnosticsUI_Permission" xml:space="preserve">
+    <value>Starting a test may request administrator permission once for tracing and any necessary cache access. Keep this app open throughout the test.</value>
+    <comment>Diagnostics note before test start. Windows may request elevation once to trace events or access the cache. Keep app open for the whole test.</comment>
+  </data>
+  <data name="DiagnosticsUI_StartTest" xml:space="preserve">
+    <value>Start test and apply</value>
+    <comment>Diagnostics button that starts a test and actually applies the chosen animation. Retain both actions.</comment>
+  </data>
+  <data name="DiagnosticsUI_LockNow" xml:space="preserve">
+    <value>Lock now</value>
+    <comment>Diagnostics button requesting that Windows lock the current session. Unlike applying an image, this can lock the PC.</comment>
+  </data>
+  <data name="DiagnosticsUI_StopTest" xml:space="preserve">
+    <value>Stop test</value>
+    <comment>Diagnostics button ending the running test, not closing the app. Use a short imperative.</comment>
+  </data>
+  <data name="DiagnosticsUI_Findings" xml:space="preserve">
+    <value>Findings</value>
+    <comment>Diagnostics results heading. Observations from a completed test, including warnings and successful checks.</comment>
+  </data>
+  <data name="DiagnosticsUI_NoticeTitle" xml:space="preserve">
+    <value>Diagnostics</value>
+    <comment>Title of a Diagnostics status banner above the export action. Same noun as the page title.</comment>
+  </data>
+  <data name="DiagnosticsUI_Export" xml:space="preserve">
+    <value>Export report</value>
+    <comment>Diagnostics button to save a report to a local file. Does not send the report anywhere.</comment>
+  </data>
+  <data name="DiagnosticsUI_ExportTip" xml:space="preserve">
+    <value>Export the timeline, file checks, app details, and recent application logs as a ZIP report.</value>
+    <comment>Diagnostics tooltip listing contents of the exported ZIP, including chronological events and recent application logs.</comment>
+  </data>
+  <data name="DiagnosticsUI_Privacy" xml:space="preserve">
+    <value>Includes recent application logs. Personal paths are redacted. Source media and screenshots are excluded. Review the report before sharing it.</value>
+    <comment>Diagnostics export notice. Preserve the inclusion of recent logs, redaction of personal paths, exclusion of media and screenshots, and instruction to review before sharing.</comment>
+  </data>
+  <data name="Main_ChooseStep" xml:space="preserve">
+    <value>{0} · Choose</value>
+    <comment>First breadcrumb in the animation workflow. A short verb for selecting an existing GIF or video, not picking the language. {0} is the step number, always 1. Keep the separator.</comment>
+  </data>
+  <data name="Main_EditStep" xml:space="preserve">
+    <value>{0} · Edit</value>
+    <comment>Video-only breadcrumb for trimming the source clip before conversion. {0} is the integer step number 2. Keep the separator and use a short action verb.</comment>
+  </data>
+  <data name="Main_SetStep" xml:space="preserve">
+    <value>{0} · Set</value>
+    <comment>Preview breadcrumb leading to applying an animation as the Windows lock screen. Use the verb for applying an image, not a collection or a settings screen. {0} is 2 for GIF, 3 for video. Keep it short.</comment>
+  </data>
+  <data name="Main_ChooseHeading" xml:space="preserve">
+    <value>Choose your animation</value>
+    <comment>Main heading above the two file picker buttons. Invite the user to select media for the lock screen. A short direct instruction.</comment>
+  </data>
+  <data name="Main_EditHeading" xml:space="preserve">
+    <value>Edit your video</value>
+    <comment>Heading above the trim controls for the selected video. Use an imperative. The original file is never modified.</comment>
+  </data>
+  <data name="Main_SetHeading" xml:space="preserve">
+    <value>Ready to set</value>
+    <comment>Short heading on the final preview before applying the GIF as a lock screen. It has not been applied yet.</comment>
+  </data>
+  <data name="Main_AppliedHeading" xml:space="preserve">
+    <value>Applied successfully</value>
+    <comment>Completion heading after the lock-screen files were updated. This does not confirm Windows played the animation. Keep concise.</comment>
+  </data>
+  <data name="Main_ChooseDescription" xml:space="preserve">
+    <value>Start with a video or an existing GIF.</value>
+    <comment>Instruction below the initial heading explaining the two accepted source types. Preserve GIF as a format name.</comment>
+  </data>
+  <data name="Main_EditDescription" xml:space="preserve">
+    <value>Choose your clip, then continue to preview the generated GIF.</value>
+    <comment>Subtitle in the video editor. Clip refers to the selected time range, not another file. Continue generates the GIF and opens its preview.</comment>
+  </data>
+  <data name="Main_SetDescription" xml:space="preserve">
+    <value>Review the animation before setting your lock screen.</value>
+    <comment>Subtitle above the GIF preview. The user must still explicitly apply the GIF to the Windows lock screen.</comment>
+  </data>
+  <data name="Main_AppliedDescription" xml:space="preserve">
+    <value>The lock-screen files were updated. Lock your PC to check the animation.</value>
+    <comment>Completion subtitle. Distinguish confirmed file updates from playback, which the user must verify by locking their PC. Do not claim the image animates.</comment>
+  </data>
+  <data name="Main_CurrentSelection" xml:space="preserve">
+    <value>Current selection: {0}</value>
+    <comment>Choose step after navigating back with a draft. {0} is a user filename such as beach.mp4. Keep it unchanged and allow its position to move for grammar.</comment>
+  </data>
+  <data name="Main_ExistingGif" xml:space="preserve">
+    <value>Existing GIF</value>
+    <comment>Summary of a GIF opened directly from disk rather than generated from a video. Keep GIF unchanged. Short noun phrase.</comment>
+  </data>
+  <data name="Main_RetryApply" xml:space="preserve">
+    <value>Retry</value>
+    <comment>Primary action on the preview after cancellation or a failed or partial application. Reapplies the same GIF to the lock screen. Use a short verb.</comment>
+  </data>
+  <data name="Main_SetLockScreen" xml:space="preserve">
+    <value>Set lock screen</value>
+    <comment>Primary action in the preview. Applies a prepared GIF as the Windows lock-screen image. This button does not immediately lock the PC. Use a short imperative.</comment>
+  </data>
+  <data name="Main_ModeUnknown" xml:space="preserve">
+    <value>Picture mode and the lock-screen cache could not be checked. Open Windows lock-screen settings and choose Picture.</value>
+    <comment>Warning in the GIF preview when readiness is unknown. Picture is the Windows personalization option for one image. Use the official translated Windows Settings labels.</comment>
+  </data>
+  <data name="Main_Generating" xml:space="preserve">
+    <value>Preparing your GIF…</value>
+    <comment>Busy footer during frame extraction and GIF encoding from a video. The operation has not finished. Preserve GIF and trailing ellipsis.</comment>
+  </data>
+  <data name="Main_Applying" xml:space="preserve">
+    <value>Setting your lock screen…</value>
+    <comment>Busy footer while applying the current GIF to Windows. It does not mean the PC is locking. End with an ellipsis.</comment>
+  </data>
+  <data name="Main_Saving" xml:space="preserve">
+    <value>Saving your GIF…</value>
+    <comment>Busy footer while writing a generated GIF copy to a chosen file. Preserve GIF and ellipsis. This is separate from applying the image.</comment>
+  </data>
+  <data name="Main_CheckingFeatureBusy" xml:space="preserve">
+    <value>A Windows feature action is running</value>
+    <comment>Info bar title when applying a GIF is blocked by an ongoing Windows feature change. Use neutral language, not a file error.</comment>
+  </data>
+  <data name="Main_CheckingFeatureWait" xml:space="preserve">
+    <value>Wait for it to finish before changing the lock screen.</value>
+    <comment>Info bar explanation below the Windows feature action in progress title. Ask the user to wait for completion before applying another image.</comment>
+  </data>
+  <data name="Main_DiagnosticsBusy" xml:space="preserve">
+    <value>A diagnostic test is running</value>
+    <comment>Info bar heading when an active Diagnostics test prevents applying the GIF. Use the same terminology as the Diagnostics page.</comment>
+  </data>
+  <data name="Main_DiagnosticsWait" xml:space="preserve">
+    <value>Finish or stop the test on the Diagnostics page before changing the lock screen.</value>
+    <comment>Info bar detail. Diagnostics is the name of the app page where the current test can be stopped. Distinguish it from Windows diagnostics.</comment>
+  </data>
+  <data name="Main_VerificationBusy" xml:space="preserve">
+    <value>Checking the applied lock screen</value>
+    <comment>Info bar title when the optional post-apply file-read check is still active. Avoid implying a visual animation check.</comment>
+  </data>
+  <data name="Main_VerificationWait" xml:space="preserve">
+    <value>Lock and unlock to finish the file-read check before changing the lock screen.</value>
+    <comment>Info bar detail. User should lock and then unlock the PC to let the app observe file access. Reading the file cannot establish that the image moved.</comment>
+  </data>
+  <data name="Main_ActionFailed" xml:space="preserve">
+    <value>The action could not be completed</value>
+    <comment>Error banner heading for an unexpected main-page operation failure. General wording applicable to file selection, saving or setup.</comment>
+  </data>
+  <data name="Main_ActionRecovery" xml:space="preserve">
+    <value>Try again. If the problem continues, open Diagnostics for more information.</value>
+    <comment>Recovery instruction for an unexpected action failure. Diagnostics is the in-app troubleshooting page. No raw exception text is displayed.</comment>
+  </data>
+  <data name="Main_ApplyCancelled" xml:space="preserve">
+    <value>Applying stopped</value>
+    <comment>Preview banner heading for a cancelled application of the GIF. Do not call it success or an error. May accompany a message about already changed files.</comment>
+  </data>
+  <data name="Main_ApplyPartial" xml:space="preserve">
+    <value>Couldn’t finish applying</value>
+    <comment>Error banner heading when some Windows lock-screen cache files have changed but the operation did not complete. Keep distinct from a total failure.</comment>
+  </data>
+  <data name="Main_ApplyFailed" xml:space="preserve">
+    <value>Couldn’t apply the GIF</value>
+    <comment>Error banner or Windows notification when the lock-screen update fails. GIF is a file format. Applying means changing the lock-screen image.</comment>
+  </data>
+  <data name="Main_CancelledChanged" xml:space="preserve">
+    <value>Some lock-screen files have already changed. Your GIF is still ready to retry.</value>
+    <comment>Cancellation message under the GIF preview when file changes occurred. Do not imply that cancellation rolled those changes back.</comment>
+  </data>
+  <data name="Main_CancelledReady" xml:space="preserve">
+    <value>Your GIF is still ready to retry.</value>
+    <comment>Cancellation message in the GIF preview. The prepared GIF is retained, so the user can try applying it again without generating another file.</comment>
+  </data>
+  <data name="Main_PartialRetry" xml:space="preserve">
+    <value>Some lock-screen files were updated, but the operation did not finish. Try again.</value>
+    <comment>Partial failure under the GIF preview. Some writes succeeded. Preserve the distinction from complete failure and offer a retry.</comment>
+  </data>
+  <data name="Main_ApplyRetry" xml:space="preserve">
+    <value>Your GIF is still ready. Try again or open Diagnostics.</value>
+    <comment>Total apply failure in the GIF preview. The draft remains usable. Diagnostics is the app page for troubleshooting. Keep GIF unchanged.</comment>
+  </data>
+  <data name="Main_GifOpenFailed" xml:space="preserve">
+    <value>GIF could not be opened</value>
+    <comment>Error heading on the Choose page after opening or decoding a selected GIF failed. Keep GIF unchanged.</comment>
+  </data>
+  <data name="Main_GifOpenRecovery" xml:space="preserve">
+    <value>The GIF could not be opened. Try a local copy or another GIF.</value>
+    <comment>Choose page recovery instruction when the selected GIF failed to open. Local copy means a file on this PC. Preserve GIF.</comment>
+  </data>
+  <data name="Main_VideoSelectFailed" xml:space="preserve">
+    <value>Video could not be selected</value>
+    <comment>Choose page error heading when the Windows file picker fails before the video can be loaded. A cancelled picker is not an error.</comment>
+  </data>
+  <data name="Main_VideoSelectRecovery" xml:space="preserve">
+    <value>The file picker could not open the video. Try a readable local copy.</value>
+    <comment>Error guidance on the Choose page. The Windows file picker could not open a video. Suggest a file stored on the PC that the user can access.</comment>
+  </data>
+  <data name="Main_VideoOpenFailed" xml:space="preserve">
+    <value>Video could not be opened</value>
+    <comment>Error banner title when reading the selected video fails after the picker returns. Keep distinct from a failure to select the file.</comment>
+  </data>
+  <data name="Main_VideoOpenRecovery" xml:space="preserve">
+    <value>The video could not be read or decoded. Try a local copy or another video.</value>
+    <comment>Choose page guidance after both available decoding options fail. Local copy means stored on this PC. Do not claim a missing codec without evidence.</comment>
+  </data>
+  <data name="Main_VideoCancelled" xml:space="preserve">
+    <value>Video loading cancelled</value>
+    <comment>Choose page title confirming the user's cancellation while loading a new video. Use neutral language. The original file remains intact.</comment>
+  </data>
+  <data name="Main_VideoChooseAgain" xml:space="preserve">
+    <value>Choose a video when you're ready.</value>
+    <comment>Choose page message after cancelling the first video load. No media is currently selected. A calm invitation to try again.</comment>
+  </data>
+  <data name="Main_VideoKept" xml:space="preserve">
+    <value>Your previous selection has been kept.</value>
+    <comment>Choose page message after cancelling replacement media. The previous video or GIF is still available. No changes were applied to Windows.</comment>
+  </data>
+  <data name="Main_GifGenerateFailed" xml:space="preserve">
+    <value>GIF generation failed</value>
+    <comment>Video editor error heading. Conversion of a selected clip into a GIF failed before applying or saving it. Preserve GIF.</comment>
+  </data>
+  <data name="Main_GifGenerateRecovery" xml:space="preserve">
+    <value>The selected clip could not be converted. Try another selection or video.</value>
+    <comment>Video editor recovery advice. Selection here means the trim range within the video. Suggest changing the range or using a different source.</comment>
+  </data>
+  <data name="Main_MediaSecurity" xml:space="preserve">
+    <value>Windows security blocked a file needed for this operation. Update or reinstall LockscreenGif from its official source. If this PC is managed, ask your administrator to review the block.</value>
+    <comment>Media operation warning for a Windows policy restriction. Preserve Windows and LockscreenGif. Never suggest disabling security. The administrator manages this PC.</comment>
+  </data>
+  <data name="Main_MediaCodec" xml:space="preserve">
+    <value>Windows could not find a compatible codec for this video. Try a video exported as MP4 with H.264 video.</value>
+    <comment>Failure guidance when the video codec is missing. Keep Windows, MP4 and H.264 unchanged. The suggestion is an alternative input format.</comment>
+  </data>
+  <data name="Main_MediaAccess" xml:space="preserve">
+    <value>The file or working folder could not be accessed. Check its permissions, or choose a readable local copy.</value>
+    <comment>Media processing failed due to permissions. Working folder means the app's processing directory. Suggest checking access or choosing a local copy.</comment>
+  </data>
+  <data name="Main_MediaDisk" xml:space="preserve">
+    <value>There is not enough free space to finish. Free space on the drive containing the app's temporary files and try again.</value>
+    <comment>Media processing error for a full drive. Disk storage is exhausted, not RAM. The app's temporary files may be on a different drive than the input.</comment>
+  </data>
+  <data name="Main_MediaMemory" xml:space="preserve">
+    <value>There is not enough memory to finish. Try a shorter clip or a lower output resolution.</value>
+    <comment>Media processing error for exhausted RAM rather than disk space. Suggest reducing clip length or pixel dimensions of the generated GIF.</comment>
+  </data>
+  <data name="Main_GifFileType" xml:space="preserve">
+    <value>GIF image</value>
+    <comment>File-type dropdown label supplied by the app in the Windows Save As picker. The .gif extension is added separately. Preserve GIF.</comment>
+  </data>
+  <data name="Main_GifSaved" xml:space="preserve">
+    <value>GIF saved</value>
+    <comment>Success title after the picker confirms a generated GIF was copied to a file. This is not a lock-screen update. Keep GIF unchanged.</comment>
+  </data>
+  <data name="Main_GifSavedDetail" xml:space="preserve">
+    <value>You can select the saved copy with Choose GIF whenever you want to use it again.</value>
+    <comment>Success message after saving a copy. Choose GIF refers to the app's button on the first page. Match its localized label and preserve GIF.</comment>
+  </data>
+  <data name="Main_VideoReading" xml:space="preserve">
+    <value>Reading video details…</value>
+    <comment>First message in the loading overlay while obtaining duration, frame rate and dimensions. End with an ellipsis. No frame decoding is implied.</comment>
+  </data>
+  <data name="Main_VideoCancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Short button in the video loading overlay. Stops loading a replacement video without removing the previous selection.</comment>
+  </data>
+  <data name="Main_VideoCancelling" xml:space="preserve">
+    <value>Cancelling…</value>
+    <comment>Disabled button label after the user cancels video loading. The task is still stopping. Keep very short and use an ellipsis.</comment>
+  </data>
+  <data name="Main_VideoStopping" xml:space="preserve">
+    <value>Stopping frame loading…</value>
+    <comment>Loading overlay while the decoder exits after cancellation. This is ongoing, not confirmation of completed cancellation.</comment>
+  </data>
+  <data name="Main_VideoScanning" xml:space="preserve">
+    <value>Reading video frames…</value>
+    <comment>Video loading overlay while the decoder indexes frames. No frame count is available yet. Keep the ellipsis.</comment>
+  </data>
+  <data name="Main_VideoFound" xml:space="preserve">
+    <value>Reading video frames… {0}</value>
+    <comment>Progress in the video loading overlay. {0} is a formatted count of frames found so far, e.g. 1,234. The final count is not known yet. Keep the text brief.</comment>
+  </data>
+  <data name="Main_VideoOpening_One" xml:space="preserve">
+    <value>Read {0} frame. Opening preview…</value>
+    <comment>Loading overlay after scanning a one-frame video. {0} is the formatted source-frame count, e.g. 1. The preview is about to open. Keep the placeholder and ellipsis.</comment>
+  </data>
+  <data name="Main_VideoOpening_Other" xml:space="preserve">
+    <value>Read {0} frames. Opening preview…</value>
+    <comment>Loading overlay after scanning the video. {0} is the formatted source-frame count, e.g. 2,400. The preview is about to open. Inflect “frames” for the count and preserve the placeholder.</comment>
+  </data>
+  <data name="Main_VideoPercentage" xml:space="preserve">
+    <value>Frame loading: about {0}</value>
+    <comment>Approximate progress in the loading overlay. {0} is a localized percentage including the percent sign, e.g. 72%. Do not add a second percent sign. Keep the estimate qualifier.</comment>
+  </data>
+  <data name="Main_LoadingFrame" xml:space="preserve">
+    <value>Loading frame {0}…</value>
+    <comment>Brief overlay when opening an exact video still. {0} is a one-based formatted frame number, e.g. 42, not a total count or timestamp.</comment>
+  </data>
+  <data name="Main_PlaybackOff" xml:space="preserve">
+    <value>Playback unavailable. You can still preview frames, trim the clip and generate a GIF.</value>
+    <comment>Compact preview status when Windows cannot play the video. The user can still inspect individual frames and convert the selection. Keep GIF unchanged.</comment>
+  </data>
+  <data name="Main_FrameFailed" xml:space="preserve">
+    <value>Exact frame preview could not load. Move a frame to retry.</value>
+    <comment>Short video preview error. The user can move the playhead by a frame to request another still. Source frames are not being rearranged.</comment>
+  </data>
+  <data name="Main_PlaybackUnavailable" xml:space="preserve">
+    <value>Video playback is unavailable</value>
+    <comment>Video editor warning title. Streaming playback is unavailable, while frame-based editing and conversion are still possible.</comment>
+  </data>
+  <data name="Main_PlaybackCodec" xml:space="preserve">
+    <value>Windows could not find a compatible playback codec. You can still preview individual frames, trim the clip and generate your GIF.</value>
+    <comment>Video editor warning for a missing Windows playback codec. Keep GIF and Windows. Frame preview and GIF conversion remain available using the bundled decoder.</comment>
+  </data>
+  <data name="Main_PlaybackRecovery" xml:space="preserve">
+    <value>Windows could not play this video. You can still preview individual frames, trim the clip and generate your GIF.</value>
+    <comment>Video editor warning when playback fails without a confirmed codec error. Keep Windows and GIF. The user can still edit and convert individual frames.</comment>
+  </data>
+  <data name="Main_Play" xml:space="preserve">
+    <value>Play</value>
+    <comment>Short button below the video timeline. Starts looped playback of the selected clip. Use the media playback verb.</comment>
+  </data>
+  <data name="Main_Pause" xml:space="preserve">
+    <value>Pause</value>
+    <comment>Short button shown during playback of the selected clip. Stops playback at the current frame without discarding edits. Use the media playback verb.</comment>
+  </data>
+  <data name="Main_Selection_One" xml:space="preserve">
+    <value>Duration {1} · {0} frame selected · {2} total</value>
+    <comment>Summary under the editor preview, singular. {0} is the selected frame count (1), {1} the clip timecode (00:00.040), {2} the total source frame count (120). Keep all three and use compact wording.</comment>
+  </data>
+  <data name="Main_Selection_Other" xml:space="preserve">
+    <value>Duration {1} · {0} frames selected · {2} total</value>
+    <comment>Summary below the preview. {0} is the selected frame count (e.g. 72), {1} the duration timecode (00:03.000), {2} the total source count (2,400). Inflect for {0}. Keep all three and use compact wording.</comment>
+  </data>
+  <data name="Main_StartFrame" xml:space="preserve">
+    <value>First included frame: {0}</value>
+    <comment>Small label on the Start trim card. {0} is the one-based formatted index of the first selected source frame, e.g. 12. Keep short.</comment>
+  </data>
+  <data name="Main_EndFrame" xml:space="preserve">
+    <value>Last included frame: {0}</value>
+    <comment>Small label on the End trim card. {0} is the one-based formatted index of the last frame inside the selection, e.g. 95. Keep short.</comment>
+  </data>
+  <data name="Main_StartHelp" xml:space="preserve">
+    <value>First included frame {0}, {1}</value>
+    <comment>Timeline start handle accessibility description. {0} is the first selected frame number, e.g. 12. {1} is a timecode, e.g. 00:00.440, when that frame begins.</comment>
+  </data>
+  <data name="Main_EndHelp" xml:space="preserve">
+    <value>Last included frame {0}, ends at {1}</value>
+    <comment>Timeline end handle accessibility description. {0} is the final included frame number, e.g. 95. {1} is the timecode at its end, e.g. 00:03.800, not its beginning.</comment>
+  </data>
+  <data name="Main_PositionHelp" xml:space="preserve">
+    <value>Frame {0} of {1}</value>
+    <comment>Timeline playhead accessibility description. {0} is the current one-based frame number (e.g. 12), {1} the source total (e.g. 240). This is position, not selection size.</comment>
+  </data>
+  <data name="Main_TimeSyntax" xml:space="preserve">
+    <value>Enter seconds (5.25), minutes:seconds (1:05.25), or hours:minutes:seconds.</value>
+    <comment>Validation under a trim time input. Keep the exact examples 5.25 and 1:05.25 with ASCII digits, colon and decimal point in every language. Translate unit words.</comment>
+  </data>
+  <data name="Main_TimeRange" xml:space="preserve">
+    <value>Time must be within the video (0–{0}).</value>
+    <comment>Trim input validation for a time outside the source. {0} is the last allowed timecode, e.g. 01:30.000. The range starts at zero. Keep the placeholder and range meaning.</comment>
+  </data>
+  <data name="Main_TimeOrder" xml:space="preserve">
+    <value>End must be after start. Select at least one frame.</value>
+    <comment>Trim input validation when the chosen clip is empty or reversed. Start and End refer to timeline boundaries. At least one complete frame is required.</comment>
+  </data>
+  <data name="Main_StartError" xml:space="preserve">
+    <value>Start: {0}</value>
+    <comment>Validation message identifying the Start time field below the timeline. {0} is a complete localized error instruction, e.g. “Time must be within the video (0–01:00.000).”</comment>
+  </data>
+  <data name="Main_EndError" xml:space="preserve">
+    <value>End: {0}</value>
+    <comment>Validation message identifying the End time field below the timeline. {0} is a complete localized error instruction, e.g. “End must be after start. Select at least one frame.”</comment>
+  </data>
+  <data name="Main_StartTooLate" xml:space="preserve">
+    <value>Move the preview before the clip end to set its start.</value>
+    <comment>Editor warning after trying to set the start at or beyond the clip's exclusive end. Tell the user to move the preview playhead earlier.</comment>
+  </data>
+  <data name="Main_EndTooEarly" xml:space="preserve">
+    <value>Move the preview to or after the clip start to set its end.</value>
+    <comment>Editor warning after trying to end the clip before its start. The start frame itself is a valid choice for a one-frame clip.</comment>
+  </data>
+  <data name="Main_SpaceEstimate" xml:space="preserve">
+    <value>Extracted frames are estimated at about {0} MiB. The GIF needs additional space while these frames are retained. Actual usage can be higher or lower depending on the video.</value>
+    <comment>Output settings estimate of temporary storage, not final file size. {0} is a rounded localized number, e.g. 520. Keep MiB (mebibytes) and GIF. Preserve uncertainty.</comment>
+  </data>
+  <data name="Main_OriginalResolution" xml:space="preserve">
+    <value>Original ({0}p)</value>
+    <comment>Resolution picker for the unscaled source dimensions. {0} is vertical resolution in pixels, e.g. 1080. Keep the technical suffix p adjacent to the number. Short.</comment>
+  </data>
+  <data name="Main_AllFrames" xml:space="preserve">
+    <value>All source frames</value>
+    <comment>Frame rate picker option. Keep every frame in the selected range at its original timing, without reducing frame rate. Short label.</comment>
+  </data>
+  <data name="Main_FpsTarget" xml:space="preserve">
+    <value>{0} fps target</value>
+    <comment>Frame rate picker. {0} is a number such as 15. “fps” means frames per second. This is a target frame rate for GIF conversion, not a guarantee. Keep concise.</comment>
+  </data>
+  <data name="Main_PictureActive" xml:space="preserve">
+    <value>Picture is selected.</value>
+    <comment>Prerequisites status in the Choose step. Picture is the Windows Settings option to use a single lock-screen image. It is the required mode. Use the localized Windows option name.</comment>
+  </data>
+  <data name="Main_PictureSlideshow" xml:space="preserve">
+    <value>Slideshow is selected. Change it to Picture.</value>
+    <comment>Prerequisites warning when Windows rotates lock-screen photos. Use Windows Settings terms for Slideshow and Picture. The user should select one fixed picture.</comment>
+  </data>
+  <data name="Main_PictureSpotlight" xml:space="preserve">
+    <value>Windows Spotlight is selected. Change it to Picture.</value>
+    <comment>Prerequisites warning about the dynamic image feed. Use the official names for Windows Spotlight and the Picture lock-screen setting in this language.</comment>
+  </data>
+  <data name="Main_PictureUnknown" xml:space="preserve">
+    <value>Picture mode could not be confirmed. Select Picture in Windows Settings.</value>
+    <comment>Prerequisites warning when the app could not read the display mode. Avoid implying that Picture is already disabled. Use the official Windows Settings option name.</comment>
+  </data>
+  <data name="Main_CacheReady" xml:space="preserve">
+    <value>A lock-screen cache folder is present.</value>
+    <comment>Prerequisites status confirming that Windows has created a lock-screen image cache directory. Folder presence does not establish animation support or write access.</comment>
+  </data>
+  <data name="Main_CacheAbsent" xml:space="preserve">
+    <value>No lock-screen cache folder exists yet. Choose a picture, then lock and unlock Windows once.</value>
+    <comment>Prerequisites warning when the cache folder is absent. Ask the user to choose a static picture and then lock and unlock the PC once so Windows can populate the cache.</comment>
+  </data>
+  <data name="Main_CacheUnknown" xml:space="preserve">
+    <value>The lock-screen cache could not be checked. Choose a picture, then lock and unlock Windows once.</value>
+    <comment>Prerequisites warning when the cache could not be inspected. Do not claim the folder is missing. Preserve both the lock and unlock steps.</comment>
+  </data>
+  <data name="Main_FeatureNotRequired" xml:space="preserve">
+    <value>Windows feature {0} is not required on this version of Windows. This prerequisite applies to Windows 11 25H2 and later.</value>
+    <comment>Prerequisites explanation for older Windows builds. {0} is a numeric feature ID, e.g. 12345678, with no separators. Preserve Windows 11 and 25H2. No action is needed.</comment>
+  </data>
+  <data name="Main_FeatureOff" xml:space="preserve">
+    <value>Windows feature {0} is disabled. The animated GIF compatibility setting is configured.</value>
+    <comment>Prerequisites status when the built-in feature ID is disabled, the desired state for GIF compatibility. {0} is a numeric ID, e.g. 12345678. Preserve GIF. No playback guarantee.</comment>
+  </data>
+  <data name="Main_FeatureCustomOff" xml:space="preserve">
+    <value>Windows feature {0} is disabled. This custom feature ID has not been verified for animated GIF compatibility.</value>
+    <comment>Prerequisites status for a user-supplied Windows feature. {0} is a numeric ID, e.g. 73. A disabled state is confirmed, compatibility remains unknown. Preserve GIF.</comment>
+  </data>
+  <data name="Main_FeatureOn" xml:space="preserve">
+    <value>Windows feature {0} is enabled. Disable it to configure the animated GIF compatibility setting.</value>
+    <comment>Prerequisites warning for the default Windows feature. {0} is a numeric ID, e.g. 12345678. Disabling this Windows feature helps animated GIFs. Keep this direction of the instruction.</comment>
+  </data>
+  <data name="Main_FeatureCustomOn" xml:space="preserve">
+    <value>Windows feature {0} is enabled. This custom feature ID has not been verified for animated GIF compatibility.</value>
+    <comment>Prerequisites warning for a user-supplied feature ID. {0} is a numeric ID, e.g. 73. Enabled is the current Windows state. Avoid promising compatibility. Preserve GIF.</comment>
+  </data>
+  <data name="Main_FeaturePending" xml:space="preserve">
+    <value>Windows feature {0} is currently disabled, but its saved setting is enabled. Disable it to configure the animated GIF compatibility setting.</value>
+    <comment>Prerequisites warning about a difference between current and persisted Windows states. {0} is a numeric ID, e.g. 12345678. Distinguish disabled now from enabled on next boot. Preserve GIF.</comment>
+  </data>
+  <data name="Main_FeatureCustomPending" xml:space="preserve">
+    <value>Windows feature {0} is currently disabled, but its saved setting is enabled. This custom feature ID has not been verified for animated GIF compatibility.</value>
+    <comment>Prerequisites warning for a custom feature with a different saved state. {0} is a numeric ID, e.g. 73. Preserve uncertainty, current disabled state, saved enabled state and GIF.</comment>
+  </data>
+  <data name="Main_FeatureUnknown" xml:space="preserve">
+    <value>Windows feature {0} could not be checked or changed. It may be absent on this Windows build. If your GIF already animates, you can continue. Run a diagnostic test for details.</value>
+    <comment>Prerequisites warning for an unavailable or unrecognized Windows feature. {0} is a numeric ID, e.g. 12345678. Preserve uncertainty and permission to continue if playback works.</comment>
+  </data>
+  <data name="Main_PrerequisitesFailed" xml:space="preserve">
+    <value>Prerequisites could not be checked. Open Windows lock-screen settings and run a diagnostic test.</value>
+    <comment>Error in the Choose step when checking lock-screen mode or cache fails entirely. Offer both Windows Settings and the in-app diagnostic test.</comment>
+  </data>
+  <data name="Main_FeatureCheckFailed" xml:space="preserve">
+    <value>The Windows feature status could not be checked. Run a diagnostic test for details.</value>
+    <comment>Prerequisites status on inspection failure. The state is unknown. Do not instruct the user to enable or disable an unverified feature.</comment>
+  </data>
+  <data name="Main_PrerequisiteReady" xml:space="preserve">
+    <value>Prerequisite satisfied</value>
+    <comment>Accessible label for the checkmark beside one prerequisite. It means that requirement is met. It does not imply the GIF played.</comment>
+  </data>
+  <data name="Main_PrerequisiteAttention" xml:space="preserve">
+    <value>Prerequisite needs attention</value>
+    <comment>Accessible label for the warning icon beside one unconfirmed or unmet requirement in the Choose step. Keep short and neutral.</comment>
+  </data>
+  <data name="Main_SetupBusy" xml:space="preserve">
+    <value>Wait for the current operation</value>
+    <comment>Banner heading when a user tries changing lock-screen settings while another operation holds access. Use a short imperative.</comment>
+  </data>
+  <data name="Main_SetupWait" xml:space="preserve">
+    <value>Finish the apply, Windows feature action, diagnostic test, or lock-screen check before changing settings.</value>
+    <comment>Banner detail when a prerequisite button is blocked. Apply means setting the lock-screen GIF. An active operation must finish before settings can be changed.</comment>
+  </data>
+  <data name="Main_SettingsFailed" xml:space="preserve">
+    <value>Windows Settings could not be opened</value>
+    <comment>Error heading after the Open lock-screen settings button fails to launch the Windows Settings app. Distinguish from this app's Settings page.</comment>
+  </data>
+  <data name="Main_SettingsManual" xml:space="preserve">
+    <value>Open Settings &gt; Personalization &gt; Lock screen, then choose Picture.</value>
+    <comment>Manual recovery steps when a Windows Settings link fails. Use the official Windows names in the target language. Preserve navigation order and the single-image Picture option.</comment>
+  </data>
+  <data name="Main_RebootTitle" xml:space="preserve">
+    <value>Reboot to see the change?</value>
+    <comment>Confirmation dialog asking whether to restart the entire PC after disabling a Windows feature. Rebooting is optional. Short question.</comment>
+  </data>
+  <data name="Main_RebootBody" xml:space="preserve">
+    <value>The Windows feature is disabled. You might have to reboot to see the change. Save your work before rebooting, then check your lock screen after Windows starts.</value>
+    <comment>Dialog just before offering a Windows restart. The feature is already disabled. Keep uncertainty about needing a reboot and explicitly tell users to save their work first.</comment>
+  </data>
+  <data name="Main_RebootConfirm" xml:space="preserve">
+    <value>Reboot</value>
+    <comment>Primary dialog button that requests an immediate restart of Windows. This restarts the PC, not just the app. Use a short unambiguous action.</comment>
+  </data>
+  <data name="Main_RebootLater" xml:space="preserve">
+    <value>Not now</value>
+    <comment>Dismiss button in the restart confirmation. Leaves the feature disabled, closes the dialog and skips the reboot. A brief polite refusal.</comment>
+  </data>
+  <data name="Main_RebootUnknown" xml:space="preserve">
+    <value>Restart request not confirmed</value>
+    <comment>Warning heading after the Windows restart request times out. The app does not know whether the request was accepted. Avoid asserting failure.</comment>
+  </data>
+  <data name="Main_RebootFailed" xml:space="preserve">
+    <value>Windows could not be restarted</value>
+    <comment>Warning heading after an explicit failure to restart the PC. The feature change is unaffected. Preserve Windows.</comment>
+  </data>
+  <data name="Main_RebootUnknownDetail" xml:space="preserve">
+    <value>The restart request could not be confirmed. If Windows does not restart, restart manually, then check your lock screen.</value>
+    <comment>Warning after the restart command times out. Tell the user to restart manually only if Windows does not restart itself. Avoid an unconditional second reboot.</comment>
+  </data>
+  <data name="Main_RebootManual" xml:space="preserve">
+    <value>The feature is disabled. Restart Windows manually to see the change, then check your lock screen.</value>
+    <comment>Warning detail after the automatic restart fails. The selected feature remains disabled. Instruct the user to restart the PC and then inspect the lock screen.</comment>
+  </data>
+  <data name="Main_FeatureDisabled" xml:space="preserve">
+    <value>Windows feature {0} disabled</value>
+    <comment>Status heading after successfully disabling or confirming a disabled Windows feature. {0} is its numeric identifier, e.g. 12345678. Do not group or alter its digits.</comment>
+  </data>
+  <data name="Main_FeatureNotConfigured" xml:space="preserve">
+    <value>Windows feature {0} was not configured</value>
+    <comment>Warning heading after a failed Windows feature configuration attempt. {0} is its numeric identifier, e.g. 12345678. Avoid implying this setting is now enabled or disabled.</comment>
+  </data>
+  <data name="Main_FeatureVerify" xml:space="preserve">
+    <value>The selected Windows feature is disabled. Lock your screen to check the animation. If the image stays still, restart Windows and check again.</value>
+    <comment>Success advice after disabling the feature. Only the setting was confirmed. To verify animation the user must lock the PC. Reboot only if the image remains static.</comment>
+  </data>
+  <data name="Main_FeatureRetry" xml:space="preserve">
+    <value>Run a diagnostic test for more details.</value>
+    <comment>Recovery message when Windows feature configuration fails. Direct the user to the Diagnostics page in this app rather than Windows troubleshooting.</comment>
+  </data>
+  <data name="Main_FeatureUnconfirmed" xml:space="preserve">
+    <value>The final setting could not be confirmed. Check its status before trying again.</value>
+    <comment>Warning after an unobserved Windows feature change. The operation may already have taken effect. Tell the user to verify status before retrying.</comment>
+  </data>
+  <data name="Settings_AnalyticsUnavailable" xml:space="preserve">
+    <value>Analytics is not configured in this build</value>
+    <comment>Settings page. Informational banner title below the usage analytics toggle when the app was built without a working analytics configuration. The switch is disabled. Avoid implying that the user opted out or that a network request failed.</comment>
+  </data>
+  <data name="Settings_HardwareChecking" xml:space="preserve">
+    <value>Checking hardware decoding availability…</value>
+    <comment>Settings page. Temporary status under the hardware decoding switch during a background video decoder test. This is in progress, not an instruction. Keep the ellipsis.</comment>
+  </data>
+  <data name="Settings_HardwareReady" xml:space="preserve">
+    <value>Hardware decoding is available.</value>
+    <comment>Settings page. Video editing status. The computer passed the hardware video decoding test. The user may still have the switch turned off, so avoid saying it is in use.</comment>
+  </data>
+  <data name="Settings_HardwareUnavailable" xml:space="preserve">
+    <value>Hardware decoding isn’t available on this machine. Videos will use CPU decoding.</value>
+    <comment>Settings page. Video editing status after a completed test found no usable hardware decoder. Explain the automatic software fallback. Keep CPU uppercase. Video editing still works.</comment>
+  </data>
+  <data name="Settings_HardwareUnknown" xml:space="preserve">
+    <value>Hardware decoding availability could not be verified. Videos will use CPU decoding. Open Settings again to retry.</value>
+    <comment>Settings page. Video editing status after an inconclusive probe. Do not say hardware is unsupported. Refer to the translated Settings page name. Keep CPU uppercase.</comment>
+  </data>
+  <data name="Settings_Remove" xml:space="preserve">
+    <value>Remove</value>
+    <comment>Settings, removal of the animated lock screen. Short action button. Removes cached animation variants from Windows. The original GIF or video and the app are retained. Use an imperative verb.</comment>
+  </data>
+  <data name="Settings_Removing" xml:space="preserve">
+    <value>Removing…</value>
+    <comment>Settings, removal of the animated lock screen. Busy state of the disabled Remove button during deletion of lock-screen cache variants. Short present progressive, with ellipsis.</comment>
+  </data>
+  <data name="Settings_RemoveFeatureBusy" xml:space="preserve">
+    <value>A Windows feature action is running</value>
+    <comment>Settings, removal of the animated lock screen. Warning heading when a change to the Windows image-loading feature prevents removal. The user has to wait. Keep Windows unchanged.</comment>
+  </data>
+  <data name="Settings_RemoveFeatureWait" xml:space="preserve">
+    <value>Wait for the current operation to finish before changing the lock screen.</value>
+    <comment>Settings, removal of the animated lock screen. Warning body when a Windows feature change blocks removal. Explain that nothing was removed and waiting is sufficient. No directions to close the application.</comment>
+  </data>
+  <data name="Settings_RemoveTestBusy" xml:space="preserve">
+    <value>A diagnostic test is running</value>
+    <comment>Settings, removal of the animated lock screen. Warning heading. A live Diagnostics session is using the lock screen. The removal request did not start.</comment>
+  </data>
+  <data name="Settings_RemoveTestWait" xml:space="preserve">
+    <value>Finish or stop the test on the Diagnostics page before changing the lock screen.</value>
+    <comment>Settings, removal of the animated lock screen. Warning body for a conflicting test. Refer to the translated Diagnostics navigation item. Stopping the test is an option, not a requirement to restart.</comment>
+  </data>
+  <data name="Settings_RemoveCheckBusy" xml:space="preserve">
+    <value>Checking the applied lock screen</value>
+    <comment>Settings, removal of the animated lock screen. Warning heading. A previous GIF has been applied and the optional file-read check is still active. Do not imply that playback was verified.</comment>
+  </data>
+  <data name="Settings_RemoveCheckWait" xml:space="preserve">
+    <value>Lock and unlock to finish the file-read check before changing the lock screen.</value>
+    <comment>Settings, removal of the animated lock screen. Warning body. The user must lock the PC, then unlock it once so monitoring can finish. This is a read check, not a new apply or removal.</comment>
+  </data>
+  <data name="Settings_RemoveApplyBusy" xml:space="preserve">
+    <value>The lock screen is being updated</value>
+    <comment>Settings, removal of the animated lock screen. Warning heading. Another operation is writing the lock-screen files, so removal is blocked. This is unrelated to Windows Update.</comment>
+  </data>
+  <data name="Settings_RemoveApplyWait" xml:space="preserve">
+    <value>Wait for the current lock-screen operation to finish, then try again.</value>
+    <comment>Settings, removal of the animated lock screen. Warning body for an in-progress lock-screen operation. The user can retry removal once the operation ends.</comment>
+  </data>
+  <data name="Settings_RemoveFailed" xml:space="preserve">
+    <value>Could not remove the animated lock screen</value>
+    <comment>Settings, removal of the animated lock screen. Error heading after the removal action failed. Also used as a standalone Windows notification. Describe inability to remove the animation, not failure to uninstall the app or delete the user’s source file.</comment>
+  </data>
+  <data name="Settings_RemoveFailedDetails" xml:space="preserve">
+    <value>Check the application logs for details and try again.</value>
+    <comment>Settings, removal of the animated lock screen. Error body when removal failed. The application logs are available in the Logs section of Settings. Do not expose technical exception text.</comment>
+  </data>
+  <data name="Settings_RemovePartial" xml:space="preserve">
+    <value>Some lock-screen variants could not be removed</value>
+    <comment>Settings, removal of the animated lock screen. Warning heading after at least one failed deletion. Variants are different cached image copies Windows uses for the same lock screen, not user-created source media.</comment>
+  </data>
+  <data name="Settings_RemoveCounts" xml:space="preserve">
+    <value>Removed: {0}. Failed: {1}. Check the application logs for details.</value>
+    <comment>Settings, removal of the animated lock screen. Partial removal warning detail. {0} is the nonnegative integer count of cached variants removed, e.g. 2. {1} is the positive integer count that failed, e.g. 1. Keep both placeholders with their labels. Use count-neutral labels valid for zero, one and many.</comment>
+  </data>
+  <data name="Settings_RemovePartialToast" xml:space="preserve">
+    <value>Could not remove all lock-screen variants. Removed: {0}. Failed: {1}.</value>
+    <comment>Settings, removal of the animated lock screen. Standalone Windows notification after some cache deletions failed. {0} is the number of variants deleted, e.g. 0 or 2. {1} is the number of failures, e.g. 1. Use count-neutral labels. Keep both placeholders and do not imply complete success.</comment>
+  </data>
+  <data name="Settings_RemoveSuccess" xml:space="preserve">
+    <value>Animated lock-screen variants removed</value>
+    <comment>Settings, removal of the animated lock screen. Success heading and standalone Windows notification. Only the cached variants used for animation have been cleared. The source GIF has not been deleted.</comment>
+  </data>
+  <data name="Settings_RemoveSuccessDetails" xml:space="preserve">
+    <value>You may need to lock and unlock before applying another GIF.</value>
+    <comment>Settings, removal of the animated lock screen. Success advice. The user may need to lock the computer, then unlock it, to refresh the Windows cache. Keep GIF unchanged. This is optional.</comment>
+  </data>
+  <data name="Settings_LogsOpenFailed" xml:space="preserve">
+    <value>Could not open the log folder</value>
+    <comment>Settings, application logs. Error banner heading after the user chose Open log folder. Refers to the app’s log directory in Windows File Explorer.</comment>
+  </data>
+  <data name="Settings_LogsOpenAdvice" xml:space="preserve">
+    <value>Check that you have access to the log folder and try again.</value>
+    <comment>Settings, application logs. Error detail for a folder that could not be opened. Suggest a possible access issue without claiming the cause is known.</comment>
+  </data>
+  <data name="Settings_ZipType" xml:space="preserve">
+    <value>ZIP archive</value>
+    <comment>Settings, application logs. File type label in the Windows Save As picker for exporting logs. Keep ZIP uppercase. The file extension .zip is added separately.</comment>
+  </data>
+  <data name="Settings_LogsSaved" xml:space="preserve">
+    <value>Logs saved</value>
+    <comment>Settings, application logs. Success banner heading after the selected ZIP archive was written. These are application log files, not a diagnostic report.</comment>
+  </data>
+  <data name="Settings_LogsSavedCount_One" xml:space="preserve">
+    <value>Saved {0} log file to {1}</value>
+    <comment>Settings, application logs. Success detail after exporting logs. Singular English form. {0} is the file count (1). {1} is a complete user-selected ZIP path, e.g. C:\Example\logs.zip. Keep both placeholders. Do not translate or enclose the path in quotes.</comment>
+  </data>
+  <data name="Settings_LogsSavedCount_Other" xml:space="preserve">
+    <value>Saved {0} log files to {1}</value>
+    <comment>Settings, application logs. Success detail after exporting logs. English plural form. {0} is the integer file count, e.g. 4. {1} is the full destination ZIP path, e.g. C:\Example\logs.zip. Keep both placeholders and allow the path to wrap.</comment>
+  </data>
+  <data name="Settings_LogsSaveFailed" xml:space="preserve">
+    <value>Could not save logs</value>
+    <comment>Settings, application logs. Error banner heading when a ZIP archive of application logs could not be exported. A cancelled picker does not show this message.</comment>
+  </data>
+  <data name="Settings_LogsZipRequired" xml:space="preserve">
+    <value>Choose a file name ending in .zip.</value>
+    <comment>Settings, application logs. Error detail after an invalid extension was entered in the Save As picker. Preserve the exact literal .zip including the leading dot.</comment>
+  </data>
+  <data name="Settings_LogsMissing" xml:space="preserve">
+    <value>No application logs are available to export yet.</value>
+    <comment>Settings, application logs. Error detail when there are no log files to put in the ZIP. No log files have been created yet. This does not mean Windows event logs are empty.</comment>
+  </data>
+  <data name="Settings_LogsSaveAdvice" xml:space="preserve">
+    <value>Check that you can write to the selected folder and try saving the ZIP again.</value>
+    <comment>Settings, application logs. Error detail for an unsuccessful log export. Suggest checking write access and retrying without blaming a particular device or provider. Keep ZIP uppercase.</comment>
+  </data>
+  <data name="Settings_FeatureDefault" xml:space="preserve">
+    <value>Default ID: {0}.</value>
+    <comment>Settings, Windows lock-screen feature ID. Read-only hint below the editable numeric ID field. {0} is the app’s built-in Windows feature identifier, e.g. 38943831. Keep digits unchanged with no grouping. It may differ from the active ID.</comment>
+  </data>
+  <data name="Settings_FeatureWait" xml:space="preserve">
+    <value>Wait for the current operation</value>
+    <comment>Settings, Windows lock-screen feature ID. Warning heading when a pending operation blocks an ID or feature change. Imperative, no ellipsis.</comment>
+  </data>
+  <data name="Settings_FeatureIdWait" xml:space="preserve">
+    <value>Finish applying or stop the diagnostic test before changing the feature ID.</value>
+    <comment>Settings, Windows lock-screen feature ID. Warning detail. Applying means writing the GIF as the lock screen. The ID editor is blocked while these operations are active.</comment>
+  </data>
+  <data name="Settings_FeatureIdInvalid" xml:space="preserve">
+    <value>Enter a valid feature ID</value>
+    <comment>Settings, Windows lock-screen feature ID. Validation warning title when the numeric identifier is invalid. Concise imperative.</comment>
+  </data>
+  <data name="Settings_FeatureIdRange" xml:space="preserve">
+    <value>Use a whole number from 1 to 4294967295.</value>
+    <comment>Settings, Windows lock-screen feature ID. Validation guidance for an unsigned 32-bit decimal identifier. The range includes both endpoints. Preserve 1 and 4294967295 exactly, without separators.</comment>
+  </data>
+  <data name="Settings_FeatureIdReset" xml:space="preserve">
+    <value>Default feature ID restored</value>
+    <comment>Settings, Windows lock-screen feature ID. Success banner title after Reset to default. The app now points at the built-in ID. No actual Windows feature has been reset or switched.</comment>
+  </data>
+  <data name="Settings_FeatureIdSaved" xml:space="preserve">
+    <value>Feature ID saved</value>
+    <comment>Settings, Windows lock-screen feature ID. Success banner title after accepting the custom identifier. Indicates the app preference was saved, not that the Windows feature state changed.</comment>
+  </data>
+  <data name="Settings_FeatureIdSelected" xml:space="preserve">
+    <value>The app now uses feature {0}. No Windows feature state was changed.</value>
+    <comment>Settings, Windows lock-screen feature ID. Success body for saving or resetting a feature ID. {0} is an ungrouped numeric identifier, e.g. 38943831. Emphasize that enabling or disabling the Windows feature requires a separate operation.</comment>
+  </data>
+  <data name="Settings_FeatureIdSaveFailed" xml:space="preserve">
+    <value>The feature ID could not be saved</value>
+    <comment>Settings, Windows lock-screen feature ID. Warning heading after an unsuccessful preference write. The existing identifier is still in use.</comment>
+  </data>
+  <data name="Settings_FeatureIdUnchanged" xml:space="preserve">
+    <value>The app still uses feature {0}. Check your access to the settings folder and try again.</value>
+    <comment>Settings, Windows lock-screen feature ID. Warning detail after a preference write failed. {0} is the numeric identifier still active, e.g. 38943831, not the rejected ID. Keep it ungrouped.</comment>
+  </data>
+  <data name="Settings_FeatureIdConfirm" xml:space="preserve">
+    <value>Change the Windows feature ID?</value>
+    <comment>Settings, Windows lock-screen feature ID. Confirmation dialog title before saving a custom ID. This is a question, not an instruction to change the state of Windows. Keep Windows unchanged.</comment>
+  </data>
+  <data name="Settings_FeatureIdRisk" xml:space="preserve">
+    <value>Only change this ID if you are sure it is correct. The app will check and control Windows feature {0}. Using the wrong ID could affect an unrelated Windows feature.</value>
+    <comment>Settings, Windows lock-screen feature ID. Confirmation dialog safety warning before saving an advanced preference. {0} is the proposed numeric ID, e.g. 38943831. Preserve the full caution and distinguish a potential later effect from a change already made. Keep Windows unchanged.</comment>
+  </data>
+  <data name="Settings_FeatureIdConfirmSave" xml:space="preserve">
+    <value>Save ID</value>
+    <comment>Settings, Windows lock-screen feature ID. Primary dialog button confirming the custom feature identifier. Short imperative. Saving the ID does not itself change the Windows feature.</comment>
+  </data>
+  <data name="Settings_FeatureIdCancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Settings, Windows lock-screen feature ID. Secondary and default dialog button. Closes the confirmation without saving the new identifier. Use the standard Windows term for Cancel.</comment>
+  </data>
+  <data name="Settings_FeatureReading" xml:space="preserve">
+    <value>Reading the current Windows feature state…</value>
+    <comment>Settings, Windows image-loading feature. Temporary label before the first feature query finishes. The app is only checking, not making a change. Keep Windows unchanged.</comment>
+  </data>
+  <data name="Settings_FeatureEnabled" xml:space="preserve">
+    <value>Feature {0}: Enabled.</value>
+    <comment>Settings, Windows image-loading feature. Read-only status for the current feature ID. {0} is an ungrouped numeric ID, e.g. 38943831. Enabled refers to the Windows feature, which may prevent GIF animation.</comment>
+  </data>
+  <data name="Settings_FeatureDisabled" xml:space="preserve">
+    <value>Feature {0}: Disabled.</value>
+    <comment>Settings, Windows image-loading feature. Read-only status for the current feature ID. {0} is an ungrouped numeric ID, e.g. 38943831. Disabled refers to the Windows feature, not to GIF support or a disabled button.</comment>
+  </data>
+  <data name="Settings_FeatureUnreadable" xml:space="preserve">
+    <value>The state of feature {0} could not be read. Check the ID or run a diagnostic test for details.</value>
+    <comment>Settings, Windows image-loading feature. Read-only status when the query returned an unknown state. {0} is the ungrouped numeric ID queried, e.g. 38943831. The feature might be enabled or disabled.</comment>
+  </data>
+  <data name="Settings_FeatureReadFailed" xml:space="preserve">
+    <value>The current Windows feature state could not be read. Run a diagnostic test for details.</value>
+    <comment>Settings, Windows image-loading feature. Read-only error status after the state query failed. No state is known. Direct users to run the in-app diagnostic test. Keep Windows unchanged.</comment>
+  </data>
+  <data name="Settings_FeatureActionWait" xml:space="preserve">
+    <value>Finish applying or stop the diagnostic test before changing the Windows feature.</value>
+    <comment>Settings, Windows image-loading feature. Warning body when enabling the feature is blocked. Applying refers to writing the lock-screen GIF. Changing the feature is separate from editing its identifier.</comment>
+  </data>
+  <data name="Settings_FeatureOn" xml:space="preserve">
+    <value>Windows feature {0} enabled</value>
+    <comment>Settings, Windows image-loading feature. Warning heading after the app enabled the feature or found it already enabled. {0} is the effective numeric feature ID, e.g. 38943831. No implication of GIF playback.</comment>
+  </data>
+  <data name="Settings_FeatureNotEnabled" xml:space="preserve">
+    <value>Windows feature {0} was not enabled</value>
+    <comment>Settings, Windows image-loading feature. Warning heading for a failed or cancelled enable request. {0} is the ungrouped numeric feature ID, e.g. 38943831. Avoid saying it has been disabled.</comment>
+  </data>
+  <data name="Settings_FeatureUnconfirmed" xml:space="preserve">
+    <value>Could not confirm the state of Windows feature {0}</value>
+    <comment>Settings, Windows image-loading feature. Warning heading after an enable request with no verified outcome. {0} is an ungrouped numeric ID, e.g. 38943831. The change may or may not have taken effect.</comment>
+  </data>
+  <data name="Settings_FeatureDefaultOn" xml:space="preserve">
+    <value>Animated GIF lock screens will no longer work on Windows 11 25H2 or later. Disable the feature in Prerequisites to use them again. Restart Windows if the lock screen does not use the changed setting.</value>
+    <comment>Settings, Windows image-loading feature. Safety warning after enabling the default image-loading feature. Keep GIF and Windows 11 25H2 unchanged. Use the translated Prerequisites heading. Restart is conditional. Disabling the feature restores GIF support.</comment>
+  </data>
+  <data name="Settings_FeatureCustomOn" xml:space="preserve">
+    <value>The selected feature is enabled. Verify lock-screen behavior separately for this custom feature ID. Restart Windows if the lock screen does not use the changed setting.</value>
+    <comment>Settings, Windows image-loading feature. Warning after enabling a nondefault ID. Its actual effect on the lock screen is unknown. The restart is only advised if needed. Keep Windows unchanged.</comment>
+  </data>
+  <data name="Settings_FeatureActionFailed" xml:space="preserve">
+    <value>The setting could not be changed. Run a diagnostic test for details.</value>
+    <comment>Settings, Windows image-loading feature. Warning body when enabling the Windows feature failed. Direct users to the app’s diagnostic workflow without exposing exception text.</comment>
+  </data>
+  <data name="Settings_FeatureActionUnknown" xml:space="preserve">
+    <value>The final setting could not be confirmed. Check its status before trying again.</value>
+    <comment>Settings, Windows image-loading feature. Warning body when the helper did not return the result. The feature may already have changed. Avoid claiming failure or success and retain the precaution to check first.</comment>
+  </data>
+  <data name="Settings_FeatureActionCancelled" xml:space="preserve">
+    <value>The request to enable the Windows feature was cancelled.</value>
+    <comment>Settings, Windows image-loading feature. Status body after cancellation, for example when a Windows permission prompt is declined. Avoid reporting a technical failure or claiming the current state is known.</comment>
+  </data>
+  <data name="Shell_LockPrompt" xml:space="preserve">
+    <value>GIF applied. Lock your screen now?</value>
+    <comment>Post-apply lock-screen check. Optional dialog title after successfully applying the GIF. Ask permission to lock the PC now. Applied means the files were updated, not that playback was verified. Keep GIF unchanged.</comment>
+  </data>
+  <data name="Shell_LockPromptDetails" xml:space="preserve">
+    <value>Lock now to check whether Windows reads the copied GIF. Unlock to see the result. You can also lock later.</value>
+    <comment>Post-apply lock-screen check. Dialog body. The optional check observes a file read only. It cannot verify visible animation. Locking the computer and unlocking it are separate actions. Keep Windows and GIF unchanged.</comment>
+  </data>
+  <data name="Shell_LockNow" xml:space="preserve">
+    <value>Lock now</value>
+    <comment>Post-apply lock-screen check. Primary dialog button. Starts the optional file-read check and will lock the user’s Windows session. Short imperative, never translate as locking or protecting a file.</comment>
+  </data>
+  <data name="Shell_LockLater" xml:space="preserve">
+    <value>Later</value>
+    <comment>Post-apply lock-screen check. Default dismiss button. Closes the prompt without locking the PC or scheduling an automatic lock. The applied GIF remains in place.</comment>
+  </data>
+  <data name="Shell_CheckUnavailable" xml:space="preserve">
+    <value>File-read check unavailable</value>
+    <comment>Post-apply lock-screen check. Banner heading if the optional post-apply file-read check conflicts with a running diagnostic test. The GIF was already applied successfully.</comment>
+  </data>
+  <data name="Shell_CheckConflict" xml:space="preserve">
+    <value>A diagnostic test is running. Finish it before checking another lock screen.</value>
+    <comment>Post-apply lock-screen check. Warning body. A separate in-app diagnostic test owns the current monitoring session. The lock-screen files have already been updated.</comment>
+  </data>
+  <data name="Shell_CheckPreparing" xml:space="preserve">
+    <value>Preparing the file-read check…</value>
+    <comment>Post-apply lock-screen check. Temporary banner title while the app sets up monitoring of Windows file access. Keep the ellipsis and make clear that the check is pending.</comment>
+  </data>
+  <data name="Shell_CheckPermission" xml:space="preserve">
+    <value>Your screen will lock when monitoring is ready. Windows may ask for administrator permission.</value>
+    <comment>Post-apply lock-screen check. Banner before an optional automatic lock. The user has already chosen Lock now. A Windows elevation prompt may appear. Keep Windows unchanged.</comment>
+  </data>
+  <data name="Shell_CheckMonitoring" xml:space="preserve">
+    <value>Monitoring the copied GIF. Unlock to see the result.</value>
+    <comment>Post-apply lock-screen check. Ongoing file-read monitoring banner. The user must unlock the computer to see the result. Keep GIF unchanged and do not imply playback has been seen.</comment>
+  </data>
+  <data name="Shell_CheckUnlock" xml:space="preserve">
+    <value>Waiting for unlock…</value>
+    <comment>Post-apply lock-screen check. Banner heading while the user’s PC is locked. The check resumes after the session is unlocked. This is unrelated to file permissions.</comment>
+  </data>
+  <data name="Shell_CheckFinishing" xml:space="preserve">
+    <value>Finishing the file-read check…</value>
+    <comment>Post-apply lock-screen check. Banner heading after unlocking while the app processes file access observations. No result has been established yet.</comment>
+  </data>
+  <data name="Shell_CheckMonitorEnded" xml:space="preserve">
+    <value>File monitoring has ended. Waiting for unlock…</value>
+    <comment>Post-apply lock-screen check. Banner heading when tracing has stopped at the time limit and results are held until the next unlock. Avoid implying the read check failed.</comment>
+  </data>
+  <data name="Shell_ReadConfirmed" xml:space="preserve">
+    <value>Lock-screen read confirmed</value>
+    <comment>Post-apply lock-screen check. Positive result heading. Windows read the copied GIF file. This does not establish whether Windows rendered or animated the file.</comment>
+  </data>
+  <data name="Shell_ReadUnconfirmed" xml:space="preserve">
+    <value>Lock-screen read not confirmed</value>
+    <comment>Post-apply lock-screen check. Inconclusive result heading. No verified read is available. Do not imply that the GIF failed to apply or that Windows definitely did not read it.</comment>
+  </data>
+  <data name="Shell_ReadObserved" xml:space="preserve">
+    <value>LogonUI read the copied GIF after it was applied.</value>
+    <comment>Post-apply lock-screen check. Success detail. LogonUI is the Windows sign-in process, observed reading bytes from the copied GIF after it was written. Keep LogonUI and GIF unchanged. Do not claim that animation was visible.</comment>
+  </data>
+  <data name="Shell_ReadTimeout" xml:space="preserve">
+    <value>Monitoring reached its time limit without confirming a LogonUI read. The GIF was applied.</value>
+    <comment>Post-apply lock-screen check. Inconclusive result detail. Monitoring timed out without observing the Windows process reading the file. Keep LogonUI and GIF unchanged and preserve the separate success of applying the file.</comment>
+  </data>
+  <data name="Shell_ReadIncomplete" xml:space="preserve">
+    <value>File monitoring was incomplete, so a LogonUI read could not be confirmed. The GIF was applied.</value>
+    <comment>Post-apply lock-screen check. Inconclusive result detail for an unavailable or incomplete process trace. Missing evidence is not proof of no read. Keep LogonUI and GIF unchanged.</comment>
+  </data>
+  <data name="Shell_ReadNotObserved" xml:space="preserve">
+    <value>No LogonUI read was captured. Windows may have reused a cached image. The GIF was applied.</value>
+    <comment>Post-apply lock-screen check. Inconclusive result detail after a complete trace. Cache reuse is only a possibility. Preserve the uncertainty and keep LogonUI, Windows and GIF unchanged.</comment>
+  </data>
+  <data name="Shell_ReadNotApplied" xml:space="preserve">
+    <value>The GIF was not fully applied. Apply it successfully before checking the lock screen.</value>
+    <comment>Post-apply lock-screen check. The file-read check requires a successful apply. A partial write may have occurred. Keep GIF unchanged. Do not suggest that locking will complete the apply.</comment>
+  </data>
+  <data name="Shell_ReadUnavailable" xml:space="preserve">
+    <value>The GIF was applied, but lock and unlock monitoring is unavailable. You can lock manually with Win+L.</value>
+    <comment>Post-apply lock-screen check. Warning when Windows session notifications are unavailable. The app will not lock automatically. Preserve GIF and the exact keyboard shortcut Win+L.</comment>
+  </data>
+  <data name="Shell_ReadCancelled" xml:space="preserve">
+    <value>The lock-screen check was cancelled. The GIF was applied.</value>
+    <comment>Post-apply lock-screen check. Result when the optional read check was cancelled after applying the file. Keep GIF unchanged and make clear only monitoring was cancelled.</comment>
+  </data>
+  <data name="Shell_ReadFailed" xml:space="preserve">
+    <value>The GIF was applied, but its lock-screen read could not be confirmed.</value>
+    <comment>Post-apply lock-screen check. Generic warning after an unexpected check error. The file update succeeded. Whether Windows read it is unknown. Keep GIF unchanged.</comment>
+  </data>
+  <data name="Shell_ReadLockFailed" xml:space="preserve">
+    <value>The GIF was applied, but Windows could not lock the screen. You can try Win+L when you are ready.</value>
+    <comment>Post-apply lock-screen check. Warning after a failed request to lock the Windows session. Manual locking remains optional. Preserve GIF, Windows and the shortcut Win+L.</comment>
+  </data>
+  <data name="Shell_ReadNoCycle" xml:space="preserve">
+    <value>Windows did not report a lock and unlock cycle. The GIF was applied.</value>
+    <comment>Post-apply lock-screen check. Warning after a timeout without a reported lock followed by unlock. The events may have been missed. Keep Windows and GIF unchanged.</comment>
+  </data>
+  <data name="Shell_AppliedToast" xml:space="preserve">
+    <value>GIF applied to the lock screen.</value>
+    <comment>Post-apply lock-screen check. Standalone Windows notification after successful writing of the lock-screen files, including when the optional read check was skipped or inconclusive. Preserve GIF and avoid claiming visible playback.</comment>
+  </data>
+  <data name="Diag_Ready" xml:space="preserve">
+    <value>Ready when you are</value>
+    <comment>Diagnostics. Initial status heading before the user starts a diagnostic test. Welcoming, concise. No action has run yet.</comment>
+  </data>
+  <data name="Diag_Preparing" xml:space="preserve">
+    <value>Preparing</value>
+    <comment>Diagnostics. Test phase heading while collecting initial evidence and inspecting the GIF. Use a short progress label.</comment>
+  </data>
+  <data name="Diag_Applying" xml:space="preserve">
+    <value>Applying</value>
+    <comment>Diagnostics. Test phase heading while copying the GIF to the Windows lock screen. Applying means setting an image, never submitting an application.</comment>
+  </data>
+  <data name="Diag_Waiting" xml:space="preserve">
+    <value>Waiting for lock</value>
+    <comment>Diagnostics. Test phase heading after applying the GIF. The app is waiting for the user to lock this Windows session, not for a file lock.</comment>
+  </data>
+  <data name="Diag_Locked" xml:space="preserve">
+    <value>Locked</value>
+    <comment>Diagnostics. Test phase heading after Windows reports this PC was locked. The screen is locked, not the GIF file.</comment>
+  </data>
+  <data name="Diag_Collecting" xml:space="preserve">
+    <value>Collecting final evidence</value>
+    <comment>Diagnostics. Test phase heading after the PC is unlocked, while taking a final snapshot of the cache. Evidence refers to technical observations.</comment>
+  </data>
+  <data name="Diag_Results" xml:space="preserve">
+    <value>Results</value>
+    <comment>Diagnostics. Heading when the test has ended and findings are available. Does not imply success.</comment>
+  </data>
+  <data name="Diag_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+    <comment>Diagnostics. Final phase when a test or permission request was cancelled. Distinguish voluntary cancellation from failure.</comment>
+  </data>
+  <data name="Diag_Interrupted" xml:space="preserve">
+    <value>Interrupted</value>
+    <comment>Diagnostics. Final phase after the test stopped unexpectedly, for instance because monitoring failed. Distinguish this from user cancellation.</comment>
+  </data>
+  <data name="Diag_TimedOut" xml:space="preserve">
+    <value>Timed out</value>
+    <comment>Diagnostics. Final phase when the allotted test duration elapsed. No conclusion about the GIF is implied.</comment>
+  </data>
+  <data name="Diag_SessionOn" xml:space="preserve">
+    <value>{0} · Windows API on · {1}</value>
+    <comment>Diagnostics. Live test summary. {0} is a GIF filename, e.g. sample.gif. {1} is elapsed time, e.g. 00:01:42. The optional Windows API step was enabled for this run. Keep Windows API and both tokens.</comment>
+  </data>
+  <data name="Diag_SessionOff" xml:space="preserve">
+    <value>{0} · Windows API off · {1}</value>
+    <comment>Diagnostics. Live test summary. {0} is a GIF filename, e.g. sample.gif. {1} is elapsed time, e.g. 00:01:42. The optional Windows API step was disabled for this run. Keep Windows API and both tokens.</comment>
+  </data>
+  <data name="Diag_SourcePreparing" xml:space="preserve">
+    <value>Preparing the test source…</value>
+    <comment>Diagnostics. Source panel while retrieving or generating the test file. Source means an animated image, not programming code.</comment>
+  </data>
+  <data name="Diag_SourceReference" xml:space="preserve">
+    <value>A small reference GIF with obvious movement will be used.</value>
+    <comment>Diagnostics. Source description when the bundled sample is selected. A reference GIF is the known test animation used for comparison. Keep GIF.</comment>
+  </data>
+  <data name="Diag_SourceRequired" xml:space="preserve">
+    <value>Choose or convert a GIF on the Lockscreen page first.</value>
+    <comment>Diagnostics. Empty source description when no media is selected. Refer to the app's Lockscreen navigation tab, not Windows Settings. Keep GIF.</comment>
+  </data>
+  <data name="Diag_ProgressPreparing" xml:space="preserve">
+    <value>Recording the baseline and checking the source animation.</value>
+    <comment>Diagnostics. Progress text during preparation. Baseline means the initial Windows and file state recorded for comparison, not a video baseline.</comment>
+  </data>
+  <data name="Diag_ProgressApplying" xml:space="preserve">
+    <value>Applying the GIF and checking each destination. Accept the Windows permission request if prompted.</value>
+    <comment>Diagnostics. Progress text while copying and verifying the GIF at each Windows cache destination. The optional approval prompt is from Windows. Keep GIF and Windows.</comment>
+  </data>
+  <data name="Diag_ProgressWaiting" xml:space="preserve">
+    <value>Ready to lock. Check whether the GIF animates, then unlock when you're ready.</value>
+    <comment>Diagnostics. Test instructions after applying. Ask the user to look for actual motion on the lock screen and then unlock the PC. Keep GIF.</comment>
+  </data>
+  <data name="Diag_ProgressLocked" xml:space="preserve">
+    <value>Monitoring the cache while the computer is locked.</value>
+    <comment>Diagnostics. Status during lock-screen observation. Cache means the Windows lock-screen image files. Monitoring does not verify visible playback.</comment>
+  </data>
+  <data name="Diag_ProgressCollecting" xml:space="preserve">
+    <value>Checking the final list of files after unlocking.</value>
+    <comment>Diagnostics. Final test progress shown while collecting the state of the image cache after Windows unlocks.</comment>
+  </data>
+  <data name="Diag_ProgressResults" xml:space="preserve">
+    <value>Review the findings and export a report.</value>
+    <comment>Diagnostics. Final test prompt. Findings are the results below. Export writes a local ZIP file and does not send it anywhere.</comment>
+  </data>
+  <data name="Diag_ProgressError" xml:space="preserve">
+    <value>Review the warnings below. Export the report for technical details.</value>
+    <comment>Diagnostics. After a test encountered a problem. The report contains raw technical details. Avoid implying that all observed checks failed.</comment>
+  </data>
+  <data name="Diag_ReportSaved" xml:space="preserve">
+    <value>Report saved to {0}</value>
+    <comment>Diagnostics. Successful export notice. {0} is a destination path such as C:\Reports\test.zip. Preserve the placeholder verbatim and do not add quotes.</comment>
+  </data>
+  <data name="Diag_LockFailed" xml:space="preserve">
+    <value>Windows could not lock this session. Try Win+L.</value>
+    <comment>Diagnostics. Manual lock failed during the test. Win+L is a keyboard shortcut to lock this PC. Keep the shortcut and Windows unchanged.</comment>
+  </data>
+  <data name="Diag_LockPending" xml:space="preserve">
+    <value>Wait until the GIF is applied and the test is ready to lock.</value>
+    <comment>Diagnostics. Shown when the requested lock is no longer available. Do not imply the PC has already locked. Keep GIF.</comment>
+  </data>
+  <data name="Diag_ActionError" xml:space="preserve">
+    <value>The diagnostic action could not be completed. Try again or check the application logs. Error code: {0}</value>
+    <comment>Diagnostics. On-page failure notice after a test, picker or export action raises an exception. {0} is a technical error code such as 0x80070005. Keep the token.</comment>
+  </data>
+  <data name="Diag_ReportType" xml:space="preserve">
+    <value>Diagnostics report</value>
+    <comment>Diagnostics. File type shown by the Save As dialog when exporting a ZIP. This is a document type, not the action to start testing.</comment>
+  </data>
+  <data name="Diag_Countdown" xml:space="preserve">
+    <value>Locking screen in {0}…</value>
+    <comment>Diagnostics. Countdown dialog title before Windows locks this PC. {0} is the seconds remaining, an integer decreasing from 5 to 1, e.g. 3. Keep it as a short numeric countdown without adding a pluralized unit.</comment>
+  </data>
+  <data name="Diag_CountdownBody" xml:space="preserve">
+    <value>Check whether the GIF animates, then unlock to review the results.</value>
+    <comment>Diagnostics. Instructions above the two lock countdown buttons. The user should watch for actual movement, then unlock Windows. Keep GIF.</comment>
+  </data>
+  <data name="Diag_CountdownLock" xml:space="preserve">
+    <value>Lock now</value>
+    <comment>Diagnostics. Primary countdown button that immediately locks the computer instead of waiting. Use a short imperative. Does not set the lock-screen image.</comment>
+  </data>
+  <data name="Diag_CountdownCancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Diagnostics. Secondary countdown button. Cancels this automatic lock attempt and leaves the test running. Use a short imperative.</comment>
+  </data>
+  <data name="Diag_NoSession" xml:space="preserve">
+    <value>Lock and unlock detection is unavailable</value>
+    <comment>Diagnostics. Warning heading before starting the test. Windows lock and unlock events cannot be detected automatically. Manual locking is still possible.</comment>
+  </data>
+  <data name="Diag_NoSessionHelp" xml:space="preserve">
+    <value>Restart the app to try again. You can still run a test, but select Stop test after unlocking because the app may not detect your return.</value>
+    <comment>Diagnostics. Instructions under the missing session notification warning. Restart only the app. Match the localized Stop test button exactly.</comment>
+  </data>
+  <data name="Diag_NoPower" xml:space="preserve">
+    <value>Screen power changes cannot be detected</value>
+    <comment>Diagnostics. Warning heading when Windows cannot notify the app that a monitor turned off or woke. This is about display power only.</comment>
+  </data>
+  <data name="Diag_NoPowerHelp" xml:space="preserve">
+    <value>You can still test the animation, but the report will not record when your display turns off or wakes. Restart the app to try again.</value>
+    <comment>Diagnostics. Setup warning body about missing monitor power events. Preserve the ability to run the test despite this limitation.</comment>
+  </data>
+  <data name="Diag_NoCache" xml:space="preserve">
+    <value>Windows lock-screen images could not be checked</value>
+    <comment>Diagnostics. Warning heading if the app could not list the Windows image cache. This represents an unavailable check and does not establish missing files.</comment>
+  </data>
+  <data name="Diag_NoCacheHelp" xml:space="preserve">
+    <value>You can still start the test. It will request access if needed and report any problem applying the GIF.</value>
+    <comment>Diagnostics. Setup warning after the initial cache check could not run. Access means Windows permission to read or write files. Keep GIF.</comment>
+  </data>
+  <data name="Diag_NeedsAttention" xml:space="preserve">
+    <value>Needs attention</value>
+    <comment>Diagnostics. Status badge on a warning or error finding. A failed child check can also produce this group status. Keep concise and avoid implying certain playback failure.</comment>
+  </data>
+  <data name="Diag_Passed" xml:space="preserve">
+    <value>Passed</value>
+    <comment>Diagnostics. Badge for a successful individual diagnostic check. This only describes the check, not playback of the animation.</comment>
+  </data>
+  <data name="Diag_Information" xml:space="preserve">
+    <value>Information</value>
+    <comment>Diagnostics. Neutral badge for an informational diagnostic result with no warning or pass. Short label.</comment>
+  </data>
+  <data name="Diag_UserReported" xml:space="preserve">
+    <value>User reported</value>
+    <comment>Diagnostics. Confidence label beside a diagnostic finding. Indicates that a person reported what they saw, rather than the app measuring playback.</comment>
+  </data>
+  <data name="Diag_Experimental" xml:space="preserve">
+    <value>Experimental</value>
+    <comment>Diagnostics. Confidence label on a comparison between two test runs. The comparison may be affected by existing settings.</comment>
+  </data>
+  <data name="Diag_Inconclusive" xml:space="preserve">
+    <value>Inconclusive</value>
+    <comment>Diagnostics. Confidence label when the evidence is insufficient to decide. Avoid words implying failure or success.</comment>
+  </data>
+  <data name="Diag_UnverifiedTiming" xml:space="preserve">
+    <value>Unverified timing</value>
+    <comment>Diagnostics. Confidence label for file reads lacking a reliable timestamp relative to GIF verification.</comment>
+  </data>
+  <data name="Diag_NotObserved" xml:space="preserve">
+    <value>Not observed</value>
+    <comment>Diagnostics. Confidence label meaning a particular event was not captured. It could have occurred outside the observation window.</comment>
+  </data>
+  <data name="Diag_Configuration" xml:space="preserve">
+    <value>Configuration evidence</value>
+    <comment>Diagnostics. Confidence label on a finding based on Windows settings. Does not indicate that animation was seen.</comment>
+  </data>
+  <data name="Diag_StatusConfidence" xml:space="preserve">
+    <value>{0} · {1}</value>
+    <comment>Diagnostics. Finding header. {0} is a localized status such as Passed. {1} is a localized confidence label such as Inconclusive. Keep both placeholders. Reorder if needed.</comment>
+  </data>
+  <data name="Diag_StatusTitle" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>Diagnostics. Accessible label for a finding icon. {0} is the localized status such as Information. {1} is the finding heading or a filename. Retain both, using a natural separator.</comment>
+  </data>
+  <data name="Diag_AttentionTitle" xml:space="preserve">
+    <value>Test needs attention</value>
+    <comment>Diagnostics. Finding heading if an error occurred during a test. Do not imply the GIF itself failed.</comment>
+  </data>
+  <data name="Diag_AttentionDetail" xml:space="preserve">
+    <value>The test encountered a problem. Check the report for details before trying again.</value>
+    <comment>Diagnostics. Summary when the run contains a raw technical error. Direct the user to the local diagnostic export without exposing exception text.</comment>
+  </data>
+  <data name="Diag_InspectTitle" xml:space="preserve">
+    <value>Source inspection failed</value>
+    <comment>Diagnostics. Finding heading when reading or decoding the source GIF failed. Source refers to the selected file.</comment>
+  </data>
+  <data name="Diag_InspectDetail" xml:space="preserve">
+    <value>The source GIF could not be inspected. Check the file or try the reference animation.</value>
+    <comment>Diagnostics. Advice when the selected GIF cannot be read. The reference animation is the bundled test sample. Keep GIF.</comment>
+  </data>
+  <data name="Diag_StaticTitle" xml:space="preserve">
+    <value>Source is not a multi-frame GIF</value>
+    <comment>Diagnostics. Finding heading when a readable GIF has fewer than two frames. Keep GIF. A single-frame image cannot animate.</comment>
+  </data>
+  <data name="Diag_StaticDetail" xml:space="preserve">
+    <value>Use an animated source or run the reference-animation test.</value>
+    <comment>Diagnostics. Advice after detecting a still source image. The reference animation is the bundled test GIF.</comment>
+  </data>
+  <data name="Diag_CycleIncompleteTitle" xml:space="preserve">
+    <value>Lock/unlock cycle incomplete</value>
+    <comment>Diagnostics. Warning heading when one or both Windows session events were not recorded. A cycle is one lock followed by an unlock.</comment>
+  </data>
+  <data name="Diag_CycleIncompleteDetail" xml:space="preserve">
+    <value>The test needs both lock and unlock events in this Windows session. Repeat the cycle and keep the report if either event is missing again.</value>
+    <comment>Diagnostics. Guidance for missing session events. Keep Windows. The events may have been missed by monitoring even if the PC was locked.</comment>
+  </data>
+  <data name="Diag_CycleObservedTitle" xml:space="preserve">
+    <value>Lock/unlock cycle observed</value>
+    <comment>Diagnostics. Success heading after receiving both Windows session events. Avoid claiming that the GIF played.</comment>
+  </data>
+  <data name="Diag_CycleObservedDetail" xml:space="preserve">
+    <value>Windows reported both locking and unlocking during this test.</value>
+    <comment>Diagnostics. Evidence for a complete cycle. The source of the events is Windows. Do not imply visible animation.</comment>
+  </data>
+  <data name="Diag_GapsTitle" xml:space="preserve">
+    <value>Monitoring has gaps</value>
+    <comment>Diagnostics. Warning heading when collection of technical evidence was incomplete. Gaps mean missing observations, not necessarily interrupted animation.</comment>
+  </data>
+  <data name="Diag_GapsDetail" xml:space="preserve">
+    <value>Some evidence was unavailable, unstable or outside the collection limits. Changes may have gone unnoticed. Repeat the test and keep the report if this happens again.</value>
+    <comment>Diagnostics. Warning detail if evidence is incomplete. Limits refer to collection time or capacity. Do not state that a change definitely occurred.</comment>
+  </data>
+  <data name="Diag_ObservationTitle" xml:space="preserve">
+    <value>Your observation</value>
+    <comment>Diagnostics. Heading for the user's own account of the lock screen, separate from automatic checks.</comment>
+  </data>
+  <data name="Diag_ObservationText" xml:space="preserve">
+    <value>{0}</value>
+    <comment>Diagnostics. Observation field. {0} is the user's own text or selection, e.g. a description of what they saw. Keep the token alone. Do not translate user input.</comment>
+  </data>
+  <data name="Diag_ObservationSurface" xml:space="preserve">
+    <value>{0} — {1}</value>
+    <comment>Diagnostics. Observation field. {0} is the user's own observation. {1} identifies the screen they were looking at, e.g. the sign-in screen. Keep both tokens and the separation.</comment>
+  </data>
+  <data name="Diag_ComparisonTitle" xml:space="preserve">
+    <value>Comparison baseline may differ</value>
+    <comment>Diagnostics. Informational heading when comparing test runs. The initial Windows state may have changed between captures.</comment>
+  </data>
+  <data name="Diag_ComparisonDetail" xml:space="preserve">
+    <value>An earlier test with the Windows API enabled may have changed Windows settings and the cache. This test does not reset them automatically.</value>
+    <comment>Diagnostics. Caution for comparing test results. The previous run may have left persistent changes. Keep Windows API intact.</comment>
+  </data>
+  <data name="Diag_CopyMatch" xml:space="preserve">
+    <value>Matches the selected GIF.</value>
+    <comment>Diagnostics. Per-file success after verifying the copied file's bytes. Keep GIF and avoid claiming Windows displayed it.</comment>
+  </data>
+  <data name="Diag_CopyError" xml:space="preserve">
+    <value>The image could not be verified. See the report for the file error.</value>
+    <comment>Diagnostics. File-level warning when a raw read or copy error was recorded. The export contains the technical cause. Do not imply that the image is absent.</comment>
+  </data>
+  <data name="Diag_CopyAbsent" xml:space="preserve">
+    <value>The image was not copied.</value>
+    <comment>Diagnostics. Per-file warning during the apply step. Only this destination was skipped or failed to receive a copy.</comment>
+  </data>
+  <data name="Diag_CopyNoHash" xml:space="preserve">
+    <value>The source hash is unavailable. The copy cannot be verified.</value>
+    <comment>Diagnostics. Per-file warning when the original GIF's cryptographic fingerprint is missing. Hash means checksum, not a social media tag.</comment>
+  </data>
+  <data name="Diag_CopyMismatch" xml:space="preserve">
+    <value>The destination could not be verified against the selected GIF.</value>
+    <comment>Diagnostics. File-level warning when a copied file did not pass verification. Keep GIF and do not assert playback failure.</comment>
+  </data>
+  <data name="Diag_ApplyCancelled" xml:space="preserve">
+    <value>Applying was cancelled</value>
+    <comment>Diagnostics. Result heading after cancelling the attempt to set the GIF. Some files may already have changed.</comment>
+  </data>
+  <data name="Diag_ApplyVerified" xml:space="preserve">
+    <value>Copies verified</value>
+    <comment>Diagnostics. Success heading for a byte comparison of all intended files with the source. This does not establish playback.</comment>
+  </data>
+  <data name="Diag_ApplyPartial" xml:space="preserve">
+    <value>The GIF was not fully applied</value>
+    <comment>Diagnostics. Warning heading for partial or failed application. Keep GIF and avoid asserting that no files were changed.</comment>
+  </data>
+  <data name="Diag_ApplyCountVerified" xml:space="preserve">
+    <value>Destinations matching the selected GIF: {0} of {1}. This does not confirm playback.</value>
+    <comment>Diagnostics. Result detail. {0} is the number of matching files, e.g. 2. {1} is the total targeted, e.g. 2. Use a count label valid even for one file. Keep GIF.</comment>
+  </data>
+  <data name="Diag_ApplyCountPartial" xml:space="preserve">
+    <value>Destinations matching the selected GIF: {0} of {1}. Review the file checks and the reported stage and destination before trying again.</value>
+    <comment>Diagnostics. Partial or cancelled result. {0} is the count of verified copies, e.g. 1. {1} is the total attempted, e.g. 3. Use a count label valid for zero, one or many. Keep GIF.</comment>
+  </data>
+  <data name="Diag_FinalMissing" xml:space="preserve">
+    <value>The expected image was absent from the final inventory.</value>
+    <comment>Diagnostics. After unlocking, a complete file list did not contain this expected image. This observation does not identify why it was absent.</comment>
+  </data>
+  <data name="Diag_FinalIncomplete" xml:space="preserve">
+    <value>The final file list was incomplete or its timing could not be verified.</value>
+    <comment>Diagnostics. After unlocking, presence or absence cannot be confirmed because some data was missing or the snapshot may precede verification.</comment>
+  </data>
+  <data name="Diag_ReadUnstable" xml:space="preserve">
+    <value>The image changed while being read. Its contents could not be verified.</value>
+    <comment>Diagnostics. Warning on a file that changed during the final inspection. Avoid claiming a specific program changed the file.</comment>
+  </data>
+  <data name="Diag_FreshNeeded" xml:space="preserve">
+    <value>A new read after verification and unlocking is required to confirm the image.</value>
+    <comment>Diagnostics. An older cached checksum does not prove what the image contained after unlocking. Read means reading the file again.</comment>
+  </data>
+  <data name="Diag_FinalMatch" xml:space="preserve">
+    <value>Still matches the selected GIF after unlocking.</value>
+    <comment>Diagnostics. Success after re-reading the file following Windows unlock. Keep GIF. No visible playback claim.</comment>
+  </data>
+  <data name="Diag_FinalNoHash" xml:space="preserve">
+    <value>The source hash is unavailable. No comparison can be made.</value>
+    <comment>Diagnostics. After unlocking, comparison is impossible without the original GIF's cryptographic fingerprint. Hash means checksum.</comment>
+  </data>
+  <data name="Diag_FinalMismatch" xml:space="preserve">
+    <value>The image does not match the selected GIF after unlocking.</value>
+    <comment>Diagnostics. After unlocking, a fresh file check showed a mismatch. Keep GIF and do not infer what Windows displayed.</comment>
+  </data>
+  <data name="Diag_RetainedTitle" xml:space="preserve">
+    <value>GIF retained after unlocking</value>
+    <comment>Diagnostics. Group title after all target images were freshly verified. Keep GIF. Retained means the file contents remained unchanged.</comment>
+  </data>
+  <data name="Diag_FinalWarningTitle" xml:space="preserve">
+    <value>Files after unlocking need attention</value>
+    <comment>Diagnostics. Group title for incomplete or unsuccessful post-unlock checks. File contents might still be correct.</comment>
+  </data>
+  <data name="Diag_FinalCountIncomplete" xml:space="preserve">
+    <value>Images verified again: {0} of {1}. The file list or the lock/unlock cycle was incomplete.</value>
+    <comment>Diagnostics. Group summary. {0} shows verified files, e.g. 0. {1} shows total expected, e.g. 3. Use a label applying to any count. Missing evidence prevents a conclusion.</comment>
+  </data>
+  <data name="Diag_FinalCountComplete" xml:space="preserve">
+    <value>Images verified again: {0} of {1}. File checks cannot confirm which image Windows displayed.</value>
+    <comment>Diagnostics. Group summary. {0} shows verified files, e.g. 1. {1} shows total expected, e.g. 1. Use a count label valid for any number. Keep Windows. Avoid claiming visible animation.</comment>
+  </data>
+  <data name="Diag_BytesChanged" xml:space="preserve">
+    <value>Different file contents were observed after applying the GIF. It is unknown whether Windows used this image.</value>
+    <comment>Diagnostics. Per-file warning about a fresh byte mismatch. Preserve uncertainty about the displayed picture. Keep GIF and Windows.</comment>
+  </data>
+  <data name="Diag_Hashes" xml:space="preserve">
+    <value>Expected SHA-256: {0}
+Observed SHA-256: {1}</value>
+    <comment>Diagnostics. Two technical rows below an individual file result. {0} is the expected checksum, {1} is the checksum read back, e.g. 64 hex digits or localized Unavailable. Keep SHA-256, both tokens and the line break.</comment>
+  </data>
+  <data name="Diag_Unavailable" xml:space="preserve">
+    <value>Unavailable</value>
+    <comment>Diagnostics. Value shown instead of a missing or unreadable SHA-256 hash. Does not mean the image itself is absent.</comment>
+  </data>
+  <data name="Diag_ChangedAt" xml:space="preserve">
+    <value>Different contents were read at {0}, after verification at {1}. It is unknown whether Windows used this image.</value>
+    <comment>Diagnostics. File detail. {0} is a later timestamp, e.g. 14:03:08. {1} is the earlier verification time, e.g. 14:03:01. Preserve their order in time and the name Windows.</comment>
+  </data>
+  <data name="Diag_MissingAt" xml:space="preserve">
+    <value>The expected image was absent from a complete list of files at {0}, after verification.</value>
+    <comment>Diagnostics. File detail. {0} is a timestamp such as 14:03:08. The file existed at verification and was later absent. No specific cause is known.</comment>
+  </data>
+  <data name="Diag_CacheChangedTitle" xml:space="preserve">
+    <value>Cache contents changed after applying</value>
+    <comment>Diagnostics. Group heading about changed files after applying the chosen GIF. Cache means the Windows lock-screen image cache.</comment>
+  </data>
+  <data name="Diag_CacheChangedDetail" xml:space="preserve">
+    <value>Verified files with different contents later: {0}. These checks cannot identify the displayed image. If the result was unexpected, run a reference test and include both reports.</value>
+    <comment>Diagnostics. Warning summary. {0} is the count of changed files, e.g. 1. Use a count label valid for any number. A reference test uses the bundled GIF.</comment>
+  </data>
+  <data name="Diag_CacheMissingTitle" xml:space="preserve">
+    <value>Verified files disappeared</value>
+    <comment>Diagnostics. Group heading when previously verified files were absent from a complete later listing. Avoid assigning blame.</comment>
+  </data>
+  <data name="Diag_CacheMissingDetail" xml:space="preserve">
+    <value>Applied files missing from a later complete list: {0}. Keep this report and run a reference test for comparison if the image changed unexpectedly.</value>
+    <comment>Diagnostics. Warning summary. {0} is the number of missing files, e.g. 2. Use a label valid for any number. A reference test uses the bundled animation.</comment>
+  </data>
+  <data name="Diag_VariantsTitle" xml:space="preserve">
+    <value>Additional cache variants found</value>
+    <comment>Diagnostics. Informational heading about extra image sizes in the Windows lock-screen cache. These files were outside the set of intended destinations.</comment>
+  </data>
+  <data name="Diag_VariantsDetail" xml:space="preserve">
+    <value>Other resolutions that did not match the GIF: {0}. It is unknown whether Windows used them.</value>
+    <comment>Diagnostics. Informational summary. {0} is a count of unmatched resolution variants, e.g. 1. Use count-neutral phrasing. These variants are optional. Keep Windows and GIF.</comment>
+  </data>
+  <data name="Diag_VariantFile" xml:space="preserve">
+    <value>This optional variant has different contents. It is unknown whether Windows used it.
+Selected GIF SHA-256: {0}
+Observed SHA-256: {1}</value>
+    <comment>Diagnostics. File detail for an alternate image resolution. {0} is the selected GIF checksum and {1} is the observed checksum, e.g. 64 hex digits. Preserve Windows, GIF, SHA-256, placeholders and line breaks.</comment>
+  </data>
+  <data name="Diag_FeatureUnknown" xml:space="preserve">
+    <value>Windows image feature status unknown</value>
+    <comment>Diagnostics. Configuration finding title. Windows did not report a reliable enabled or disabled state for the image-loading feature.</comment>
+  </data>
+  <data name="Diag_FeatureDisabled" xml:space="preserve">
+    <value>Windows image feature was disabled when applying</value>
+    <comment>Diagnostics. Configuration heading for the disabled Windows image-loading feature at the time of GIF application. Applying did not disable it.</comment>
+  </data>
+  <data name="Diag_FeatureEnabled" xml:space="preserve">
+    <value>Windows image feature was enabled when applying</value>
+    <comment>Diagnostics. Configuration heading for the enabled Windows image-loading feature at the time of GIF application. Applying did not enable it.</comment>
+  </data>
+  <data name="Diag_FeatureNoSnapshot" xml:space="preserve">
+    <value>The Windows image feature was not recorded when applying the GIF. Its state is unknown.</value>
+    <comment>Diagnostics. Detail for an older report with no read-only configuration snapshot. Missing evidence must not be treated as disabled. Preserve Windows and GIF.</comment>
+  </data>
+  <data name="Diag_FeatureSnapshot" xml:space="preserve">
+    <value>Windows feature {0} was checked without changing it. A setting cannot prove visible animation. Check the lock screen and sign-in screen separately.</value>
+    <comment>Diagnostics. Configuration finding detail. {0} is a technical Windows feature ID such as 38943831. Never format it as a quantity. Preserve Windows. Distinguish the two screens.</comment>
+  </data>
+  <data name="Diag_OverrideDifferent" xml:space="preserve">
+    <value>The saved setting differs from the current runtime state. This check cannot identify which action saved it.</value>
+    <comment>Diagnostics. Configuration detail. The saved value applies separately from the state reported to this process. Do not claim an action during this test caused the difference.</comment>
+  </data>
+  <data name="Diag_OverrideSeparate" xml:space="preserve">
+    <value>The saved setting is separate from the runtime state. It cannot establish whether the feature changed during this test.</value>
+    <comment>Diagnostics. Configuration detail distinguishing the persisted override from what the process sees. Avoid asserting that a change happened.</comment>
+  </data>
+  <data name="Diag_EffectsTitle" xml:space="preserve">
+    <value>Windows Animation effects were off</value>
+    <comment>Diagnostics. Warning heading when Windows Accessibility settings showed animations disabled before the test. Use the Windows label for Animation effects.</comment>
+  </data>
+  <data name="Diag_EffectsDetail" xml:space="preserve">
+    <value>Animation effects were off before the test. This may prevent playback. Enable Animation effects in Windows Settings &gt; Accessibility &gt; Visual effects and repeat the test.</value>
+    <comment>Diagnostics. Help for a configuration finding. Match the localized Windows Settings path and control labels. Disabled effects are a possible cause only.</comment>
+  </data>
+  <data name="Diag_ReadNeedsVerification" xml:space="preserve">
+    <value>A verified copy and its verification time are needed to identify reads of the applied GIF.</value>
+    <comment>Diagnostics. File-read finding with missing verification time. Reading an unverified file cannot prove the applied GIF was accessed. Preserve GIF.</comment>
+  </data>
+  <data name="Diag_ReadBy" xml:space="preserve">
+    <value>{0} completed a read after this GIF copy was verified.</value>
+    <comment>Diagnostics. File-read detail. {0} is a process identity, e.g. Example.exe (PID 42). A read confirms file access only. Keep GIF.</comment>
+  </data>
+  <data name="Diag_ReadSystemOnly" xml:space="preserve">
+    <value>Only system I/O was recorded after verification. This may include the app's own checks. An independent application read was not established.</value>
+    <comment>Diagnostics. Informational detail when only system activity was captured. I/O means input/output. Avoid claiming that no other process ever read the file.</comment>
+  </data>
+  <data name="Diag_ReadEarlier" xml:space="preserve">
+    <value>Earlier reads or reads with uncertain timing cannot confirm access to the applied GIF. Windows need not read every cached image.</value>
+    <comment>Diagnostics. Per-file explanation for read events that may precede verification. Preserve GIF and Windows.</comment>
+  </data>
+  <data name="Diag_ReadMissing" xml:space="preserve">
+    <value>No read was recorded for this variant after verification. Windows need not read every cached image.</value>
+    <comment>Diagnostics. Informational file detail when monitoring saw no read for one image resolution. Windows may use another resolution. This is not a failure.</comment>
+  </data>
+  <data name="Diag_ReadsTitle" xml:space="preserve">
+    <value>External image reads</value>
+    <comment>Diagnostics. Finding title for reads of cached image files by other processes. Reads means file access, not screen readers or network activity.</comment>
+  </data>
+  <data name="Diag_ReadsObserved" xml:space="preserve">
+    <value>Another application read a verified copy of the GIF. Only one cached copy needs to be accessed. This confirms file access but cannot confirm visible animation.</value>
+    <comment>Diagnostics. Success detail about externally observed file access. Do not translate as playback success. Keep GIF.</comment>
+  </data>
+  <data name="Diag_ReadsUnknown" xml:space="preserve">
+    <value>No independent read of a verified GIF copy was recorded. Windows may reuse an image in memory. If the result is unexpected, compare the selected GIF with the reference animation and describe what you saw.</value>
+    <comment>Diagnostics. Inconclusive group detail about missing external file-read evidence. Preserve uncertainty and the terms Windows and GIF.</comment>
+  </data>
+  <data name="Diag_TraceTitle" xml:space="preserve">
+    <value>Process tracing coverage</value>
+    <comment>Diagnostics. Diagnostic heading for completeness of recorded application file activity. Coverage means how much activity was observable, not source code test coverage.</comment>
+  </data>
+  <data name="Diag_TraceUnresolved" xml:space="preserve">
+    <value>Collection finished. Some events could not be matched to a file. See the report for counts. This does not mean the GIF failed.</value>
+    <comment>Diagnostics. Informational trace summary. Unresolved file attribution is a limitation, not evidence of playback failure. Keep GIF.</comment>
+  </data>
+  <data name="Diag_TraceComplete" xml:space="preserve">
+    <value>File activity was collected for this test.</value>
+    <comment>Diagnostics. Success summary for completed process tracing. Do not claim that animation was observed.</comment>
+  </data>
+  <data name="Diag_TraceIncomplete" xml:space="preserve">
+    <value>Some file activity may be missing. See the report for the reason. Repeat the test and keep the report if the gap recurs.</value>
+    <comment>Diagnostics. Warning when activity monitoring was incomplete. The exported report retains the technical cause. Unobserved events remain possible.</comment>
+  </data>
+  <data name="Diag_AccessTitle" xml:space="preserve">
+    <value>Image access failures</value>
+    <comment>Diagnostics. Group title about failed attempts by another application to access a cached image, not permission to view images online.</comment>
+  </data>
+  <data name="Diag_AccessDetail" xml:space="preserve">
+    <value>Another application failed to access a GIF copy after verification. A later success does not erase that attempt. This does not prove playback failed. Compare tests with your GIF and the reference animation if the result is unexpected.</value>
+    <comment>Diagnostics. Warning about an observed file access attempt. Preserve the distinction between a failed attempt and a visible playback failure. Keep GIF.</comment>
+  </data>
+  <data name="Diag_OtherActivityTitle" xml:space="preserve">
+    <value>Other file activity</value>
+    <comment>Diagnostics. Neutral group title for observed file operations including setup, retries and completed changes. These are not necessarily errors.</comment>
+  </data>
+  <data name="Diag_OtherActivityDetail" xml:space="preserve">
+    <value>These events include setup, uncertain attempts and file changes. Counts cover the whole test or only retained records. Expand for details about processes and timing.</value>
+    <comment>Diagnostics. Informational group summary. Expand means open a disclosure panel. Retained means kept in the report after collection limits were applied.</comment>
+  </data>
+  <data name="Diag_Identity" xml:space="preserve">
+    <value>{0} (PID {1}, instance {2}, session {3})</value>
+    <comment>Diagnostics. Technical file activity identity. {0} is an executable such as Example.exe. {1} is process ID 77. {2} is process instance 2. {3} is Windows session ID 1 or localized Unknown. Keep PID and all four tokens.</comment>
+  </data>
+  <data name="Diag_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+    <comment>Diagnostics. Placeholder when the Windows session identifier for a process is missing. Short value in parentheses.</comment>
+  </data>
+  <data name="Diag_ActivityWhole" xml:space="preserve">
+    <value>Whole test</value>
+    <comment>Diagnostics. Label for an aggregate count across the complete test duration, including events whose details were not retained.</comment>
+  </data>
+  <data name="Diag_ActivityRetained" xml:space="preserve">
+    <value>Retained records only</value>
+    <comment>Diagnostics. Label for a count derived only from individual records kept in memory. The whole-test count is unavailable.</comment>
+  </data>
+  <data name="Diag_ActivityFailed" xml:space="preserve">
+    <value>{0} — {1}. Failed operations: {2}.</value>
+    <comment>Diagnostics. Per-process trace line. {0} is a process identity, e.g. Example.exe (PID 42). {1} is a localized scope label, e.g. Whole test. {2} is the failure count, e.g. 1. Use a count-neutral label.</comment>
+  </data>
+  <data name="Diag_ActivityLegacy" xml:space="preserve">
+    <value>{0} — Unsuccessful operations in the whole test: {1}. Older totals may include Fast I/O fallback.</value>
+    <comment>Diagnostics. Legacy trace line. {0} is a process identity such as Example.exe (PID 42). {1} is a count, e.g. 1. Keep Fast I/O. A fallback is an alternate route, not necessarily a failure.</comment>
+  </data>
+  <data name="Diag_ActivityChanged" xml:space="preserve">
+    <value>{0} — {1}. Completed writes, renames or deletions: {2}. File operations alone do not prove that image contents changed.</value>
+    <comment>Diagnostics. Per-process trace line. {0} is a process identity, e.g. Example.exe. {1} is a localized count scope. {2} is the operation count, e.g. 1. Preserve uncertainty. Use a count-neutral label.</comment>
+  </data>
+  <data name="Diag_ActivityFallback" xml:space="preserve">
+    <value>{0} — {1}. Fast I/O fallbacks: {2}.</value>
+    <comment>Diagnostics. Per-process trace line. {0} is a process identity, e.g. Example.exe. {1} is the localized count scope. {2} is the count, e.g. 2. Keep Fast I/O. The system tried another path.</comment>
+  </data>
+  <data name="Diag_ActivityFallbackLegacy" xml:space="preserve">
+    <value>{0} — Retained Fast I/O fallbacks: {1}. The total is unavailable in this older report.</value>
+    <comment>Diagnostics. Legacy trace line. {0} is a process identity, e.g. Example.exe. {1} is a retained count, e.g. 2. Keep Fast I/O and avoid describing a fallback as a terminal failure.</comment>
+  </data>
+  <data name="Diag_FallbackMeaning" xml:space="preserve">
+    <value>STATUS_FLT_DISALLOW_FAST_IO (0xC01C0004) can select another I/O path. It indicates neither success nor a final access failure.</value>
+    <comment>Diagnostics. Explanation for a file operation. Keep STATUS_FLT_DISALLOW_FAST_IO and 0xC01C0004 exactly as written. A retry is possible.</comment>
+  </data>
+  <data name="Diag_SystemIo" xml:space="preserve">
+    <value>System I/O. The initiating application is unknown.</value>
+    <comment>Diagnostics. Technical note for operating-system file activity on behalf of an unknown application. I/O means input/output.</comment>
+  </data>
+  <data name="Diag_Unresolved" xml:space="preserve">
+    <value>The process could not be identified reliably. An independent application has not been confirmed.</value>
+    <comment>Diagnostics. Technical note about uncertainty assigning an operation to a particular process. Do not blame an external application.</comment>
+  </data>
+  <data name="Diag_TimingBefore" xml:space="preserve">
+    <value>All observed operations in this category finished before this GIF copy was verified.</value>
+    <comment>Diagnostics. Timing detail. All file operations in this category ended before the comparison completed. Keep GIF.</comment>
+  </data>
+  <data name="Diag_TimingAfter" xml:space="preserve">
+    <value>An operation started after this GIF copy was verified.</value>
+    <comment>Diagnostics. Timing detail. At least one operation began after the file was compared successfully. Keep GIF.</comment>
+  </data>
+  <data name="Diag_TimingAcross" xml:space="preserve">
+    <value>An operation overlapped verification. It may have targeted a different version of the GIF.</value>
+    <comment>Diagnostics. Timing detail when verification occurred between the start and end of a file operation. Keep GIF and uncertainty.</comment>
+  </data>
+  <data name="Diag_TimingUnknown" xml:space="preserve">
+    <value>Timing relative to verification is unknown. A verification time or complete operation timing is missing.</value>
+    <comment>Diagnostics. Timing detail when there is insufficient evidence to classify a file operation as before or after verification.</comment>
+  </data>
+  <data name="Diag_Witness" xml:space="preserve">
+    <value>{0}, status {1}, started {2}, completed {3}.</value>
+    <comment>Diagnostics. Technical example from the trace. {0} is an operation code like Open. {1} is a hexadecimal result like 0xC0000022. {2} and {3} are start and end timestamps, e.g. 14:02:01 and 14:02:02. Preserve all tokens.</comment>
+  </data>
+  <data name="Diag_HashNoBoundary" xml:space="preserve">
+    <value>A verified GIF checksum and its verification time are needed to compare later contents.</value>
+    <comment>Diagnostics. Evidence note if the original checksum or verification time is missing. Keep GIF. Checksum means a digital fingerprint.</comment>
+  </data>
+  <data name="Diag_HashChanged" xml:space="preserve">
+    <value>The checksum at {0} differed from the GIF verified at {1}. These events cannot identify which operation changed the contents.</value>
+    <comment>Diagnostics. Evidence note. {0} is a new sample time such as 14:03:08. {1} is the earlier verification time such as 14:03:01. Keep GIF and avoid attributing the change to a process.</comment>
+  </data>
+  <data name="Diag_HashMatch" xml:space="preserve">
+    <value>New checksums matched the applied GIF. Writes alone do not prove replacement.</value>
+    <comment>Diagnostics. Evidence note after a fresh read matched the source. A logged write does not imply file content changed. Keep GIF.</comment>
+  </data>
+  <data name="Diag_HashUnavailable" xml:space="preserve">
+    <value>No new checksum was available after verification. Writes alone do not prove replacement.</value>
+    <comment>Diagnostics. Evidence note if no fresh bytes were read after verification. A logged write does not imply that a replacement occurred.</comment>
   </data>
 </root>

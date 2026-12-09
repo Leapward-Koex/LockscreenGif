@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using LockscreenGif.Localization;
 using LockscreenGif.Models;
 using LockscreenGif.Services;
 using LockscreenGif.Services.Analytics;
@@ -39,7 +40,7 @@ public sealed partial class MainPage
                         SuggestedFileName = _generatedGifName,
                         DefaultFileExtension = ".gif",
                     };
-                    picker.FileTypeChoices.Add("GIF image", new List<string> { ".gif" });
+                    picker.FileTypeChoices.Add(Loc.Get("Main_GifFileType"), new List<string> { ".gif" });
                     InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow));
                     var destination = await picker.PickSaveFileAsync();
                     if (destination is null)
@@ -54,10 +55,7 @@ public sealed partial class MainPage
                     timer = Stopwatch.StartNew();
                     await PickedFileWriter.CopyAsync(source, destination);
 
-                    OperationStatus.Title = "GIF saved";
-                    OperationStatus.Message = "You can select the saved copy with Choose GIF whenever you want to use it again.";
-                    OperationStatus.Severity = Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;
-                    OperationStatus.IsOpen = true;
+                    ShowNotice("Main_GifSaved", "Main_GifSavedDetail", Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success);
                     _analyticsService.Track(
                         AnalyticsEvent.GifSaveCompleted,
                         new AnalyticsProperties { Outcome = AnalyticsOutcome.Succeeded, DurationMs = timer.Elapsed.TotalMilliseconds }

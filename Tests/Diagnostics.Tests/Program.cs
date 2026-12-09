@@ -25,6 +25,7 @@ internal static class Program
             await RecorderTests.RunAsync(directory);
             RetentionTests.Run();
             AnalyzerTests.Run();
+            DiagnosticLocalizationTests.Run();
             CacheFindingTimingTests.Run();
             ActivityFindingTests.Run();
             FindingGroupTests.Run();

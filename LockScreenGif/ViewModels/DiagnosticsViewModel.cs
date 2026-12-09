@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LockscreenGif.Contracts.Services;
+using LockscreenGif.Localization;
 using LockscreenGif.Models.Diagnostics;
 using LockscreenGif.Services;
 using LockscreenGif.Services.Analytics;
@@ -24,7 +25,7 @@ public sealed class DiagnosticsViewModel : ObservableObject
     private bool _stopping;
     private bool _useReference;
     private bool _attached;
-    private string _notice = string.Empty;
+    private DiagnosticMessage? _notice;
     private int _refreshQueued;
     private string? _findingsSession;
 
@@ -64,47 +65,66 @@ public sealed class DiagnosticsViewModel : ObservableObject
         set => Preferences.UseWindowsApi = value;
     }
     public LockscreenPreferences Preferences { get; }
-    public string Notice
+    public string Notice => _notice is null ? string.Empty : DiagnosticFindingViewModel.Render(_notice);
+
+    private void SetNotice(DiagnosticMessage? notice)
     {
-        get => _notice;
-        private set
-        {
-            SetProperty(ref _notice, value);
-            OnPropertyChanged(nameof(HasNotice));
-        }
+        _notice = notice;
+        OnPropertyChanged(nameof(Notice));
+        OnPropertyChanged(nameof(HasNotice));
     }
-    public bool HasNotice => !string.IsNullOrWhiteSpace(Notice);
+
+    public bool HasNotice => _notice is not null;
     public bool IsRunning => _service.IsRunning;
     public bool CanConfigure => !_busy && !_stopping && !IsRunning;
     public bool CanStart => CanConfigure && !_service.IsVerificationRunning && (UseReference || _lockscreen.CurrentImage is not null);
     public bool CanStop => IsRunning && !_stopping;
-    public bool CanLock => !_busy && !_stopping && IsRunning && _session?.Phase == "Waiting for lock";
+    public bool CanLock => !_busy && !_stopping && IsRunning && _session?.Phase == DiagnosticPhase.WaitingForLock;
     public bool CanExport => CanConfigure && _session is not null;
     public Visibility SessionVisibility => _session is null ? Visibility.Collapsed : Visibility.Visible;
     public Visibility ResultVisibility => _session is not null && !IsRunning ? Visibility.Visible : Visibility.Collapsed;
     public Visibility RunningVisibility => IsRunning ? Visibility.Visible : Visibility.Collapsed;
-    public string Phase => _session?.Phase ?? "Ready when you are";
+    public string Phase =>
+        _session?.Phase switch
+        {
+            DiagnosticPhase.Preparing => Loc.Get("Diag_Preparing"),
+            DiagnosticPhase.Applying => Loc.Get("Diag_Applying"),
+            DiagnosticPhase.WaitingForLock => Loc.Get("Diag_Waiting"),
+            DiagnosticPhase.Locked => Loc.Get("Diag_Locked"),
+            DiagnosticPhase.Collecting => Loc.Get("Diag_Collecting"),
+            DiagnosticPhase.Results => Loc.Get("Diag_Results"),
+            DiagnosticPhase.Cancelled => Loc.Get("Diag_Cancelled"),
+            DiagnosticPhase.Interrupted => Loc.Get("Diag_Interrupted"),
+            DiagnosticPhase.TimedOut => Loc.Get("Diag_TimedOut"),
+            _ => Loc.Get("Diag_Ready"),
+        };
     public string SessionDescription =>
-        _session is null ? string.Empty : $"{_session.SourceName} · Windows API {(_session.UseWindowsApi ? "on" : "off")} · {Elapsed}";
+        _session is null
+            ? string.Empty
+            : Loc.Get(
+                _session.UseWindowsApi ? "Diag_SessionOn" : "Diag_SessionOff",
+                Loc.Isolate(_session.SourceName),
+                Loc.Isolate(Elapsed)
+            );
     public string SourceDescription =>
         IsRunning && _session is not null
             ? string.IsNullOrWhiteSpace(_session.SourceName)
-                ? "Preparing the test source…"
-                : _session.SourceName
+                ? Loc.Get("Diag_SourcePreparing")
+                : Loc.Isolate(_session.SourceName)
             : UseReference
-                ? "A small reference GIF with obvious movement will be used."
+                ? Loc.Get("Diag_SourceReference")
                 : _lockscreen.CurrentImage is { } source
-                    ? source.Name
-                    : "Choose or convert a GIF on the Lockscreen page first.";
+                    ? Loc.Isolate(source.Name)
+                    : Loc.Get("Diag_SourceRequired");
     public string ProgressDescription =>
         _session?.Phase switch
         {
-            "Preparing" => "Recording the baseline and checking the source animation.",
-            "Applying" => "Applying the GIF and checking each destination. Accept the Windows permission request if prompted.",
-            "Waiting for lock" => "Ready to lock. Check whether the GIF animates, then unlock when you're ready.",
-            "Locked" => "Monitoring the cache while the computer is locked.",
-            "Collecting final evidence" => "Collecting the final file inventory after unlocking.",
-            _ => _session?.Error ?? "Review the findings and export a report.",
+            DiagnosticPhase.Preparing => Loc.Get("Diag_ProgressPreparing"),
+            DiagnosticPhase.Applying => Loc.Get("Diag_ProgressApplying"),
+            DiagnosticPhase.WaitingForLock => Loc.Get("Diag_ProgressWaiting"),
+            DiagnosticPhase.Locked => Loc.Get("Diag_ProgressLocked"),
+            DiagnosticPhase.Collecting => Loc.Get("Diag_ProgressCollecting"),
+            _ => _session?.Error is null ? Loc.Get("Diag_ProgressResults") : Loc.Get("Diag_ProgressError"),
         };
     private string Elapsed =>
         FormatElapsed(_session is null ? TimeSpan.Zero : (_session.EndedAt ?? DateTimeOffset.UtcNow) - _session.StartedAt);
@@ -129,6 +149,7 @@ public sealed class DiagnosticsViewModel : ObservableObject
         _attached = true;
         _dispatcher = dispatcher;
         _service.Changed += OnServiceChanged;
+        Loc.Changed += OnLanguageChanged;
         Preferences.PropertyChanged += OnPreferencesChanged;
         _timer = dispatcher.CreateTimer();
         _timer.Interval = TimeSpan.FromSeconds(1);
@@ -141,6 +162,7 @@ public sealed class DiagnosticsViewModel : ObservableObject
     {
         _attached = false;
         _service.Changed -= OnServiceChanged;
+        Loc.Changed -= OnLanguageChanged;
         Preferences.PropertyChanged -= OnPreferencesChanged;
         if (_timer is not null)
         {
@@ -150,6 +172,8 @@ public sealed class DiagnosticsViewModel : ObservableObject
         }
         _dispatcher = null;
     }
+
+    private void OnLanguageChanged(object? sender, EventArgs args) => Refresh();
 
     private void OnTimerTick(DispatcherQueueTimer sender, object args) => OnPropertyChanged(nameof(SessionDescription));
 
@@ -183,7 +207,7 @@ public sealed class DiagnosticsViewModel : ObservableObject
         }
     }
 
-    public Task RefreshReadinessAsync() => RunAsync(_service.RefreshReadinessAsync);
+    public Task RefreshReadinessAsync(bool clearNotice = true) => RunAsync(_service.RefreshReadinessAsync, clearNotice);
 
     public Task StartAsync() =>
         RunAsync(async () =>
@@ -232,7 +256,7 @@ public sealed class DiagnosticsViewModel : ObservableObject
             try
             {
                 var exportedPath = await _service.ExportAsync(path);
-                Notice = $"Report saved to {exportedPath}";
+                SetNotice(new DiagnosticMessage("Diag_ReportSaved", exportedPath));
                 _analytics.Track(
                     AnalyticsEvent.DiagnosticReportExportCompleted,
                     new()
@@ -262,9 +286,13 @@ public sealed class DiagnosticsViewModel : ObservableObject
     {
         try
         {
-            if (!_service.TryLock(out var error))
+            if (!_service.TryLock(out _))
             {
-                Notice = error ?? "Windows could not lock this session. Try Win+L.";
+                SetNotice(
+                    new DiagnosticMessage(
+                        _service.CurrentForDisplay?.Phase == DiagnosticPhase.WaitingForLock ? "Diag_LockFailed" : "Diag_LockPending"
+                    )
+                );
             }
         }
         catch (Exception ex)
@@ -280,10 +308,10 @@ public sealed class DiagnosticsViewModel : ObservableObject
             AnalyticsErrorContext.DiagnosticsAction,
             new AnalyticsProperties { Workflow = AnalyticsWorkflow.Diagnostics }
         );
-        Notice = $"{error.GetType().Name}: {error.Message}";
+        SetNotice(new DiagnosticMessage("Diag_ActionError", $"0x{error.HResult:X8}"));
     }
 
-    private async Task RunAsync(Func<Task> action)
+    private async Task RunAsync(Func<Task> action, bool clearNotice = true)
     {
         if (_busy)
         {
@@ -291,7 +319,10 @@ public sealed class DiagnosticsViewModel : ObservableObject
         }
 
         _busy = true;
-        Notice = string.Empty;
+        if (clearNotice)
+        {
+            SetNotice(null);
+        }
         Refresh();
         try
         {
@@ -322,19 +353,22 @@ public sealed class DiagnosticsViewModel : ObservableObject
 
         var expanded =
             _findingsSession == _session?.Id
-                ? Findings.Where(item => item.IsExpanded).Select(item => item.Title).ToHashSet()
+                ? Findings.Where(item => item.IsExpanded).Select(item => item.StableKey).ToHashSet()
                 : new HashSet<string>();
         _findingsSession = _session?.Id;
         Findings.Clear();
         foreach (var finding in _session?.Findings ?? [])
         {
-            Findings.Add(new DiagnosticFindingViewModel(finding) { IsExpanded = expanded.Contains(finding.Title) });
+            var item = new DiagnosticFindingViewModel(finding);
+            item.IsExpanded = expanded.Contains(item.StableKey);
+            Findings.Add(item);
         }
 
         foreach (
             var property in new[]
             {
                 nameof(IsRunning),
+                nameof(Notice),
                 nameof(UseWindowsApi),
                 nameof(CanConfigure),
                 nameof(CanStart),

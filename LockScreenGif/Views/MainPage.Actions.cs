@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using LockscreenGif.Helpers;
+using LockscreenGif.Localization;
 using LockscreenGif.Models;
 using LockscreenGif.Services;
 using LockscreenGif.Services.Analytics;
@@ -19,6 +20,26 @@ namespace LockscreenGif.Views;
 public sealed partial class MainPage
 {
     private bool _actionPending => Flow.IsBusy;
+    private (string Title, string Message, uint? FeatureId)? _notice;
+
+    private void ShowNotice(string title, string message, InfoBarSeverity severity = InfoBarSeverity.Informational, uint? featureId = null)
+    {
+        _notice = (title, message, featureId);
+        RefreshNotice();
+        OperationStatus.Severity = severity;
+        OperationStatus.IsOpen = true;
+    }
+
+    private void RefreshNotice()
+    {
+        if (_notice is { } notice)
+        {
+            OperationStatus.Title = notice.FeatureId is { } id
+                ? Loc.Get(notice.Title, Loc.Isolate(id.ToString(System.Globalization.CultureInfo.InvariantCulture)))
+                : Loc.Get(notice.Title);
+            OperationStatus.Message = Loc.Get(notice.Message);
+        }
+    }
 
     private Task RunActionAsync(Func<Task> action) => RunActionAsync(_ => action());
 
@@ -35,24 +56,18 @@ public sealed partial class MainPage
 
         if (changesLockscreen && App.GetService<WindowsImageFeatureService>().IsBusy)
         {
-            OperationStatus.Title = "A Windows feature action is running";
-            OperationStatus.Message = "Wait for it to finish before changing the lock screen.";
-            OperationStatus.IsOpen = true;
+            ShowNotice("Main_CheckingFeatureBusy", "Main_CheckingFeatureWait");
             return;
         }
 
         if (changesLockscreen && App.GetService<DiagnosticsSessionService>().IsRunning)
         {
-            OperationStatus.Title = "A diagnostic test is running";
-            OperationStatus.Message = "Finish or stop the test on the Diagnostics page before changing the lock screen.";
-            OperationStatus.IsOpen = true;
+            ShowNotice("Main_DiagnosticsBusy", "Main_DiagnosticsWait");
             return;
         }
         if (changesLockscreen && App.GetService<LockscreenVerificationService>().IsRunning)
         {
-            OperationStatus.Title = "Checking the applied lock screen";
-            OperationStatus.Message = "Lock and unlock to finish the file-read check before changing the lock screen.";
-            OperationStatus.IsOpen = true;
+            ShowNotice("Main_VerificationBusy", "Main_VerificationWait");
             return;
         }
         if (!Flow.TryBeginOperation(operation, out var token))
@@ -74,10 +89,7 @@ public sealed partial class MainPage
             {
                 return;
             }
-            OperationStatus.Title = "The action could not be completed";
-            OperationStatus.Message = $"{ex.GetType().Name}: {ex.Message}";
-            OperationStatus.Severity = InfoBarSeverity.Error;
-            OperationStatus.IsOpen = true;
+            ShowNotice("Main_ActionFailed", MediaFailureGuidance.MessageKey(ex, "Main_ActionRecovery"), InfoBarSeverity.Error);
             if (operation == MainFlowOperation.Applying)
             {
                 Flow.TryCompleteApply(token, new LockscreenApplyResult { Cancelled = ex is OperationCanceledException });
@@ -113,7 +125,7 @@ public sealed partial class MainPage
                 RefreshFlowUi();
                 if (Flow.LastApplyOutcome != MainFlowApplyOutcome.Succeeded)
                 {
-                    _notificationService.Show(string.Format("AppNotificationFailure".GetLocalized(), AppContext.BaseDirectory));
+                    _notificationService.Show(Loc.Toast(ApplyTitleKey()));
                     return;
                 }
                 if (App.MainWindow.Content is ShellPage shell)
@@ -132,26 +144,27 @@ public sealed partial class MainPage
             OperationStatus.IsOpen = false;
             return;
         }
-        OperationStatus.Title = Flow.LastApplyOutcome switch
+        var message = Flow.LastApplyOutcome switch
         {
-            MainFlowApplyOutcome.Cancelled => "Applying stopped",
-            MainFlowApplyOutcome.Partial => "Couldn’t finish applying",
-            _ => "Couldn’t apply the GIF",
+            MainFlowApplyOutcome.Cancelled when Flow.LastApplyChangedFiles => "Main_CancelledChanged",
+            MainFlowApplyOutcome.Cancelled => "Main_CancelledReady",
+            MainFlowApplyOutcome.Partial => "Main_PartialRetry",
+            _ => "Main_ApplyRetry",
         };
-        OperationStatus.Message = Flow.LastApplyOutcome switch
-        {
-            MainFlowApplyOutcome.Cancelled when Flow.LastApplyChangedFiles =>
-                "Some lock-screen files have already changed. Your GIF is still ready to retry.",
-            MainFlowApplyOutcome.Cancelled => "Your GIF is still ready to retry.",
-            MainFlowApplyOutcome.Partial when Flow.LastApplyError is not null =>
-                $"Some lock-screen files were updated, but the operation did not finish. {Flow.LastApplyError}",
-            MainFlowApplyOutcome.Partial => "Some lock-screen files were updated, but the operation did not finish. Try again.",
-            _ => Flow.LastApplyError ?? "Your GIF is still ready. Try again or open Diagnostics.",
-        };
-        OperationStatus.Severity =
-            Flow.LastApplyOutcome == MainFlowApplyOutcome.Cancelled ? InfoBarSeverity.Warning : InfoBarSeverity.Error;
-        OperationStatus.IsOpen = true;
+        ShowNotice(
+            ApplyTitleKey(),
+            message,
+            Flow.LastApplyOutcome == MainFlowApplyOutcome.Cancelled ? InfoBarSeverity.Warning : InfoBarSeverity.Error
+        );
     }
+
+    private string ApplyTitleKey() =>
+        Flow.LastApplyOutcome switch
+        {
+            MainFlowApplyOutcome.Cancelled => "Main_ApplyCancelled",
+            MainFlowApplyOutcome.Partial => "Main_ApplyPartial",
+            _ => "Main_ApplyFailed",
+        };
 
     private static async Task<StorageFile?> PickFileAsync(PickerLocationId location, params string[] extensions)
     {
@@ -215,17 +228,12 @@ public sealed partial class MainPage
                     }
                 );
                 Logger.Error($"GIF selection failed at {stage}", ex);
-                ShowMediaFailure("GIF could not be opened", ex, "The GIF could not be opened. Try a local copy or another GIF.");
+                ShowMediaFailure("Main_GifOpenFailed", ex, "Main_GifOpenRecovery");
             }
         });
 
-    private void ShowMediaFailure(string title, Exception exception, string fallback)
-    {
-        OperationStatus.Title = title;
-        OperationStatus.Message = MediaFailureGuidance.Message(exception, fallback);
-        OperationStatus.Severity = InfoBarSeverity.Error;
-        OperationStatus.IsOpen = true;
-    }
+    private void ShowMediaFailure(string titleKey, Exception exception, string fallbackKey) =>
+        ShowNotice(titleKey, MediaFailureGuidance.MessageKey(exception, fallbackKey), InfoBarSeverity.Error);
 
     private static async Task<BitmapImage> PrepareGifPreviewAsync(StorageFile file, Action<AnalyticsMediaLoadStage>? onStage = null)
     {
@@ -253,7 +261,7 @@ public sealed partial class MainPage
                     new AnalyticsProperties { MediaLoadStage = AnalyticsMediaLoadStage.PickingFile }
                 );
                 Logger.Error("Video picker failed", ex);
-                ShowMediaFailure("Video could not be selected", ex, "The file picker could not open the video. Try a readable local copy.");
+                ShowMediaFailure("Main_VideoSelectFailed", ex, "Main_VideoSelectRecovery");
                 return;
             }
             if (file is null)
@@ -311,12 +319,12 @@ public sealed partial class MainPage
                 token.ThrowIfCancellationRequested();
                 stage = AnalyticsMediaLoadStage.IndexingFrames;
                 scanning = true;
-                VideoLoadStatus.Text = "Reading video frames…";
+                SetVideoLoadStatus("Main_VideoScanning");
                 var progress = new Progress<VideoIndexProgress>(value =>
                 {
                     if (_isVideoLoading && scanning && ReferenceEquals(_videoLoadCts, loadSource) && !token.IsCancellationRequested)
                     {
-                        VideoLoadStatus.Text = $"Reading video frames… {value.FrameCount:N0} found";
+                        SetVideoLoadStatus("Main_VideoFound", value.FrameCount);
                         UpdateVideoLoadProgress(value.Fraction);
                     }
                 });
@@ -339,7 +347,7 @@ public sealed partial class MainPage
                 var frames = indexing.Index;
                 scanning = false;
                 token.ThrowIfCancellationRequested();
-                VideoLoadStatus.Text = $"Read {frames.Count:N0} frames. Opening preview…";
+                SetVideoLoadStatus("Main_VideoOpening", frames.Count);
                 UpdateVideoLoadProgress(null);
                 stage = AnalyticsMediaLoadStage.OpeningPreview;
                 try
@@ -436,11 +444,7 @@ public sealed partial class MainPage
                         DurationMs = timer.Elapsed.TotalMilliseconds,
                     }
                 );
-                OperationStatus.Title = "Video loading cancelled";
-                OperationStatus.Message = _videoFile is null
-                    ? "Choose a video when you're ready."
-                    : "Your previous selection has been kept.";
-                OperationStatus.IsOpen = true;
+                ShowNotice("Main_VideoCancelled", _sourceFile is null ? "Main_VideoChooseAgain" : "Main_VideoKept");
             }
             catch (Exception ex)
             {
@@ -454,11 +458,7 @@ public sealed partial class MainPage
                     }
                 );
                 Logger.Error($"Video loading failed at {stage}", ex);
-                ShowMediaFailure(
-                    "Video could not be opened",
-                    ex,
-                    "The video could not be read or decoded. Try a local copy or another video."
-                );
+                ShowMediaFailure("Main_VideoOpenFailed", ex, "Main_VideoOpenRecovery");
             }
             finally
             {
