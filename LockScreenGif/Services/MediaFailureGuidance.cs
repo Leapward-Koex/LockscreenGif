@@ -16,11 +16,11 @@ internal static class MediaFailureGuidance
                 or AnalyticsErrorKind.Timeout;
 
     // Keep the key until presentation so a cached warning follows the active UI language.
-    public static string MessageKey(Exception exception, string fallback) =>
+    public static string MessageKey(Exception exception, string fallback, string missingCodecKey = "Main_MediaCodec") =>
         AnalyticsProperties.ClassifyError(exception) switch
         {
             AnalyticsErrorKind.SecurityPolicyBlocked => "Main_MediaSecurity",
-            AnalyticsErrorKind.CodecMissing => "Main_MediaCodec",
+            AnalyticsErrorKind.CodecMissing => missingCodecKey,
             AnalyticsErrorKind.PermissionDenied => "Main_MediaAccess",
             AnalyticsErrorKind.DiskFull => "Main_MediaDisk",
             AnalyticsErrorKind.OutOfMemory => "Main_MediaMemory",

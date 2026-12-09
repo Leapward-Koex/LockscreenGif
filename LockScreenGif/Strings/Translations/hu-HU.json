@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "A(z) {0} azonosítójú Windows-funkció nem lett beállítva"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "A kiválasztott Windows-funkció ki van kapcsolva. Az animáció ellenőrzéséhez zárolja a képernyőt. Ha a kép álló marad, indítsa újra a Windows rendszert, és ellenőrizze ismét."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "További részletekért futtasson diagnosztikai tesztet."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "A Windows-funkció kikapcsolására vonatkozó kérelmet megszakították."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "A végleges beállítást nem sikerült megerősíteni. Újrapróbálkozás előtt ellenőrizze az állapotát."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Ebben a buildben nincs beállítva az elemzés"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Hardveres dekódolás elérhetőségének ellenőrzése…"},

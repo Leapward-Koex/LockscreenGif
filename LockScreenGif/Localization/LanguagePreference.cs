@@ -4,15 +4,30 @@ namespace LockscreenGif.Localization;
 
 internal sealed class LanguagePreference(string path)
 {
-    public bool HasSaveError { get; private set; }
+    private enum Persistence
+    {
+        Unresolved,
+        Saved,
+        SaveFailed,
+    }
+
+    private Persistence _state;
+    public bool IsSaved => _state == Persistence.Saved;
+    public bool HasSaveError => _state == Persistence.SaveFailed;
 
     public AppLanguage Resolve(IReadOnlyList<AppLanguage> catalog, Func<IEnumerable<string>> preferred)
     {
         var english = AppLanguage.Find(catalog, "en-US")!;
+        _state = Persistence.Unresolved;
         try
         {
             var tag = JsonSerializer.Deserialize<string>(File.ReadAllText(path));
-            return AppLanguage.Find(catalog, tag) ?? english;
+            if (AppLanguage.Find(catalog, tag) is not { } saved)
+            {
+                return english;
+            }
+            _state = Persistence.Saved;
+            return saved;
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
@@ -45,11 +60,11 @@ internal sealed class LanguagePreference(string path)
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllText(temporary, JsonSerializer.Serialize(language.Tag));
             File.Move(temporary, path, overwrite: true);
-            HasSaveError = false;
+            _state = Persistence.Saved;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
         {
-            HasSaveError = true;
+            _state = Persistence.SaveFailed;
         }
         finally
         {

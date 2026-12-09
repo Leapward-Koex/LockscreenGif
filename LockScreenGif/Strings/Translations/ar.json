@@ -300,6 +300,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "لم يتم ضبط ميزة Windows رقم {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "ميزة Windows المحددة معطّلة. اقفل الشاشة للتحقق من الحركة. إذا بقيت الصورة ثابتة فأعد تشغيل Windows وتحقّق مجددًا."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "شغّل اختبار تشخيص لمزيد من التفاصيل."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "أُلغي طلب تعطيل ميزة Windows."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "تعذّر تأكيد الإعداد النهائي. تحقّق من حالته قبل إعادة المحاولة."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "لم يتم إعداد التحليلات في هذه البنية"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "جارٍ التحقق من توفّر فك الترميز بالأجهزة…"},

@@ -345,6 +345,11 @@ public sealed partial class MainPage
 
     private void ShowFeatureActionResult(WindowsImageFeatureResult result)
     {
+        if (result.Outcome == "Cancelled" && !result.ChangeOutcomeUnknown)
+        {
+            ShowNotice("SettingsUI_FeatureSection", "Main_FeatureDisableCancelled", InfoBarSeverity.Informational);
+            return;
+        }
         var success = result.Outcome is "Disabled" or "AlreadyDisabled" && !result.ChangeOutcomeUnknown;
         ShowNotice(
             success ? "Main_FeatureDisabled" : "Main_FeatureNotConfigured",

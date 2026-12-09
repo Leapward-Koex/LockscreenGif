@@ -258,6 +258,23 @@ internal static class MediaLoadErrorTests
             MediaFailureGuidance.MessageKey(new COMException(PrivateDetail, -2147467259), "Generic failure.") == "Generic failure.",
             "E_FAIL does not invent a specific cause."
         );
+        foreach (
+            var (error, key) in new (Exception, string)[]
+            {
+                (new UnauthorizedAccessException(), "Main_MediaAccess"),
+                (new IOException(PrivateDetail, -2147020345), "Main_MediaSecurity"),
+                (new IOException(PrivateDetail, unchecked((int)0x80070070)), "Main_MediaDisk"),
+                (new OutOfMemoryException(), "Main_MediaMemory"),
+                (new COMException(PrivateDetail, -1072868846), "Main_PlaybackCodec"),
+                (new InvalidDataException(), "Main_PlaybackRecovery"),
+            }
+        )
+        {
+            Check(
+                MediaFailureGuidance.MessageKey(error, "Main_PlaybackRecovery", "Main_PlaybackCodec") == key,
+                $"Playback failure {error.GetType().Name} should use {key}."
+            );
+        }
     }
 
     private static async Task BlockDeliveryAsync(TestContext context, AnalyticsService service)

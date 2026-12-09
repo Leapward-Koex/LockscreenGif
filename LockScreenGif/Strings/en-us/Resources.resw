@@ -1230,6 +1230,10 @@
     <value>Run a diagnostic test for more details.</value>
     <comment>Recovery message when Windows feature configuration fails. Direct the user to the Diagnostics page in this app rather than Windows troubleshooting.</comment>
   </data>
+  <data name="Main_FeatureDisableCancelled" xml:space="preserve">
+    <value>The request to disable the Windows feature was cancelled.</value>
+    <comment>Main page, Windows lock-screen image prerequisite. Shown after the user declines the permission prompt or cancels the request to disable a Windows feature. Only the request was cancelled. Do not imply that the feature was disabled, that an error occurred, or that a diagnostic test is needed.</comment>
+  </data>
   <data name="Main_FeatureUnconfirmed" xml:space="preserve">
     <value>The final setting could not be confirmed. Check its status before trying again.</value>
     <comment>Warning after an unobserved Windows feature change. The operation may already have taken effect. Tell the user to verify status before retrying.</comment>

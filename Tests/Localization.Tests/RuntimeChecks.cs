@@ -111,7 +111,7 @@ internal static class RuntimeChecks
                 }
             );
             Require(
-                Loc.Current.Tag == "de-DE" && detections == 1 && File.ReadAllText(path) == "\"de-DE\"",
+                Loc.Current.Tag == "de-DE" && Loc.IsPreferenceSaved && detections == 1 && File.ReadAllText(path) == "\"de-DE\"",
                 "First launch must resolve and persist the Windows language"
             );
             Loc.Initialize(
@@ -150,7 +150,7 @@ internal static class RuntimeChecks
                 {
                     Loc.Select("tr-TR");
                     Require(
-                        Loc.Current.Tag == "tr-TR" && Loc.HasSaveError && File.ReadAllText(path) == "\"ja-JP\"",
+                        Loc.Current.Tag == "tr-TR" && Loc.HasSaveError && !Loc.IsPreferenceSaved && File.ReadAllText(path) == "\"ja-JP\"",
                         "Write failure must preserve last good save and keep the session selection"
                     );
                 }
@@ -167,11 +167,17 @@ internal static class RuntimeChecks
                         }
                     );
                     Require(
-                        Loc.Current.Tag == "en-US" && detections == 1,
+                        Loc.Current.Tag == "en-US" && !Loc.IsPreferenceSaved && !Loc.HasSaveError && detections == 1,
                         "Unreadable existing preference must fall back without detection"
                     );
                 }
                 Require(File.ReadAllText(path) == "\"tr-TR\"", "Failed read must not replace previous content");
+                Loc.Select("en-US");
+                Loc.Initialize(path, () => ["tr-TR"]);
+                Require(
+                    Loc.Current.Tag == "en-US" && Loc.IsPreferenceSaved,
+                    "Explicit fallback choice must survive restart after read recovery"
+                );
             }
             foreach (var content in new[] { "invalid json", "\"fi-FI\"", "{}", "null", "\"\"" })
             {
@@ -185,8 +191,17 @@ internal static class RuntimeChecks
                     }
                 );
                 Require(
-                    Loc.Current.Tag == "en-US" && detections == 1 && File.ReadAllText(path) == content,
+                    Loc.Current.Tag == "en-US"
+                        && !Loc.IsPreferenceSaved
+                        && !Loc.HasSaveError
+                        && detections == 1
+                        && File.ReadAllText(path) == content,
                     "Invalid existing preference must be preserved until explicit selection"
+                );
+                Loc.Select("en-US");
+                Require(
+                    Loc.IsPreferenceSaved && File.ReadAllText(path) == "\"en-US\"",
+                    "Explicit English selection must replace the invalid preference"
                 );
             }
             File.Delete(path);
@@ -258,6 +273,16 @@ internal static class RuntimeChecks
         Require(
             toast.Descendants("text").Single().Value == expected,
             "Toast must escape user filenames without changing the displayed message"
+        );
+        Loc.Apply(AppLanguage.Find(Loc.Languages, "ru-RU")!, _ => throw new FileNotFoundException());
+        Require(
+            Loc.Current.Tag == "ru-RU" && Loc.Plural("Main_VideoOpening", 21) == "Read 21 frames. Opening preview…",
+            "A missing Russian catalog must fall back to the English plural for 21 frames"
+        );
+        Loc.Apply(AppLanguage.Find(Loc.Languages, "ja-JP")!, _ => new MemoryStream("{"u8.ToArray()));
+        Require(
+            Loc.Current.Tag == "ja-JP" && Loc.Plural("Main_VideoOpening", 1) == "Read 1 frame. Opening preview…",
+            "An unreadable Japanese catalog must fall back to the English singular for one frame"
         );
     }
 }

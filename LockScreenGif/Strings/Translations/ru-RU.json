@@ -296,6 +296,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Не удалось настроить функцию Windows {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Выбранная функция Windows отключена. Заблокируйте экран, чтобы проверить анимацию. Если изображение не двигается, перезагрузите Windows и проверьте снова."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Запустите диагностический тест для получения подробностей."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Запрос на отключение компонента Windows отменён."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Не удалось подтвердить итоговый параметр. Проверьте его состояние перед повторной попыткой."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Аналитика не настроена в этой сборке"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Проверка доступности аппаратного декодирования…"},

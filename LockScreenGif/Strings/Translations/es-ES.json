@@ -294,6 +294,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "No se ha configurado la función de Windows {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "La función de Windows seleccionada está desactivada. Bloquea la pantalla para comprobar la animación. Si la imagen sigue estática, reinicia Windows y vuelve a comprobarla."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Ejecuta una prueba de diagnóstico para obtener más detalles."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Se canceló la solicitud para desactivar la característica de Windows."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "No se ha podido confirmar el ajuste final. Comprueba su estado antes de volver a intentarlo."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "El análisis no está configurado en esta compilación"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Comprobando la disponibilidad de la descodificación por hardware…"},

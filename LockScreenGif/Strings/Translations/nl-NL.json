@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Windows-functie {0} niet geconfigureerd"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "De gekozen Windows-functie is uitgeschakeld. Vergrendel je scherm om de animatie te controleren. Blijft het beeld stilstaan, start Windows dan opnieuw op en controleer nogmaals."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Voer een diagnostische test uit voor meer informatie."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Het verzoek om de Windows-functie uit te schakelen is geannuleerd."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "De uiteindelijke instelling kon niet worden bevestigd. Controleer de status voordat je het opnieuw probeert."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Analyse is in deze build niet geconfigureerd"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Beschikbaarheid van hardwaredecodering controleren…"},

@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Windows-funktionen {0} har inte konfigurerats"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Den valda Windows-funktionen är inaktiverad. Lås skärmen för att kontrollera animeringen. Om bilden står still, starta om Windows och kontrollera igen."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Kör ett diagnostiktest för mer information."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Begäran om att inaktivera Windows-funktionen avbröts."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Den slutliga inställningen kunde inte bekräftas. Kontrollera dess status innan du försöker igen."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Analys är inte konfigurerad i den här versionen"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Kontrollerar stöd för maskinvaruavkodning…"},

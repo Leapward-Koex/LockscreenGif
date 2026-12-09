@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Windows özelliği {0} yapılandırılmadı"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Seçilen Windows özelliği devre dışı. Animasyonu kontrol etmek için ekranı kilitleyin. Resim hareketsiz kalırsa Windows’u yeniden başlatıp tekrar kontrol edin."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Ayrıntılar için tanılama testi çalıştırın."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Windows özelliğini devre dışı bırakma isteği iptal edildi."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Son ayar doğrulanamadı. Yeniden denemeden önce durumunu denetleyin."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Bu derlemede analiz yapılandırılmamış"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Donanımla kod çözme desteği denetleniyor…"},

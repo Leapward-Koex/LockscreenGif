@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "ไม่ได้กำหนดค่าฟีเจอร์ Windows {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "ปิดฟีเจอร์ Windows ที่เลือกแล้ว ล็อกหน้าจอเพื่อตรวจสอบภาพเคลื่อนไหว หากภาพยังนิ่ง ให้เริ่ม Windows ใหม่แล้วตรวจสอบอีกครั้ง"},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "เรียกใช้การทดสอบการวินิจฉัยเพื่อดูรายละเอียด"},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "คำขอปิดใช้งานฟีเจอร์ของ Windows ถูกยกเลิกแล้ว"},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "ยืนยันการตั้งค่าสุดท้ายไม่ได้ โปรดตรวจสอบสถานะก่อนลองอีกครั้ง"},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "ยังไม่ได้กำหนดค่าการวิเคราะห์ในบิลด์นี้"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "กำลังตรวจสอบว่าฮาร์ดแวร์ถอดรหัสได้หรือไม่…"},

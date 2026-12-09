@@ -17,6 +17,11 @@ try
         throw new DirectoryNotFoundException("Run the localization checks from a repository checkout.");
     }
     var app = Path.Combine(root.FullName, "LockScreenGif");
+    if (args is ["--published-app", var assemblyPath])
+    {
+        PublishedCatalogChecks.Run(assemblyPath, Path.Combine(app, "Strings"));
+        return 0;
+    }
     var resx = Path.Combine(app, "Strings", "en-us", "Resources.resw");
     var source = CatalogChecks.ReadEnglish(XDocument.Load(resx));
     var keys = source.Keys.ToHashSet(StringComparer.Ordinal);
@@ -62,7 +67,7 @@ try
                 using var stream = assembly.GetManifestResourceStream(resource);
                 if (stream is null)
                 {
-                    errors.Add($"{lang.Tag}: catalog missing from distributable");
+                    errors.Add($"{lang.Tag}: catalog missing from localization test assembly");
                     continue;
                 }
                 if (

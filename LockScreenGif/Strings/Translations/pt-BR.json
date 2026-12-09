@@ -294,6 +294,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "O recurso {0} do Windows não foi configurado"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "O recurso selecionado do Windows está desativado. Bloqueie a tela para verificar a animação. Se a imagem continuar parada, reinicie o Windows e verifique novamente."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Execute um teste de diagnóstico para saber mais."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "A solicitação para desativar o recurso do Windows foi cancelada."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Não foi possível confirmar a configuração final. Verifique o estado antes de tentar novamente."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "A análise não está configurada nesta compilação"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Verificando a disponibilidade da decodificação por hardware…"},

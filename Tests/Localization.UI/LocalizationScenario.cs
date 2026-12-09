@@ -36,21 +36,21 @@ internal static partial class LocalizationScenario
             if (restart)
             {
                 Ensure(startingTag == "de-DE", "Saved language was not restored at startup");
-                Ensure(
-                    ((NavigationViewItem)shell.FindName("SettingsItem")).Content?.ToString() == "Einstellungen",
-                    "First shell frame was not German"
-                );
+                Ensure(MenuItem(shell, "SettingsItem").Content?.ToString() == "Einstellungen", "First shell frame was not German");
                 File.WriteAllText(resultPath, "PASS");
                 Environment.Exit(0);
             }
             await VerifyClippingDetector(shell);
             foreach (var language in Loc.Languages)
             {
-                await Visit<SettingsPage>(frame);
+                await Visit<SettingsPage>(shell, "SettingsItem");
                 var settings = (SettingsPage)frame.Content;
                 var picker = (ComboBox)settings.FindName("LanguagePicker");
                 Ensure(
-                    picker.Items.Cast<string>().SequenceEqual(Loc.Languages.Select(item => item.NativeName)),
+                    picker
+                        .Items.Cast<ComboBoxItem>()
+                        .Select(item => item.Content as string)
+                        .SequenceEqual(Loc.Languages.Select(item => item.NativeName)),
                     "Language names or order changed"
                 );
                 Ensure(
@@ -65,10 +65,7 @@ internal static partial class LocalizationScenario
                     shell.FlowDirection == (language.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight),
                     "Shell direction"
                 );
-                Ensure(
-                    ((NavigationViewItem)shell.FindName("SettingsItem")).Content?.ToString() == Loc.Get("ShellUI_Settings"),
-                    "Stale navigation label"
-                );
+                Ensure(MenuItem(shell, "SettingsItem").Content?.ToString() == Loc.Get("ShellUI_Settings"), "Stale navigation label");
                 if (language.Tag != "en-US")
                 {
                     Ensure(picker.Header?.ToString() != "Language", "Unavailable translation: " + language.Tag);
@@ -76,7 +73,7 @@ internal static partial class LocalizationScenario
                 Inspect(shell, "Settings");
                 await Exercise(shell, main);
             }
-            await Visit<SettingsPage>(frame);
+            await Visit<SettingsPage>(shell, "SettingsItem");
             Loc.PseudoLocalize();
             await Settle(shell);
             Inspect(shell, "Expanded Settings");
@@ -99,14 +96,15 @@ internal static partial class LocalizationScenario
     {
         var frame = shell.NavigationFrame;
         await InspectOverlays(shell, (SettingsPage)frame.Content);
-        await Visit<DiagnosticsPage>(frame);
+        await Visit<DiagnosticsPage>(shell, "DiagnosticsItem");
         Inspect(shell, "Diagnostics");
-        await Visit<MainPage>(frame);
+        await Visit<MainPage>(shell, "LockscreenItem");
         Ensure(ReferenceEquals(frame.Content, main), "Draft page was recreated");
-        main.CheckDraft();
+        await main.CheckDraftAsync();
         main.SetStage(MainFlowStage.Choose);
         await Settle(shell);
         Inspect(shell, "Choose");
+        await InspectRecoveryNotices(shell, main);
         main.SetStage(MainFlowStage.Set);
         await Settle(shell);
         Inspect(shell, "GIF preview");
@@ -117,21 +115,42 @@ internal static partial class LocalizationScenario
         await Settle(shell);
         Inspect(shell, "Applied");
         main.SetStage(MainFlowStage.Edit);
+        await Settle(shell);
         main.LeaveDraft();
         Write($"Checked {Loc.Current.Tag} ({_screens} screens)");
     }
 
-    private static async Task Visit<T>(Frame frame)
+    private static NavigationViewItem MenuItem(ShellPage shell, string itemName) =>
+        ((NavigationView)shell.FindName("Navigation")).MenuItems.OfType<NavigationViewItem>().Single(item => item.Name == itemName);
+
+    private static async Task Visit<T>(ShellPage shell, string itemName)
     {
+        var frame = shell.NavigationFrame;
+        var navigation = (NavigationView)shell.FindName("Navigation");
+        var item = MenuItem(shell, itemName);
+        Button? overflow = null;
+        if (!item.IsLoaded || item.ActualWidth == 0)
+        {
+            // At the minimum width, longer localized menu items can move into More.
+            overflow = Elements<Button>(navigation).Single(button => button.Name == "TopNavOverflowButton");
+            Ensure(overflow.Focus(FocusState.Keyboard), "Cannot focus the navigation overflow");
+            overflow.Flyout.ShowAt(overflow);
+            await Settle(shell);
+        }
         Ensure(
-            frame.Navigate(typeof(T), null, new Microsoft.UI.Xaml.Media.Animation.SuppressNavigationTransitionInfo()),
-            "Navigation failed"
+            item.Focus(FocusState.Keyboard) && item.FocusState == FocusState.Keyboard,
+            "Cannot move keyboard focus to navigation item " + itemName
         );
-        await Settle(frame);
+        // Let LostFocus run before changing pages, just like a user moving to the shell
+        // and then activating the menu item. The navigation service handles the selection.
+        await Settle(shell);
+        navigation.SelectedItem = item;
+        overflow?.Flyout.Hide();
+        await Settle(shell);
         Ensure(frame.Content is T && ((FrameworkElement)frame.Content).IsLoaded, "Unexpected page " + typeof(T).Name);
     }
 
-    private static async Task Settle(FrameworkElement root)
+    internal static async Task Settle(FrameworkElement root)
     {
         await Task.Delay(65);
         root.UpdateLayout();
@@ -326,11 +345,20 @@ public sealed partial class MainPage
 
     internal void LeaveDraft()
     {
+        if (
+            !Flow.TryBeginOperation(MainFlowOperation.Generating, out var generation)
+            || !Flow.TryCompleteGeneration(generation, true)
+            || !Flow.TryNavigate(MainFlowStage.Edit)
+            || !StartTimeTextBox.Focus(FocusState.Keyboard)
+        )
+        {
+            throw new InvalidOperationException("Could not focus the trim field of the prepared video.");
+        }
         StartTimeTextBox.Text = "00:0";
         _hasTestDraft = true;
     }
 
-    internal void CheckDraft()
+    internal async Task CheckDraftAsync()
     {
         if (
             ToolTipService.GetToolTip(EndTimeTextBox)?.ToString() != Loc.Get("MainUI_EndTimeTip")
@@ -341,19 +369,36 @@ public sealed partial class MainPage
         {
             throw new InvalidOperationException("Stale editor tooltip, accessible label, or reversed video chronology.");
         }
+        if (!_hasTestDraft)
+        {
+            return;
+        }
         if (
-            _hasTestDraft
-            && (
-                Flow.Stage != MainFlowStage.Edit
-                || _startFrame != 5
-                || _endFrame != 125
-                || _previewFrame != 10
-                || StartTimeTextBox.Text != "00:0"
-                || StageHeading.Text != Loc.Get("Main_EditHeading")
-            )
+            Flow.Stage != MainFlowStage.Edit
+            || _startFrame != 5
+            || _endFrame != 125
+            || _previewFrame != 10
+            || StartTimeTextBox.Text != "00:0"
+            || !Flow.HasPendingEdits
+            || !Flow.HasCurrentPreparedOutput
+            || StageHeading.Text != Loc.Get("Main_EditHeading")
         )
         {
             throw new InvalidOperationException("Language switch lost a cached edit or left a stale heading.");
+        }
+        if (!StartTimeTextBox.Focus(FocusState.Keyboard) || !EndTimeTextBox.Focus(FocusState.Keyboard))
+        {
+            throw new InvalidOperationException("Could not move keyboard focus between the trim fields.");
+        }
+        await LocalizationScenario.Settle(this);
+        if (
+            _startFrame != 0
+            || StartTimeTextBox.Text != VideoFrameIndex.FormatTime(0)
+            || Flow.HasPendingEdits
+            || Flow.HasCurrentPreparedOutput
+        )
+        {
+            throw new InvalidOperationException("Moving focus within the editor did not commit the new trim boundary.");
         }
     }
 }

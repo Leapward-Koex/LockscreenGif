@@ -6,6 +6,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $appRoot = (Resolve-Path -LiteralPath $AppDirectory).Path
+& dotnet run --project "$repo/Tests/Localization.Tests" -c Release -- --published-app (Join-Path $appRoot 'LockscreenGif.dll')
+if ($LASTEXITCODE) { throw 'Published localization resource check failed.' }
 & "$repo/Tests/NativeRuntimePackaging.Tests.ps1"
 & "$repo/scripts/Test-NativeRuntimePackaging.ps1" -AppDirectory $appRoot -InstallerProject $InstallerProject
 [xml]$installer = Get-Content -LiteralPath $InstallerProject -Raw

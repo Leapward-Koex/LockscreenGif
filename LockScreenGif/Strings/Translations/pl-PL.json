@@ -296,6 +296,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Nie skonfigurowano funkcji Windows {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Wybrana funkcja Windows jest wyłączona. Zablokuj ekran, aby sprawdzić animację. Jeśli obraz pozostanie nieruchomy, uruchom ponownie Windows i sprawdź jeszcze raz."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Uruchom test diagnostyczny, aby poznać szczegóły."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Anulowano żądanie wyłączenia funkcji systemu Windows."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Nie udało się potwierdzić ostatecznego ustawienia. Przed ponowną próbą sprawdź jego stan."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "W tej kompilacji nie skonfigurowano analizy"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Sprawdzanie dostępności dekodowania sprzętowego…"},

@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Windows 機能 {0} を設定できませんでした"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "選択した Windows 機能は無効です。画面をロックしてアニメーションを確認してください。画像が動かない場合は Windows を再起動してからもう一度確認してください。"},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "詳細は診断テストで確認してください。"},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Windows の機能を無効にする要求はキャンセルされました。"},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "最終的な設定を確認できませんでした。再試行する前に状態を確認してください。"},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "このビルドでは分析が構成されていません"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "ハードウェア デコードが使用可能か確認中…"},

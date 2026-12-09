@@ -294,6 +294,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "La fonctionnalité Windows {0} n’a pas été configurée"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "La fonctionnalité Windows sélectionnée est désactivée. Verrouillez l’écran pour vérifier l’animation. Si l’image reste fixe, redémarrez Windows et vérifiez à nouveau."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Lancez un test de diagnostic pour en savoir plus."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "La demande de désactivation de la fonctionnalité Windows a été annulée."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Impossible de confirmer le réglage final. Vérifiez son état avant de réessayer."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "L’analyse n’est pas configurée dans cette version"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Vérification de la disponibilité du décodage matériel…"},

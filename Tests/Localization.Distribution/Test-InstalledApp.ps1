@@ -48,6 +48,13 @@ function Stop-TestApp {
         if (!$appProcess.CloseMainWindow() -or !$appProcess.WaitForExit(12000)) { throw 'Application did not exit normally.' }
     }
 }
+function Open-LanguagePicker($language) {
+    $nav = Until 'Settings navigation' { ById $window 'SettingsItem' }
+    if ($nav.Current.Name -cne $language.ShellUI_Settings) { throw 'Unexpected initial Settings navigation label.' }
+    $nav.SetFocus()
+    [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+    Until 'language picker' { ById $window 'LanguagePicker' }
+}
 function Test-Format($format,$exe) {
     if ((Get-FileHash (Join-Path (Split-Path $exe) 'LockscreenGif.dll')).Hash -ne $spec.hash) { throw "$format assembly differs from the published release." }
     if (Test-Path $preference) {
@@ -55,11 +62,7 @@ function Test-Format($format,$exe) {
         Move-Item -LiteralPath $preference -Destination 'C:\Results\previous-format-language.json'
     }
     Start-TestApp $exe $first
-    $nav = Until 'Settings navigation' { ById $window 'SettingsItem' }
-    if ($nav.Current.Name -cne $first.ShellUI_Settings) { throw 'Unexpected initial Settings navigation label.' }
-    $nav.SetFocus()
-    [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
-    $picker = Until 'language picker' { ById $window 'LanguagePicker' }
+    $picker = Open-LanguagePicker $first
     $beforeId = $appProcess.Id
     for ($i=0; $i -lt $spec.expected.Count; $i++) {
         $entry = $spec.expected[$i]
@@ -86,10 +89,78 @@ function Test-Format($format,$exe) {
     Start-TestApp $exe $spec.expected[-1]
     Stop-TestApp
     Log "$format offline restart passed."
+
+    # The preceding process saved the last non-English selection. Simulate a transient read error on the next real launch.
+    $english = $spec.expected[0]
+    $original = [IO.File]::ReadAllText($preference)
+    $locked = [IO.File]::Open($preference, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::None)
+    try { Start-TestApp $exe $english } finally { $locked.Dispose() }
+    if ([IO.File]::ReadAllText($preference) -cne $original) { throw 'Starting the app replaced the unreadable preference.' }
+    $picker = Open-LanguagePicker $english
+    if ([IO.File]::ReadAllText($preference) -cne $original) { throw 'Opening Settings replaced the unreadable preference.' }
+    $menu = $picker.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+    $picker.SetFocus()
+    $menu.Expand()
+    if ([IO.File]::ReadAllText($preference) -cne $original) { throw 'Opening the picker replaced the unreadable preference.' }
+    [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+    Until 'dismissed picker' { $menu.Current.ExpandCollapseState -eq [System.Windows.Automation.ExpandCollapseState]::Collapsed } | Out-Null
+    if ([IO.File]::ReadAllText($preference) -cne $original) { throw 'Dismissing the picker replaced the unreadable preference.' }
+    $picker.SetFocus()
+    $menu.Expand()
+    $menu.Collapse()
+    Until 'closed picker' { $menu.Current.ExpandCollapseState -eq [System.Windows.Automation.ExpandCollapseState]::Collapsed } | Out-Null
+    if ([IO.File]::ReadAllText($preference) -cne $original) { throw 'Closing the picker replaced the unreadable preference.' }
+    $picker.SetFocus()
+    $menu.Expand()
+    if ($format -eq 'MSI') {
+        [System.Windows.Forms.SendKeys]::SendWait('{HOME}{ENTER}')
+    } else {
+        $selection = $picker.GetCurrentPattern([System.Windows.Automation.SelectionPattern]::Pattern)
+        $current = $selection.Current.GetSelection()[0]
+        if ($current.Current.Name -cne $english.nativeName) { throw 'English was not the selected native item in the open popup.' }
+        # SelectionPattern can return an offscreen data peer. Use the realized row's screen
+        # bounds. WinUI may expose either the item or its app-owned PopupHost to hit testing.
+        $point = Until 'visible English row under the pointer' {
+            $popup = ById $window 'Popup'
+            if (!$popup) { return }
+            $name = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $english.nativeName)
+            foreach ($element in $popup.FindAll([System.Windows.Automation.TreeScope]::Descendants, $name)) {
+                $bounds = $element.Current.BoundingRectangle
+                if ($bounds.IsEmpty -or $bounds.Width -le 0 -or $bounds.Height -le 0) { continue }
+                $center = New-Object System.Windows.Point(($bounds.X + $bounds.Width / 2), ($bounds.Y + $bounds.Height / 2))
+                $hit = [System.Windows.Automation.AutomationElement]::FromPoint($center)
+                if ($hit.Current.ProcessId -eq $appProcess.Id -and $hit.Current.Name -ceq 'PopupHost') { return $center }
+                while ($hit) {
+                    if ($hit.Current.ControlType -eq [System.Windows.Automation.ControlType]::ListItem -and $hit.Current.Name -ceq $english.nativeName) {
+                        return $center
+                    }
+                    $hit = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($hit)
+                }
+            }
+        }
+        if (![RecoveryTestMouse]::SetPhysicalCursorPos([int]$point.X, [int]$point.Y)) { throw 'Could not move the pointer to the selected language.' }
+        [RecoveryTestMouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
+        [RecoveryTestMouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
+        Until 'popup closed by clicking the English row' { $menu.Current.ExpandCollapseState -eq [System.Windows.Automation.ExpandCollapseState]::Collapsed } | Out-Null
+    }
+    Until 'explicit English selection saved' { ([IO.File]::ReadAllText($preference) | ConvertFrom-Json) -ceq $english.tag } | Out-Null
+    Stop-TestApp
+    Start-TestApp $exe $english
+    Stop-TestApp
+    $inputMethod = if ($format -eq 'MSI') { 'keyboard' } else { 'mouse' }
+    Log "$format preserved the locked preference through startup, Settings, Escape and popup dismissal, then restored English selected by $inputMethod on restart."
 }
 try {
     Log "Sandbox driver running in Windows session $([Diagnostics.Process]::GetCurrentProcess().SessionId)."
     Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Windows.Forms
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class RecoveryTestMouse {
+    [DllImport("user32.dll")] public static extern bool SetPhysicalCursorPos(int x, int y);
+    [DllImport("user32.dll")] public static extern void mouse_event(uint flags, int dx, int dy, uint data, UIntPtr extra);
+}
+'@
     $spec = Get-Content -Raw -Encoding UTF8 C:\Packages\expected.json | ConvertFrom-Json
     $preference = "$env:LOCALAPPDATA\LockscreenGif\language.json"
     if (Test-Path $preference) { throw 'Expected a clean guest profile.' }

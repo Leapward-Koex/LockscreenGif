@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "未配置 Windows 功能 {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "所选 Windows 功能已禁用。请锁定屏幕以检查动画。如果图片仍不动，请重启 Windows 后再次检查。"},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "请运行诊断测试以了解详情。"},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "已取消禁用 Windows 功能的请求。"},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "无法确认最终设置。请先检查状态，再决定是否重试。"},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "此版本未配置分析功能"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "正在检查硬件解码是否可用…"},

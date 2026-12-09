@@ -296,6 +296,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Не вдалося налаштувати функцію Windows {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Вибрану функцію Windows вимкнено. Заблокуйте екран, щоб перевірити анімацію. Якщо зображення не рухається, перезавантажте Windows і перевірте ще раз."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Запустіть діагностичний тест для отримання подробиць."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Запит на вимкнення компонента Windows скасовано."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Не вдалося підтвердити остаточний параметр. Перевірте його стан перед повторною спробою."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Аналітику не налаштовано в цій збірці"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Перевірка доступності апаратного декодування…"},

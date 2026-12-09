@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Fitur Windows {0} tidak dikonfigurasi"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Fitur Windows yang dipilih nonaktif. Kunci layar untuk memeriksa animasi. Jika gambar tetap diam, mulai ulang Windows dan periksa kembali."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Jalankan pengujian diagnostik untuk detail selengkapnya."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Permintaan untuk menonaktifkan fitur Windows dibatalkan."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Pengaturan akhir tidak dapat dikonfirmasi. Periksa statusnya sebelum mencoba lagi."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Analitik tidak dikonfigurasi di build ini"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Memeriksa ketersediaan dekode perangkat keras…"},

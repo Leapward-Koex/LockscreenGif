@@ -228,7 +228,20 @@ public sealed partial class MainPage
         return true;
     }
 
-    private void TimeTextBox_LostFocus(object sender, RoutedEventArgs e) => CommitTime((TextBox)sender);
+    private void TimeTextBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        // Moving to another editor control commits the field. Leaving the cached page
+        // for shell navigation preserves the typed text and the last committed trim.
+        var focused = XamlRoot is { } root ? FocusManager.GetFocusedElement(root) as DependencyObject : null;
+        for (var element = focused; element is not null; element = VisualTreeHelper.GetParent(element))
+        {
+            if (ReferenceEquals(element, this))
+            {
+                CommitTime((TextBox)sender);
+                return;
+            }
+        }
+    }
 
     private void TimeTextBox_TextChanged(object sender, TextChangedEventArgs e)
     {
@@ -698,9 +711,7 @@ public sealed partial class MainPage
     {
         ShowNotice(
             "Main_PlaybackUnavailable",
-            AnalyticsProperties.ClassifyError(exception) == AnalyticsErrorKind.CodecMissing
-                ? "Main_PlaybackCodec"
-                : "Main_PlaybackRecovery",
+            MediaFailureGuidance.MessageKey(exception, "Main_PlaybackRecovery", missingCodecKey: "Main_PlaybackCodec"),
             InfoBarSeverity.Warning
         );
     }

@@ -22,7 +22,12 @@ rerun the same packages in a fresh guest with the current UI Automation driver.
 The guest sets German first in its Windows language list, installs the MSI,
 selects each native name through Settings and inspects the visible navigation,
 picker header and stored language. It checks the first accessible home heading
-on launch and restart. It repeats the checks from the extracted ZIP after
+on launch and restart. With the saved preference locked at launch, the driver
+opens Settings, dismisses the language menu with Escape, and opens and closes it
+again. Each step must preserve the file. It then confirms English with Enter
+in the installed app and with a mouse click in the extracted app. Both choices
+must survive a restart.
+It repeats the checks from the extracted ZIP after
 uninstalling the MSI and moving the guest's saved preference aside. Both runs
 verify the installed application's assembly hash against the publish. Each
 guest has networking disabled. The host profile supplies no app preferences.

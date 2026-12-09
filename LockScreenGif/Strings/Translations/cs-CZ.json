@@ -294,6 +294,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Funkce Windows {0} nebyla nastavena"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Vybraná funkce Windows je vypnutá. Zamkněte obrazovku a zkontrolujte animaci. Pokud se obraz nehýbe, restartujte Windows a zkuste to znovu."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Podrobnosti zjistíte diagnostickým testem."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Požadavek na vypnutí funkce Windows byl zrušen."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Konečné nastavení se nepodařilo potvrdit. Před dalším pokusem zkontrolujte jeho stav."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "V tomto sestavení není analýza nastavena"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Kontrola dostupnosti hardwarového dekódování…"},

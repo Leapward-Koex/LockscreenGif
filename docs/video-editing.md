@@ -16,7 +16,7 @@ Trim uses source frames independently of the GIF frame-rate setting. The interva
 
 - Click the filmstrip or drag the playhead to preview a frame. Arrow keys on the focused playhead step one source frame.
 - Drag trim handles, use their arrow/Home/End keys, or use Start/End −1/+1 frame buttons. Separate handle hit areas keep short selections adjustable.
-- Start/End cards show time, included frame number and **Set start/end to current frame**. Enter seconds, `mm:ss.fff` or `h:mm:ss.fff`; values snap to the nearest frame boundary. Enter commits; Escape restores. Invalid text stays visible and blocks generation.
+- Start/End cards show time, included frame number and **Set start/end to current frame**. Enter seconds, `mm:ss.fff` or `h:mm:ss.fff`. Enter or moving focus to another editor control commits a valid time to the nearest frame boundary. Escape restores the committed time. Going directly to Settings or Diagnostics keeps the typed text and the previous trim points. Invalid text stays visible and blocks generation.
 - **Reset trim** selects the whole video. Start and End jump to the first/last included preview frame without changing trim. They are disabled while playing.
 - When Windows playback is available, Play loops the selection until paused. Paused trimming remains paused; interactions during playback resume within the selection. The playhead follows the media clock on each UI render, so buffering does not advance it by wall time. Pausing/editing snap to exact frames, and rendering callbacks detach on pause, navigation and close.
 

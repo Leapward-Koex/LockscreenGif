@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Windows-Funktion {0} wurde nicht konfiguriert"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Die ausgewählte Windows-Funktion ist deaktiviert. Sperren Sie den PC, um die Animation zu prüfen. Bleibt das Bild unbewegt, starten Sie Windows neu und prüfen Sie erneut."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Führen Sie für weitere Informationen einen Diagnosetest durch."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Die Anforderung zum Deaktivieren der Windows-Funktion wurde abgebrochen."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Die endgültige Einstellung konnte nicht bestätigt werden. Prüfen Sie ihren Status vor einem erneuten Versuch."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Analyse ist in diesem Build nicht eingerichtet"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Verfügbarkeit der Hardwaredecodierung wird geprüft…"},

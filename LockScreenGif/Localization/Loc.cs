@@ -20,6 +20,7 @@ public static class Loc
 
     public static bool IsRtl => Current.IsRightToLeft;
     public static bool HasSaveError => _preference?.HasSaveError == true;
+    internal static bool IsPreferenceSaved => _preference?.IsSaved == true;
     public static event EventHandler? Changed;
 
     private static IReadOnlyList<AppLanguage> ReadLanguages()
@@ -40,7 +41,7 @@ public static class Loc
     internal static void Initialize(string path, Func<IEnumerable<string>> preferred)
     {
         _preference = new LanguagePreference(path);
-        Apply(_preference.Resolve(Languages, preferred));
+        Apply(_preference.Resolve(Languages, preferred), Resource);
     }
 
     // Called on the UI thread. A failed write still applies the new language for the current session.
@@ -51,22 +52,23 @@ public static class Loc
             return;
         }
         _preference?.Save(language);
-        Apply(language);
+        Apply(language, Resource);
     }
 
-    private static void Apply(AppLanguage language)
+    internal static void Apply(AppLanguage language, Func<string, Stream> openResource)
     {
         var strings = English;
         if (language.Tag != "en-US")
         {
             try
             {
-                using var stream = Resource(language.Tag + ".json");
+                using var stream = openResource(language.Tag + ".json");
                 strings = ReadTranslations(stream);
             }
             catch (Exception ex) when (ex is IOException or JsonException)
             {
-                // A corrupt catalog should never prevent a launch or a switch back to English.
+                // Missing entries use English wording and the English plural form for the count.
+                strings = [];
             }
         }
         Current = language;

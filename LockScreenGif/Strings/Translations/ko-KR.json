@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Windows 기능 {0}을 구성하지 못했습니다"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "선택한 Windows 기능이 꺼졌습니다. 화면을 잠가 애니메이션을 확인하세요. 이미지가 움직이지 않으면 Windows를 다시 시작하고 다시 확인하세요."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "자세한 내용은 진단 테스트를 실행해 확인하세요."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Windows 기능을 끄려는 요청이 취소되었습니다."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "최종 설정을 확인하지 못했습니다. 다시 시도하기 전에 상태를 확인하세요."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "이 빌드에는 분석이 구성되어 있지 않습니다"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "하드웨어 디코딩 사용 가능 여부 확인 중…"},

@@ -3,6 +3,8 @@ using LockscreenGif.Services.Analytics;
 using LockscreenGif.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Windows.System;
 
 namespace LockscreenGif.Views;
 
@@ -12,26 +14,22 @@ public sealed partial class SettingsPage : Page
     private AnalyticsService? _analytics;
     private bool _updatingToggle;
     private bool _updatingLanguage;
+    private bool _languageConfirmationQueued;
     private readonly Dictionary<InfoBar, Func<(string Title, string Message)>> _statusMessages = [];
 
     public SettingsPage()
     {
         InitializeComponent();
         _analytics = App.GetService<AnalyticsService>();
+        var confirmKey = new KeyEventHandler(LanguagePicker_ConfirmKey);
+        LanguagePicker.AddHandler(PreviewKeyDownEvent, confirmKey, true);
         foreach (var language in Loc.Languages)
         {
-            LanguagePicker.Items.Add(language.NativeName);
+            var item = new ComboBoxItem { Content = language.NativeName };
+            item.AddHandler(PreviewKeyDownEvent, confirmKey, true);
+            item.AddHandler(TappedEvent, new TappedEventHandler((_, _) => ConfirmCurrentLanguage(language.Tag)), true);
+            LanguagePicker.Items.Add(item);
         }
-        LanguagePicker.DropDownOpened += (_, _) =>
-        {
-            // A ComboBox does not raise SelectionChanged when reselecting its current item.
-            // Only clear the pending choice on a failed save so it can be committed again.
-            if (Loc.HasSaveError)
-            {
-                LanguagePicker.SelectedIndex = -1;
-            }
-        };
-        LanguagePicker.DropDownClosed += (_, _) => RefreshLanguagePicker();
         Loaded += (_, _) =>
         {
             Loc.Changed += LanguageChanged;
@@ -50,8 +48,38 @@ public sealed partial class SettingsPage : Page
         {
             return;
         }
-        Loc.Select(Loc.Languages[LanguagePicker.SelectedIndex].Tag);
-        RefreshLanguagePicker();
+        var selected = Loc.Languages[LanguagePicker.SelectedIndex].Tag;
+        if (Loc.Current.Tag != selected)
+        {
+            Loc.Select(selected);
+        }
+    }
+
+    private void LanguagePicker_ConfirmKey(object sender, KeyRoutedEventArgs args)
+    {
+        if (LanguagePicker.IsDropDownOpen && args.Key is VirtualKey.Enter or VirtualKey.Space)
+        {
+            ConfirmCurrentLanguage(Loc.Current.Tag);
+        }
+    }
+
+    private void ConfirmCurrentLanguage(string tag)
+    {
+        // Selecting the displayed fallback a second time does not raise SelectionChanged.
+        // Let the native control finish committing its highlighted row before saving it.
+        if (Loc.IsPreferenceSaved || tag != Loc.Current.Tag || _languageConfirmationQueued)
+        {
+            return;
+        }
+        _languageConfirmationQueued = true;
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            _languageConfirmationQueued = false;
+            if (IsLoaded && !LanguagePicker.IsDropDownOpen && !Loc.IsPreferenceSaved && Loc.Current.Tag == tag)
+            {
+                Loc.Select(tag);
+            }
+        });
     }
 
     private void RefreshLanguagePicker()

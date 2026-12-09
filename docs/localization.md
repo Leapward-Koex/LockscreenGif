@@ -184,7 +184,9 @@ Isolate filenames, paths and codes so mixed-direction text remains readable.
    context, duplicate keys, empty values, invalid format strings or changed
    arguments. Document exceptions for invariant values. Report missing or stale
    translations and missing plural forms by language and key, and block releases
-   until resolved. Test the checks with deliberately broken resources.
+   until resolved. Verify that the published app assembly contains the same
+   English source, language list and translated catalogs that passed validation.
+   Test the checks with deliberately broken resources.
 2. **Startup and recovery.** Automate the selection table, first upgrade,
    invalid preferences, blocked reads and writes, retry, repeated switching
    and restart. Verify that changing Windows preferences after first launch

@@ -31,12 +31,22 @@ prerelease with an x64 MSI, app ZIP, checksums, and a commit changelog. Pull
 requests build and test with read-only permissions. Only the `master` release
 job can publish.
 
-The first release from the app project's `3.1.0` version prefix ships the app
-and MSI as `3.1.0`. Its published build tag anchors later versions. For example,
-if run 70 first publishes `3.1.0`, run 73 builds `3.1.3`. After patch 65534,
-the minor version increases to stay within MSI and .NET limits.
+CI reads the numeric version from the previous published MSI's filename on
+GitHub. Each workflow run advances the installer version by the difference in
+run numbers. Public builds also apply the app project's `VersionPrefix` as a
+minimum. For example, after build 69 ships `3.0.69`, PR builds 70 and 71 get
+`3.0.70` and `3.0.71`. Public build 72 ships `3.1.0` and upgrades either
+preview. If a previous MSI has already reached `3.1.3`, a subsequent build
+with a source prefix of `3.1.1` advances to at least `3.1.4`.
 
-Reruns keep their version and tag. The embedded informational version records
+Preview builds include releases published before their workflow run was created.
+This keeps retries reproducible when a master build finishes during PR testing.
+Each package uses a repeatable ProductCode for its version, run and channel.
+Windows Installer uses the same UpgradeCode for preview and public packages.
+
+Retries of previews and published releases keep their version and tag. A failed
+public build that has never shipped uses the latest earlier release on retry so
+it can upgrade that installation. The embedded informational version records
 the commit and attempt, for example `3.1.0-ci+<commit>.attempt.2`. The release
 job skips stale reruns after `master` advances. Local builds display
 `3.1.0-local` plus the source revision supplied by the .NET SDK. Startup logs

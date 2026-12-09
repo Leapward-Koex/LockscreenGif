@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Chưa thiết lập tính năng Windows {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "Tính năng Windows đã chọn đang tắt. Hãy khóa màn hình để kiểm tra ảnh động. Nếu ảnh vẫn đứng yên, hãy khởi động lại Windows rồi kiểm tra lại."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Chạy kiểm tra chẩn đoán để biết thêm chi tiết."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "Yêu cầu tắt tính năng của Windows đã bị hủy."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Không thể xác nhận cài đặt cuối cùng. Hãy kiểm tra trạng thái trước khi thử lại."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Bản dựng này chưa được cấu hình phân tích"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Đang kiểm tra khả năng giải mã phần cứng…"},

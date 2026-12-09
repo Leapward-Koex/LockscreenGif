@@ -294,6 +294,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "Funzione di Windows {0} non configurata"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "La funzione di Windows selezionata è disabilitata. Blocca lo schermo per verificare l'animazione. Se l'immagine resta ferma, riavvia Windows e ricontrolla."},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "Esegui un test diagnostico per maggiori dettagli."},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "La richiesta di disattivazione della funzionalità di Windows è stata annullata."},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "Impossibile confermare l'impostazione finale. Controlla lo stato prima di riprovare."},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "Analisi non configurata in questa build"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "Verifica disponibilità della decodifica hardware…"},

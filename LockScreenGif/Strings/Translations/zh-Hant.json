@@ -292,6 +292,7 @@
   "Main_FeatureNotConfigured": {"source": "6640e996f1ae98a0", "text": "未設定 Windows 功能 {0}"},
   "Main_FeatureVerify": {"source": "a120538341faf858", "text": "所選的 Windows 功能已停用。請鎖定螢幕以檢查動畫。如果圖片仍然不動，請重新啟動 Windows 後再次檢查。"},
   "Main_FeatureRetry": {"source": "d92b2bec48d8f14d", "text": "請執行診斷測試以取得詳細資訊。"},
+  "Main_FeatureDisableCancelled": {"source": "b6de9a14cfb2e047", "text": "已取消停用 Windows 功能的要求。"},
   "Main_FeatureUnconfirmed": {"source": "fed1df6f3916269e", "text": "無法確認最終設定。請先檢查狀態，再決定是否重試。"},
   "Settings_AnalyticsUnavailable": {"source": "c535e0f33d8a50c5", "text": "此版本未設定分析功能"},
   "Settings_HardwareChecking": {"source": "c1fdcb6e22ae54e7", "text": "正在檢查硬體解碼是否可用…"},
