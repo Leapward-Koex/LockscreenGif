@@ -37,11 +37,14 @@ internal static class TraceHashCorrelation
             .OrderBy(file => file.HashReadAt)
             .ToArray();
 
-    public static string Describe(DiagnosticSession session, string path)
+    public static string Describe(DiagnosticSession session, string path) => Describe(session, path, out _);
+
+    public static string Describe(DiagnosticSession session, string path, out DiagnosticMessage evidence)
     {
         var target = VerifiedTargets(session).FirstOrDefault(file => file.Path.Equals(path, StringComparison.OrdinalIgnoreCase));
         if (target is null)
         {
+            evidence = new("Diag_HashNoBoundary");
             return " A verified applied hash and its verification time are needed to compare later contents.";
         }
 
@@ -49,10 +52,12 @@ internal static class TraceHashCorrelation
         var changed = reads.LastOrDefault(file => !DiagnosticFileFindings.Matches(file.Sha256, target.Sha256));
         if (changed is not null)
         {
+            evidence = new("Diag_HashChanged", changed.HashReadAt, target.VerifiedAt);
             return $" A fresh hash at {changed.HashReadAt:O} differed from the GIF verified at {target.VerifiedAt:O}. "
                 + "Activity in this interval does not establish which operation produced the different bytes.";
         }
 
+        evidence = new(reads.Count > 0 ? "Diag_HashMatch" : "Diag_HashUnavailable");
         return reads.Count > 0
             ? " Fresh post-verification hashes matched the applied GIF. Writes alone do not establish replacement."
             : " No fresh post-verification hash was available; writes alone do not establish replacement.";

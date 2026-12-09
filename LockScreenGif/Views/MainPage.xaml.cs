@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using LockscreenGif.Contracts.Services;
 using LockscreenGif.Helpers;
+using LockscreenGif.Localization;
 using LockscreenGif.Models;
 using LockscreenGif.Services;
 using LockscreenGif.Services.Analytics;
@@ -55,14 +56,52 @@ public sealed partial class MainPage : Page
         NavigationCacheMode = Microsoft.UI.Xaml.Navigation.NavigationCacheMode.Required;
         Loaded += (_, _) =>
         {
+            Loc.Changed -= LanguageChanged;
+            Loc.Changed += LanguageChanged;
+            LanguageChanged(this, EventArgs.Empty);
             StartLockscreenModePolling();
-            RefreshFlowUi();
             FocusStage();
         };
 
+        Unloaded += (_, _) => Loc.Changed -= LanguageChanged;
         Unloaded += MainPage_Unloaded;
         App.MainWindow.Closed += MainWindow_Closed;
     }
+
+    // This page is cached across Settings navigation. Refresh presentation only:
+    // repopulating lists or committing the time fields here would invalidate the draft.
+    private void LanguageChanged(object? sender, EventArgs args)
+    {
+        if (_frames is { } frames)
+        {
+            if (ComboResolution.Items.Count > 0 && ComboResolution.Items[0] is ComboBoxItem original)
+            {
+                original.Content = OriginalResolution();
+            }
+            foreach (var item in ComboFps.Items.OfType<ComboBoxItem>())
+            {
+                item.Content = FrameRateLabel((double)item.Tag);
+            }
+            RefreshSelectionText(frames);
+            RefreshTrimError();
+            TrimTimeline.RefreshFrameLabels();
+            SetPreviewStatus(_previewMessage);
+            if (FileSizeWarning.IsOpen)
+            {
+                UpdateFileSizeWarning();
+            }
+        }
+        UpdatePlaybackButtons();
+        RefreshNotice();
+        RefreshLoadingText();
+        RefreshPrerequisiteText();
+        RefreshRebootDialog();
+        RefreshFlowUi();
+    }
+
+    private string OriginalResolution() => Loc.Get("Main_OriginalResolution", _videoHeight.ToString(CultureInfo.InvariantCulture));
+
+    private static string FrameRateLabel(double fps) => fps == 0 ? Loc.Get("Main_AllFrames") : Loc.Get("Main_FpsTarget", fps);
 
     static double RoundToSigFigs(double value, int digits = 2)
     {
@@ -104,10 +143,7 @@ public sealed partial class MainPage : Page
 
         var rounded = RoundToSigFigs(totalMB, 2);
 
-        FileSizeWarning.Message =
-            $"Extracted frames are estimated at about {rounded} MiB. "
-            + "The GIF needs additional space while these frames are retained. "
-            + "Actual usage can be higher or lower depending on the video.";
+        FileSizeWarning.Message = Loc.Get("Main_SpaceEstimate", rounded);
         FileSizeWarning.IsOpen = true;
         if (totalMB > 5000)
         {
@@ -143,7 +179,7 @@ public sealed partial class MainPage : Page
     private void PopulateResolutionList()
     {
         ComboResolution.Items.Clear();
-        ComboResolution.Items.Add(new ComboBoxItem { Content = $"Original ({_videoHeight}p)", Tag = (int)_videoWidth });
+        ComboResolution.Items.Add(new ComboBoxItem { Content = OriginalResolution(), Tag = (int)_videoWidth });
         if (_videoWidth > 2560)
         {
             ComboResolution.Items.Add(new ComboBoxItem { Content = "1440p", Tag = 2560 });
@@ -166,22 +202,22 @@ public sealed partial class MainPage : Page
     private void PopulateFpsList()
     {
         ComboFps.Items.Clear();
-        ComboFps.Items.Add(new ComboBoxItem { Content = "All source frames", Tag = 0.0 });
+        ComboFps.Items.Add(new ComboBoxItem { Content = FrameRateLabel(0), Tag = 0.0 });
         if (_videoFps > 30)
         {
-            ComboFps.Items.Add(new ComboBoxItem { Content = "30 fps target", Tag = 30.0 });
+            ComboFps.Items.Add(new ComboBoxItem { Content = FrameRateLabel(30), Tag = 30.0 });
         }
         if (_videoFps > 15)
         {
-            ComboFps.Items.Add(new ComboBoxItem { Content = "15 fps target", Tag = 15.0 });
+            ComboFps.Items.Add(new ComboBoxItem { Content = FrameRateLabel(15), Tag = 15.0 });
         }
         if (_videoFps > 10)
         {
-            ComboFps.Items.Add(new ComboBoxItem { Content = "10 fps target", Tag = 10.0 });
+            ComboFps.Items.Add(new ComboBoxItem { Content = FrameRateLabel(10), Tag = 10.0 });
         }
         if (_videoFps > 5)
         {
-            ComboFps.Items.Add(new ComboBoxItem { Content = "5 fps target", Tag = 5.0 });
+            ComboFps.Items.Add(new ComboBoxItem { Content = FrameRateLabel(5), Tag = 5.0 });
         }
         ComboFps.SelectedIndex = 0;
     }
@@ -329,13 +365,7 @@ public sealed partial class MainPage : Page
                 }
             );
             GenerateLoading.ShowError = true;
-            OperationStatus.Title = "GIF generation failed";
-            OperationStatus.Message = MediaFailureGuidance.Message(
-                ex,
-                "The selected clip could not be converted. Try another selection or video."
-            );
-            OperationStatus.Severity = InfoBarSeverity.Error;
-            OperationStatus.IsOpen = true;
+            ShowMediaFailure("Main_GifGenerateFailed", ex, "Main_GifGenerateRecovery");
             Flow.TryCompleteGeneration(flowToken, false);
             Logger.Error("Failed to create gif from video", ex);
         }

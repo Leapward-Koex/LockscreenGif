@@ -130,8 +130,8 @@ internal static class LockscreenVerificationTests
         session.ProcessTrace.QueueDropped = 0;
         var missing = LockscreenReadVerification.CreateResult(session, 1, false);
         Program.Check(
-            !missing.ReadConfirmed && missing.Message.Contains("may have reused"),
-            "Missing reads explain caching without claiming failure"
+            !missing.ReadConfirmed && missing.Outcome == LockscreenReadOutcome.NoReadObserved,
+            "Missing reads remain distinct from failure or an incomplete trace"
         );
     }
 
@@ -188,7 +188,10 @@ internal static class LockscreenVerificationTests
         Program.Check(context.Windows.LockRequests == 0, "Screen locking waits for trace startup");
         context.Windows.Emit("SessionLock");
         context.Helper.StartGate.SetResult();
-        await Program.WaitUntilAsync(() => context.Service.Status == "Waiting for unlock…", "Manual lock was not retained during startup.");
+        await Program.WaitUntilAsync(
+            () => context.Service.Status == LockscreenCheckPhase.WaitingForUnlock,
+            "Manual lock was not retained during startup."
+        );
         Program.Check(context.Windows.LockRequests == 0, "A manual lock during trace startup avoids a second lock request");
         context.Windows.Emit("SessionUnlock");
         Program.Check((await run).UnlockObserved, "Manual startup lock pairs with unlock");
@@ -216,7 +219,7 @@ internal static class LockscreenVerificationTests
         context.Windows.Emit("SessionUnlock");
         var result = await run.WaitAsync(TimeSpan.FromSeconds(3));
         Program.Check(
-            result.UnlockObserved && !result.ReadConfirmed && result.Message.Contains("time limit"),
+            result.UnlockObserved && !result.ReadConfirmed && result.Outcome == LockscreenReadOutcome.TimedOut,
             "Unlock after timeout explains the incomplete read check"
         );
 
@@ -266,7 +269,10 @@ internal static class LockscreenVerificationTests
         context.Windows.Emit("SessionUnlock");
         var result = await run.WaitAsync(TimeSpan.FromSeconds(3));
         Program.Check(
-            result.UnlockObserved && !result.ReadConfirmed && context.Helper.Disposed,
+            result.UnlockObserved
+                && !result.ReadConfirmed
+                && result.Outcome == LockscreenReadOutcome.IncompleteTrace
+                && context.Helper.Disposed,
             "Unavailable tracing still locks and reports uncertainty after unlock"
         );
 
@@ -274,7 +280,10 @@ internal static class LockscreenVerificationTests
         context.Windows.IsRegistered = false;
         result = await context.Service.VerifyAndLockAsync(Applied(), "source.gif");
         Program.Check(
-            !result.UnlockObserved && context.Helper.Starts == 0 && context.Windows.LockRequests == 0,
+            !result.UnlockObserved
+                && result.Outcome == LockscreenReadOutcome.MonitoringUnavailable
+                && context.Helper.Starts == 0
+                && context.Windows.LockRequests == 0,
             "Missing session notifications warn without locking or starting a helper"
         );
 
@@ -282,7 +291,10 @@ internal static class LockscreenVerificationTests
         context.Windows.LockSucceeds = false;
         result = await context.Service.VerifyAndLockAsync(Applied(), "source.gif");
         Program.Check(
-            !result.UnlockObserved && context.Helper.Stops == 1 && context.Helper.Disposed,
+            !result.UnlockObserved
+                && result.Outcome == LockscreenReadOutcome.LockFailed
+                && context.Helper.Stops == 1
+                && context.Helper.Disposed,
             "A failed lock request returns a warning and closes monitoring"
         );
     }

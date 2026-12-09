@@ -13,7 +13,7 @@
   <Identity
     Name="93376319-607d-4e2f-ab0d-90912559c480"
     Publisher="CN=Agent 2B"
-    Version="1.0.0.0" />
+    Version="3.1.0.0" />
     
   <mp:PhoneIdentity PhoneProductId="93376319-607d-4e2f-ab0d-90912559c480" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
     
@@ -38,7 +38,7 @@
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
         DisplayName="ms-resource:AppDisplayName"
-        Description="ms-resource:AppDescription"
+        Description="ms-resource:AppDisplayName"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

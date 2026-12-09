@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using LockscreenGif.Activation;
 using LockscreenGif.Contracts.Services;
 using LockscreenGif.Helpers;
+using LockscreenGif.Localization;
 using LockscreenGif.Models;
 using LockscreenGif.Notifications;
 using LockscreenGif.Services;
@@ -26,28 +27,46 @@ public partial class App : Application
     // https://docs.microsoft.com/dotnet/core/extensions/dependency-injection
     // https://docs.microsoft.com/dotnet/core/extensions/configuration
     // https://docs.microsoft.com/dotnet/core/extensions/logging
-    public IHost Host { get; }
+    private static IHost? _host;
+    private readonly TaskCompletionSource _initialized = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     public static T GetService<T>()
         where T : class
     {
-        if ((App.Current as App)!.Host.Services.GetService(typeof(T)) is not T service)
-        {
-            throw new ArgumentException($"{typeof(T)} needs to be registered in ConfigureServices within App.xaml.cs.");
-        }
-
-        return service;
+        return (_host ?? throw new InvalidOperationException("App services have not been initialized.")).Services.GetRequiredService<T>();
     }
 
-    public static WindowEx MainWindow { get; } = new MainWindow();
+    public static WindowEx MainWindow { get; private set; } = null!;
 
     public static UIElement? AppTitlebar { get; set; }
 
     public App()
     {
-        InitializeComponent();
+#if LOCALIZATION_UI_TESTS
+        try
+        {
+            InitializeApp();
+        }
+        catch (Exception ex)
+        {
+            File.WriteAllText(@"C:\Results\startup-exception.txt", ex.ToString());
+            File.WriteAllText(@"C:\Results\result.txt", "FAIL");
+            Environment.Exit(1);
+        }
+#else
+        InitializeApp();
+#endif
+        _initialized.SetResult();
+    }
 
-        Host = Microsoft
+    private void InitializeApp()
+    {
+        Loc.Initialize(
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LockscreenGif", "language.json"),
+            () => Windows.System.UserProfile.GlobalizationPreferences.Languages
+        );
+        InitializeComponent();
+        _host = Microsoft
             .Extensions.Hosting.Host.CreateDefaultBuilder()
             .UseContentRoot(AppContext.BaseDirectory)
             .ConfigureServices(
@@ -74,6 +93,10 @@ public partial class App : Application
                         ),
                         BuildInfo.Version,
                         Environment.OSVersion.Version.ToString()
+#if LOCALIZATION_UI_TESTS
+                        ,
+                        allowSending: false
+#endif
                     ));
                     services.AddSingleton<IAppNotificationService, AppNotificationService>();
                     services.AddSingleton<IErrorReporter>(sp => sp.GetRequiredService<AnalyticsService>());
@@ -124,6 +147,7 @@ public partial class App : Application
             )
             .Build();
 
+        MainWindow = new MainWindow();
         App.GetService<IAppNotificationService>().Initialize();
         Logger.CleanupOldLogFiles();
         UnhandledException += App_UnhandledException;
@@ -155,8 +179,13 @@ public partial class App : Application
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         base.OnLaunched(args);
-
+        // COM initialization can pump the activation callback while the window's
+        // constructor is still on the stack. Resume on the UI dispatcher once it is ready.
+        await _initialized.Task;
         await App.GetService<IActivationService>().ActivateAsync(args);
+#if LOCALIZATION_UI_TESTS
+        await LocalizationScenario.RunAsync((ShellPage)MainWindow.Content);
+#else
         GetService<WindowsSessionMonitor>().Start(WindowNative.GetWindowHandle(MainWindow));
         MainWindow.AppWindow.Closing += MainWindow_Closing;
         if (MainWindow.Content is ShellPage shell)
@@ -169,6 +198,7 @@ public partial class App : Application
             GetService<AnalyticsService>().Track(AnalyticsEvent.AppOpened);
             (MainWindow.Content as ShellPage)?.StartPageAnalytics();
         }
+#endif
     }
 
     private static void CreateDump(Exception exception)
@@ -190,6 +220,11 @@ public partial class App : Application
 
     private void HandleCrash(Exception ex, bool handledOnUIThread)
     {
+#if LOCALIZATION_UI_TESTS
+        File.AppendAllText(@"C:\Results\startup-exception.txt", ex.ToString());
+        File.WriteAllText(@"C:\Results\result.txt", "FAIL");
+        Environment.Exit(1);
+#endif
         try
         {
             GetService<AnalyticsService>().TrackFailure(AnalyticsEvent.AppError, ex, handled: false);
@@ -242,7 +277,12 @@ public partial class App : Application
         const uint MB_OK = 0x00000000u;
 
         var hwnd = WindowNative.GetWindowHandle(MainWindow);
-        _ = MessageBox(hwnd, $"An uncaught exception was thrown:\n\n{ex.Message}\n\n{ex.StackTrace}", "Fatal error", MB_ICONERROR | MB_OK);
+        _ = MessageBox(
+            hwnd,
+            $"{Loc.Get("App_FatalMessage")}\n\n{ex.Message}\n\n{ex.StackTrace}",
+            Loc.Get("App_FatalTitle"),
+            MB_ICONERROR | MB_OK
+        );
     }
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]

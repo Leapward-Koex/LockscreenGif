@@ -1,3 +1,4 @@
+using LockscreenGif.Localization;
 using LockscreenGif.Models;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -116,20 +117,28 @@ public sealed partial class VideoTimeline : UserControl
         StartHandle.UpdateFrame(start);
         EndHandle.UpdateFrame(end);
         PlayheadHandle.UpdateFrame(position);
+        RefreshFrameLabels();
+        Render();
+    }
+
+    internal void RefreshFrameLabels()
+    {
         if (_index is not null)
         {
             AutomationProperties.SetHelpText(
                 StartHandle,
-                $"First included frame {start + 1}, {VideoFrameIndex.FormatTime(_index.TimeAt(start))}"
+                Loc.Get("Main_StartHelp", (_start + 1).ToString("N0"), Loc.Isolate(VideoFrameIndex.FormatTime(_index.TimeAt(_start))))
             );
             AutomationProperties.SetHelpText(
                 EndHandle,
-                $"Last included frame {end}, ends at {VideoFrameIndex.FormatTime(_index.TimeAt(end))}"
+                Loc.Get("Main_EndHelp", _end.ToString("N0"), Loc.Isolate(VideoFrameIndex.FormatTime(_index.TimeAt(_end))))
             );
-            AutomationProperties.SetHelpText(PlayheadHandle, $"Frame {position + 1} of {_index.Count}");
+            SetPlayheadHelp(_position, _index.Count);
         }
-        Render();
     }
+
+    private void SetPlayheadHelp(int frame, int count) =>
+        AutomationProperties.SetHelpText(PlayheadHandle, Loc.Get("Main_PositionHelp", (frame + 1).ToString("N0"), count.ToString("N0")));
 
     public void SetPlaybackPosition(double seconds, int frame)
     {
@@ -143,7 +152,7 @@ public sealed partial class VideoTimeline : UserControl
         {
             _position = frame;
             PlayheadHandle.UpdateFrame(frame);
-            AutomationProperties.SetHelpText(PlayheadHandle, $"Frame {frame + 1} of {_index.Count}");
+            SetPlayheadHelp(frame, _index.Count);
         }
         RenderPlayhead();
     }

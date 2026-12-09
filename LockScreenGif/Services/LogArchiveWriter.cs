@@ -2,6 +2,8 @@ using System.IO.Compression;
 
 namespace LockscreenGif.Services;
 
+internal sealed class NoApplicationLogsException() : InvalidOperationException("No application logs are available to export yet.");
+
 /// <summary>Copies application logs to a caller-owned temporary ZIP, without blocking ongoing logging.</summary>
 public static class LogArchiveWriter
 {
@@ -13,7 +15,7 @@ public static class LogArchiveWriter
         var logs = Directory.GetFiles(logDirectory, "app_*.log", SearchOption.TopDirectoryOnly);
         if (logs.Length == 0)
         {
-            throw new InvalidOperationException("No application logs are available to export yet.");
+            throw new NoApplicationLogsException();
         }
 
         Array.Sort(logs, StringComparer.OrdinalIgnoreCase);

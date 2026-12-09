@@ -53,7 +53,7 @@ internal static class LogArchiveTests
         var empty = Path.Combine(directory, "empty-log-export");
         Directory.CreateDirectory(empty);
         var emptyArchive = Path.Combine(directory, "empty.zip");
-        await ExpectFailureAsync<InvalidOperationException>(() => LogArchiveWriter.WriteAsync(empty, emptyArchive));
+        await ExpectFailureAsync<NoApplicationLogsException>(() => LogArchiveWriter.WriteAsync(empty, emptyArchive));
         Program.Check(!File.Exists(emptyArchive), "No logs produces a useful failure without an empty ZIP");
 
         using var cancelled = new CancellationTokenSource();

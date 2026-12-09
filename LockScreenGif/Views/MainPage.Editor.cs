@@ -1,4 +1,5 @@
 using LockscreenGif.CustomControls;
+using LockscreenGif.Localization;
 using LockscreenGif.Models;
 using LockscreenGif.Services;
 using LockscreenGif.Services.Analytics;
@@ -27,8 +28,12 @@ public sealed partial class MainPage
         _playbackSeekPending;
     private bool _previewErrorReported,
         _thumbnailErrorReported;
+
+    // Preserve message identities across a Settings round trip, including invalid draft input.
     private string? _startError,
-        _endError;
+        _endError,
+        _trimActionError,
+        _previewMessage;
     private bool _startInvalid => _startError is not null;
     private bool _endInvalid => _endError is not null;
     private bool _scrubbingPlayhead;
@@ -52,14 +57,27 @@ public sealed partial class MainPage
         EndBoundaryCard.Margin = narrow ? new Thickness(0, 12, 0, 0) : new Thickness(0);
     }
 
-    private void SetPreviewStatus(string? message)
+    private void SetPreviewStatus(string? key)
     {
-        if (message is null && _mediaReady && VideoPreview.MediaPlayer is null)
+        _previewMessage = key;
+        if (key is null && _mediaReady && VideoPreview.MediaPlayer is null)
         {
-            message = "Playback unavailable. You can still preview frames, trim the clip and generate a GIF.";
+            key = "Main_PlaybackOff";
         }
-        PreviewStatus.Text = message ?? "";
-        PreviewStatus.Visibility = string.IsNullOrEmpty(message) ? Visibility.Collapsed : Visibility.Visible;
+        PreviewStatus.Text = key is null ? string.Empty : Loc.Get(key);
+        PreviewStatus.Visibility = key is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void RefreshSelectionText(VideoFrameIndex frames)
+    {
+        SelectionSummary.Text = Loc.Plural(
+            "Main_Selection",
+            _endFrame - _startFrame,
+            Loc.Isolate(VideoFrameIndex.FormatTime(_endSec - _startSec)),
+            frames.Count.ToString("N0")
+        );
+        StartFrameLabel.Text = Loc.Get("Main_StartFrame", (_startFrame + 1).ToString("N0"));
+        EndFrameLabel.Text = Loc.Get("Main_EndFrame", _endFrame.ToString("N0"));
     }
 
     private void UpdateEditor(bool resetInput = true, TimelinePart? boundary = null)
@@ -85,10 +103,7 @@ public sealed partial class MainPage
             UpdateValidationText();
             _updatingTimeText = false;
         }
-        SelectionSummary.Text =
-            $"Duration {VideoFrameIndex.FormatTime(_endSec - _startSec)} · {_endFrame - _startFrame:N0} frames selected · {_frames.Count:N0} total";
-        StartFrameLabel.Text = $"First included frame: {_startFrame + 1:N0}";
-        EndFrameLabel.Text = $"Last included frame: {_endFrame:N0}";
+        RefreshSelectionText(_frames);
         StartBackButton.IsEnabled = _startFrame > 0;
         StartForwardButton.IsEnabled = _startFrame + 1 < _endFrame;
         EndBackButton.IsEnabled = _endFrame > _startFrame + 1;
@@ -100,8 +115,30 @@ public sealed partial class MainPage
 
     private void UpdateValidationText()
     {
-        TrimError.Text = _startError ?? _endError ?? "";
-        TrimError.Visibility = _startInvalid || _endInvalid ? Visibility.Visible : Visibility.Collapsed;
+        _trimActionError = null;
+        RefreshTrimError();
+    }
+
+    private void RefreshTrimError()
+    {
+        if (_trimActionError is not null)
+        {
+            TrimError.Text = Loc.Get(_trimActionError);
+            TrimError.Visibility = Visibility.Visible;
+            return;
+        }
+        var key = _startError ?? _endError;
+        TrimError.Visibility = key is null ? Visibility.Collapsed : Visibility.Visible;
+        if (key is null)
+        {
+            TrimError.Text = string.Empty;
+            return;
+        }
+        var instruction =
+            key == "Main_TimeRange" && _frames is not null
+                ? Loc.Get("Main_TimeRange", Loc.Isolate(VideoFrameIndex.FormatTime(_frames.Duration)))
+                : Loc.Get(key);
+        TrimError.Text = _startInvalid ? Loc.Get("Main_StartError", instruction) : Loc.Get("Main_EndError", instruction);
     }
 
     private void UpdateGenerateEnabled() => SyncDraftState();
@@ -128,18 +165,18 @@ public sealed partial class MainPage
         var start = ReferenceEquals(box, StartTimeTextBox);
         if (!VideoFrameIndex.TryParseTime(box.Text, out var seconds))
         {
-            error = "Enter seconds (5.25), minutes:seconds (1:05.25), or hours:minutes:seconds.";
+            error = "Main_TimeSyntax";
         }
         else if (seconds > _frames.Duration + 0.00051)
         {
-            error = $"Time must be within the video (0–{VideoFrameIndex.FormatTime(_frames.Duration)}).";
+            error = "Main_TimeRange";
         }
         else
         {
             frame = _frames.NearestBoundary(Math.Min(seconds, _frames.Duration));
             if (start ? frame >= _endFrame : frame <= _startFrame)
             {
-                error = "End must be after start. Select at least one frame.";
+                error = "Main_TimeOrder";
             }
         }
         return error is null;
@@ -155,11 +192,11 @@ public sealed partial class MainPage
         TryReadTime(box, out var frame, out var error);
         if (start)
         {
-            _startError = error is null ? null : "Start: " + error;
+            _startError = error;
         }
         else
         {
-            _endError = error is null ? null : "End: " + error;
+            _endError = error;
         }
 
         UpdateValidationText();
@@ -191,7 +228,20 @@ public sealed partial class MainPage
         return true;
     }
 
-    private void TimeTextBox_LostFocus(object sender, RoutedEventArgs e) => CommitTime((TextBox)sender);
+    private void TimeTextBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        // Moving to another editor control commits the field. Leaving the cached page
+        // for shell navigation preserves the typed text and the last committed trim.
+        var focused = XamlRoot is { } root ? FocusManager.GetFocusedElement(root) as DependencyObject : null;
+        for (var element = focused; element is not null; element = VisualTreeHelper.GetParent(element))
+        {
+            if (ReferenceEquals(element, this))
+            {
+                CommitTime((TextBox)sender);
+                return;
+            }
+        }
+    }
 
     private void TimeTextBox_TextChanged(object sender, TextChangedEventArgs e)
     {
@@ -201,8 +251,8 @@ public sealed partial class MainPage
         }
         TryReadTime(StartTimeTextBox, out _, out var startError);
         TryReadTime(EndTimeTextBox, out _, out var endError);
-        _startError = startError is null ? null : "Start: " + startError;
-        _endError = endError is null ? null : "End: " + endError;
+        _startError = startError;
+        _endError = endError;
         UpdateValidationText();
         SyncDraftState();
     }
@@ -267,7 +317,7 @@ public sealed partial class MainPage
 
         if (_previewFrame >= _endFrame)
         {
-            ShowTrimError("Move the preview before the clip end to set its start.");
+            ShowTrimError("Main_StartTooLate");
             return;
         }
         _startFrame = _previewFrame;
@@ -283,17 +333,17 @@ public sealed partial class MainPage
 
         if (_previewFrame < _startFrame)
         {
-            ShowTrimError("Move the preview to or after the clip start to set its end.");
+            ShowTrimError("Main_EndTooEarly");
             return;
         }
         _endFrame = _previewFrame + 1;
         UpdateEditor(boundary: TimelinePart.End);
     }
 
-    private void ShowTrimError(string message)
+    private void ShowTrimError(string key)
     {
-        TrimError.Text = message;
-        TrimError.Visibility = Visibility.Visible;
+        _trimActionError = key;
+        RefreshTrimError();
     }
 
     private void ResetTrim_Click(object sender, RoutedEventArgs e)
@@ -475,7 +525,7 @@ public sealed partial class MainPage
             }
 
             CapturePreviewError(ex);
-            SetPreviewStatus("Exact frame preview could not load. Move a frame to retry.");
+            SetPreviewStatus("Main_FrameFailed");
             Logger.Error("Frame preview failed", ex);
         }
         finally
@@ -659,15 +709,11 @@ public sealed partial class MainPage
 
     private void ShowPlaybackUnavailable(Exception exception)
     {
-        OperationStatus.Title = "Video playback is unavailable";
-        OperationStatus.Message =
-            (
-                AnalyticsProperties.ClassifyError(exception) == AnalyticsErrorKind.CodecMissing
-                    ? "Windows could not find a compatible playback codec."
-                    : MediaFailureGuidance.Message(exception, "Windows could not play this video.")
-            ) + " You can still preview individual frames, trim the clip and generate your GIF.";
-        OperationStatus.Severity = InfoBarSeverity.Warning;
-        OperationStatus.IsOpen = true;
+        ShowNotice(
+            "Main_PlaybackUnavailable",
+            MediaFailureGuidance.MessageKey(exception, "Main_PlaybackRecovery", missingCodecKey: "Main_PlaybackCodec"),
+            InfoBarSeverity.Warning
+        );
     }
 
     private void CapturePreviewError(Exception exception)

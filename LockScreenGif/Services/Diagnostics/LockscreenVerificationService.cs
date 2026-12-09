@@ -46,7 +46,7 @@ public sealed class LockscreenVerificationService
     }
 
     public bool IsRunning => Volatile.Read(ref _running) != 0;
-    public string Status { get; private set; } = "";
+    public LockscreenCheckPhase Status { get; private set; }
     public event EventHandler? Changed;
 
     public Task<LockscreenVerificationResult> VerifyAndLockAsync(LockscreenApplyResult apply, string sourcePath)
@@ -86,32 +86,29 @@ public sealed class LockscreenVerificationService
         await Task.Yield();
         try
         {
-            SetStatus("Preparing file-read check…");
+            SetStatus(LockscreenCheckPhase.Preparing);
             token.ThrowIfCancellationRequested();
             if (!apply.Success)
             {
-                return Warning(false, "The GIF was not fully applied. Apply it successfully before checking the lock screen.");
+                return new(false, LockscreenReadOutcome.ApplyIncomplete);
             }
 
             if (!_windows.IsRegistered)
             {
-                return Warning(
-                    false,
-                    "The GIF was applied, but lock and unlock monitoring is unavailable. You can lock manually with Win+L."
-                );
+                return new(false, LockscreenReadOutcome.MonitoringUnavailable);
             }
 
             return await MonitorAsync(apply, sourcePath, token);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            return Warning(false, "The lock-screen check was cancelled. The GIF was applied.");
+            return new(false, LockscreenReadOutcome.Cancelled);
         }
         catch (Exception ex)
         {
             ReportError(ex);
             Logger.Warn($"Lock-screen verification failed: {ex.GetType().Name}: {ex.Message}");
-            return Warning(false, "The GIF was applied, but its lock-screen read could not be confirmed.");
+            return new(false, LockscreenReadOutcome.Failed);
         }
         finally
         {
@@ -138,7 +135,7 @@ public sealed class LockscreenVerificationService
 
         void Observe(string name)
         {
-            string? status = null;
+            LockscreenCheckPhase? status = null;
             lock (sessionGate)
             {
                 if (name == "SessionLock")
@@ -149,18 +146,18 @@ public sealed class LockscreenVerificationService
                         unlocked = new(TaskCreationOptions.RunContinuationsAsynchronously);
                     }
 
-                    status = "Waiting for unlock…";
+                    status = LockscreenCheckPhase.WaitingForUnlock;
                 }
                 else if (name == "SessionUnlock" && lockObserved)
                 {
                     unlocked.TrySetResult();
-                    status = "Finishing file-read check…";
+                    status = LockscreenCheckPhase.Finishing;
                 }
             }
 
             if (status is not null)
             {
-                SetStatus(status);
+                SetStatus(status.Value);
             }
         }
 
@@ -228,10 +225,10 @@ public sealed class LockscreenVerificationService
             if (!LockWasObserved() && !_windows.TryLock(out var error))
             {
                 Logger.Warn(error ?? "Windows could not request locking.");
-                return Warning(false, "The GIF was applied, but Windows could not lock the screen. You can try Win+L when you're ready.");
+                return new(false, LockscreenReadOutcome.LockFailed);
             }
 
-            SetStatus(UnlockTask().IsCompleted ? "Finishing file-read check…" : "Waiting for unlock…");
+            SetStatus(UnlockTask().IsCompleted ? LockscreenCheckPhase.Finishing : LockscreenCheckPhase.WaitingForUnlock);
 
             try
             {
@@ -248,12 +245,12 @@ public sealed class LockscreenVerificationService
             {
                 if (!LockWasObserved())
                 {
-                    return Warning(false, "Windows did not report a lock and unlock cycle. The GIF was applied.");
+                    return new(false, LockscreenReadOutcome.NoLockCycle);
                 }
 
                 // The elevated trace is already stopped. Keep only this lightweight listener
                 // so a timeout cannot surface a result or toast while the desktop is locked.
-                SetStatus("File monitoring has ended. Waiting for unlock…");
+                SetStatus(LockscreenCheckPhase.MonitoringEnded);
             }
 
             // A quick re-lock during the final delay or helper shutdown needs its own
@@ -269,9 +266,6 @@ public sealed class LockscreenVerificationService
         }
     }
 
-    private static LockscreenVerificationResult Warning(bool unlocked, string message) =>
-        new(false, unlocked, "Lock-screen read not confirmed", message);
-
     private void ReportError(Exception exception) =>
         DiagnosticErrorReporting.Capture(
             _errorReporter,
@@ -280,7 +274,7 @@ public sealed class LockscreenVerificationService
             AnalyticsWorkflow.Lockscreen
         );
 
-    private void SetStatus(string status)
+    private void SetStatus(LockscreenCheckPhase status)
     {
         Status = status;
         Changed?.Invoke(this, EventArgs.Empty);

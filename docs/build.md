@@ -31,15 +31,25 @@ prerelease with an x64 MSI, app ZIP, checksums, and a commit changelog. Pull
 requests build and test with read-only permissions. Only the `master` release
 job can publish.
 
-The installer and app share version `3.<run / 65535 rounded down>.<run modulo 65535>`.
-For example, run 42 is `3.0.42`. Epoch 3 sorts after older `2.1.N` installers,
-and the rollover respects MSI and .NET version limits. Advance the epoch before
-resetting the workflow counter. Counters above 16,776,959 fail explicitly.
+CI reads the numeric version from the previous published MSI's filename on
+GitHub. Each workflow run advances the installer version by the difference in
+run numbers. Public builds also apply the app project's `VersionPrefix` as a
+minimum. For example, after build 69 ships `3.0.69`, PR builds 70 and 71 get
+`3.0.70` and `3.0.71`. Public build 72 ships `3.1.0` and upgrades either
+preview. If a previous MSI has already reached `3.1.3`, a subsequent build
+with a source prefix of `3.1.1` advances to at least `3.1.4`.
 
-Reruns keep their version and tag. The embedded informational version records
-the commit and attempt, for example `3.0.42-ci+<commit>.attempt.2`. The release
+Preview builds include releases published before their workflow run was created.
+This keeps retries reproducible when a master build finishes during PR testing.
+Each package uses a repeatable ProductCode for its version, run and channel.
+Windows Installer uses the same UpgradeCode for preview and public packages.
+
+Retries of previews and published releases keep their version and tag. A failed
+public build that has never shipped uses the latest earlier release on retry so
+it can upgrade that installation. The embedded informational version records
+the commit and attempt, for example `3.1.0-ci+<commit>.attempt.2`. The release
 job skips stale reruns after `master` advances. Local builds display
-`3.0.0-local` plus the source revision supplied by the .NET SDK. Startup logs
+`3.1.0-local` plus the source revision supplied by the .NET SDK. Startup logs
 and the Diagnostics footer show the informational version.
 
 Run `./Tests/BuildVersion.Tests.ps1` to check version boundaries and reruns.

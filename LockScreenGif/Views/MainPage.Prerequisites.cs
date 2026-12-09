@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using LockscreenGif.Localization;
 using LockscreenGif.Privileged;
 using LockscreenGif.Services.Diagnostics;
 using LockscreenGif.Services.Lockscreen;
@@ -101,10 +102,7 @@ public sealed partial class MainPage
             }
             _prerequisites = state;
             UpdatePrerequisiteExpansion(state.Satisfied);
-            PicturePrerequisiteDetail.Text = state.PictureAndCache.Detail;
-            FeaturePrerequisiteDetail.Text = state.ImageFeature.Detail;
-            SetPrerequisiteIcon(PicturePrerequisiteIcon, state.PictureAndCache.Satisfied);
-            SetPrerequisiteIcon(FeaturePrerequisiteIcon, state.ImageFeature.Satisfied);
+            RefreshPrerequisiteText();
             PrerequisitesPanel.Style = (Style)Resources[state.Satisfied ? "PrerequisitesReadyStyle" : "PrerequisitesWarningStyle"];
             UpdatePrerequisiteButtons();
         }
@@ -116,11 +114,7 @@ public sealed partial class MainPage
             {
                 return;
             }
-            PicturePrerequisiteDetail.Text =
-                "Prerequisites could not be checked. Open Windows lock-screen settings and run a diagnostic test.";
-            FeaturePrerequisiteDetail.Text = "The Windows feature status could not be checked. Run a diagnostic test for details.";
-            SetPrerequisiteIcon(PicturePrerequisiteIcon, false);
-            SetPrerequisiteIcon(FeaturePrerequisiteIcon, false);
+            RefreshPrerequisiteText(failed: true);
             PrerequisitesPanel.Style = (Style)Resources["PrerequisitesWarningStyle"];
             UpdatePrerequisiteExpansion(false);
             DisableWindowsImageFeatureButton.IsEnabled = false;
@@ -139,6 +133,36 @@ public sealed partial class MainPage
         }
     }
 
+    private static string PrerequisiteDetail(PrerequisiteStatus status)
+    {
+        if (status.FeatureId is { } id)
+        {
+            return Loc.Get(status.DetailKey, Loc.Isolate(id.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        }
+        // These describe two independent checks. Each is a fully translated message.
+        return status.CacheKey is null
+            ? Loc.Get(status.DetailKey)
+            : string.Join(Environment.NewLine, Loc.Get(status.DetailKey), Loc.Get(status.CacheKey));
+    }
+
+    private void RefreshPrerequisiteText(bool failed = false)
+    {
+        if (_prerequisites is { } state)
+        {
+            PicturePrerequisiteDetail.Text = PrerequisiteDetail(state.PictureAndCache);
+            FeaturePrerequisiteDetail.Text = PrerequisiteDetail(state.ImageFeature);
+            SetPrerequisiteIcon(PicturePrerequisiteIcon, state.PictureAndCache.Satisfied);
+            SetPrerequisiteIcon(FeaturePrerequisiteIcon, state.ImageFeature.Satisfied);
+        }
+        else if (failed || _lastPrerequisitesSatisfied is not null)
+        {
+            PicturePrerequisiteDetail.Text = Loc.Get("Main_PrerequisitesFailed");
+            FeaturePrerequisiteDetail.Text = Loc.Get("Main_FeatureCheckFailed");
+            SetPrerequisiteIcon(PicturePrerequisiteIcon, false);
+            SetPrerequisiteIcon(FeaturePrerequisiteIcon, false);
+        }
+    }
+
     private void UpdatePrerequisiteExpansion(bool satisfied)
     {
         if (_lastPrerequisitesSatisfied == satisfied)
@@ -153,7 +177,7 @@ public sealed partial class MainPage
     {
         icon.Glyph = satisfied ? "\uE73E" : "\uE7BA";
         icon.Style = (Style)Resources[satisfied ? "PrerequisiteCompleteIconStyle" : "PrerequisiteWarningIconStyle"];
-        AutomationProperties.SetName(icon, satisfied ? "Prerequisite satisfied" : "Prerequisite needs attention");
+        AutomationProperties.SetName(icon, satisfied ? Loc.Get("Main_PrerequisiteReady") : Loc.Get("Main_PrerequisiteAttention"));
     }
 
     private void UpdatePrerequisiteButtons()
@@ -183,10 +207,7 @@ public sealed partial class MainPage
                 "Blocked",
                 "Another apply, Windows feature action, diagnostic test, or lock-screen check is running."
             );
-            OperationStatus.Title = "Wait for the current operation";
-            OperationStatus.Message =
-                "Finish the apply, Windows feature action, diagnostic test, or lock-screen check before changing settings.";
-            OperationStatus.IsOpen = true;
+            ShowNotice("Main_SetupBusy", "Main_SetupWait");
             return;
         }
         await RunActionAsync(async () =>
@@ -218,9 +239,7 @@ public sealed partial class MainPage
                 );
                 if (!opened)
                 {
-                    OperationStatus.Title = "Windows Settings could not be opened";
-                    OperationStatus.Message = "Open Settings > Personalization > Lock screen, then choose Picture.";
-                    OperationStatus.IsOpen = true;
+                    ShowNotice("Main_SettingsFailed", "Main_SettingsManual");
                 }
             }
         );
@@ -245,6 +264,18 @@ public sealed partial class MainPage
             }
         );
 
+    private void RefreshRebootDialog()
+    {
+        if (_featureRebootDialog is { Content: TextBlock body } dialog)
+        {
+            dialog.FlowDirection = FlowDirection;
+            dialog.Title = Loc.Get("Main_RebootTitle");
+            body.Text = Loc.Get("Main_RebootBody");
+            dialog.PrimaryButtonText = Loc.Get("Main_RebootConfirm");
+            dialog.CloseButtonText = Loc.Get("Main_RebootLater");
+        }
+    }
+
     private async Task OfferFeatureRebootAsync()
     {
         if (!_prerequisitesLoaded)
@@ -255,18 +286,11 @@ public sealed partial class MainPage
         {
             XamlRoot = XamlRoot,
             RequestedTheme = (XamlRoot.Content as FrameworkElement)?.RequestedTheme ?? ElementTheme.Default,
-            Title = "Reboot to see the change?",
-            Content = new TextBlock
-            {
-                Text =
-                    "The Windows feature is disabled. You might have to reboot to see the change. Save your work before rebooting, then check your lock screen after Windows starts.",
-                TextWrapping = TextWrapping.Wrap,
-            },
-            PrimaryButtonText = "Reboot",
-            CloseButtonText = "Not now",
+            Content = new TextBlock { TextWrapping = TextWrapping.Wrap },
             DefaultButton = ContentDialogButton.Close,
         };
         _featureRebootDialog = dialog;
+        RefreshRebootDialog();
         ContentDialogResult choice;
         try
         {
@@ -311,29 +335,29 @@ public sealed partial class MainPage
                 $"{ex.GetType().Name} (0x{ex.HResult:X8}): {ex.Message}"
             );
             Logger.Error("Windows restart request failed", ex);
-            OperationStatus.Title = unknown ? "Restart request not confirmed" : "Windows could not be restarted";
-            OperationStatus.Message = unknown
-                ? "The restart request could not be confirmed. If Windows does not restart, restart manually, then check your lock screen."
-                : "The feature is disabled. Restart Windows manually to see the change, then check your lock screen.";
-            OperationStatus.Severity = InfoBarSeverity.Warning;
-            OperationStatus.IsOpen = true;
+            ShowNotice(
+                unknown ? "Main_RebootUnknown" : "Main_RebootFailed",
+                unknown ? "Main_RebootUnknownDetail" : "Main_RebootManual",
+                InfoBarSeverity.Warning
+            );
         }
     }
 
     private void ShowFeatureActionResult(WindowsImageFeatureResult result)
     {
-        var success = result.Outcome is "Disabled" or "AlreadyDisabled";
-        OperationStatus.Title = success
-            ? $"Windows feature {result.FeatureId} disabled"
-            : $"Windows feature {result.FeatureId} was not configured";
-        OperationStatus.Message = success
-            ? "The selected Windows feature is disabled. Lock your screen to check the animation. If the image stays still, restart Windows and check again."
-            : result.Error ?? "Run a diagnostic test for more details.";
-        if (result.ChangeOutcomeUnknown)
+        if (result.Outcome == "Cancelled" && !result.ChangeOutcomeUnknown)
         {
-            OperationStatus.Message += " The final setting could not be confirmed. Check its status before trying again.";
+            ShowNotice("SettingsUI_FeatureSection", "Main_FeatureDisableCancelled", InfoBarSeverity.Informational);
+            return;
         }
-        OperationStatus.Severity = success ? InfoBarSeverity.Success : InfoBarSeverity.Warning;
-        OperationStatus.IsOpen = true;
+        var success = result.Outcome is "Disabled" or "AlreadyDisabled" && !result.ChangeOutcomeUnknown;
+        ShowNotice(
+            success ? "Main_FeatureDisabled" : "Main_FeatureNotConfigured",
+            result.ChangeOutcomeUnknown ? "Main_FeatureUnconfirmed"
+                : success ? "Main_FeatureVerify"
+                : "Main_FeatureRetry",
+            success ? InfoBarSeverity.Success : InfoBarSeverity.Warning,
+            result.FeatureId
+        );
     }
 }

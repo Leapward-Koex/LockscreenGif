@@ -3,7 +3,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <RootNamespace>LockscreenGif</RootNamespace>
-    <Version Condition="'$(Version)' == ''">3.0.0-local</Version>
+    <VersionPrefix>3.1.0</VersionPrefix>
+    <VersionSuffix Condition="'$(VersionSuffix)' == ''">local</VersionSuffix>
     <ApplicationIcon>Assets/WindowIcon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64</Platforms>
@@ -25,6 +26,12 @@
     <!-- Captured at compile time: local Debug and Release builds always use development analytics. -->
     <AssemblyMetadata Include="GitHubActionsBuild" Value="true" Condition="'$(GITHUB_ACTIONS)' == 'true'" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(LocalizationUITests)' == 'true'">
+    <DefineConstants>$(DefineConstants);LOCALIZATION_UI_TESTS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LocalizationUITests)' == 'true'">
+    <Compile Include="../Tests/Localization.UI/*.cs" Link="LocalizationTests/%(Filename)%(Extension)" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
@@ -38,6 +45,9 @@
     <PackageReference Include="WinUIEx" Version="2.9.0" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Embed every catalog in the app assembly, independent of Windows language packs. -->
+    <EmbeddedResource Include="Strings/en-us/Resources.resw" LogicalName="Strings.en-US.resw" WithCulture="false" />
+    <EmbeddedResource Include="Strings/languages.json;Strings/Translations/*.json" LogicalName="Strings.%(Filename)%(Extension)" WithCulture="false" />
     <None Update="appsettings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

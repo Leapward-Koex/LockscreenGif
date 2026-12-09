@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AppRoot>../../LockScreenGif</AppRoot>
+    <RoslynBin>$(MSBuildSDKsPath)/../Roslyn/bincore</RoslynBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(AppRoot)/Localization/AppLanguage.cs;$(AppRoot)/Localization/LanguagePreference.cs;$(AppRoot)/Localization/Loc.cs" Link="Production/%(Filename)%(Extension)" />
+    <Compile Include="$(AppRoot)/ViewModels/DiagnosticsViewModel.cs;$(AppRoot)/ViewModels/DiagnosticFindingViewModel.cs;$(AppRoot)/ViewModels/DiagnosticSetupWarning.cs;$(AppRoot)/Models/Diagnostics/*.cs;$(AppRoot)/Models/LockscreenApplyResult.cs" Link="Production/%(Filename)%(Extension)" />
+    <Compile Include="../Diagnostics.Tests/FindingFrameworkDoubles.cs" Link="TestDoubles/FindingFrameworkDoubles.cs" />
+    <ProjectReference Include="../../LockscreenGif.Privileged.Contracts/LockscreenGif.Privileged.Contracts.csproj" />
+    <EmbeddedResource Include="$(AppRoot)/Strings/en-us/Resources.resw" LogicalName="Strings.en-US.resw" WithCulture="false" />
+    <EmbeddedResource Include="$(AppRoot)/Strings/languages.json;$(AppRoot)/Strings/Translations/*.json" LogicalName="Strings.%(Filename)%(Extension)" WithCulture="false" />
+    <!-- Use the C# parser from this repository's pinned .NET SDK, with no service or NuGet dependency. -->
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(RoslynBin)/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(RoslynBin)/Microsoft.CodeAnalysis.CSharp.dll" />
+  </ItemGroup>
+</Project>

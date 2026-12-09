@@ -1,3 +1,11 @@
+namespace LockscreenGif.Localization
+{
+    internal static class Loc
+    {
+        public static string Get(string key) => key;
+    }
+}
+
 namespace Microsoft.UI.Xaml
 {
     public class RoutedEventArgs : EventArgs { }

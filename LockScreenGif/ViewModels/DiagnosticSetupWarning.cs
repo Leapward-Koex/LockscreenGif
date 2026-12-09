@@ -1,3 +1,4 @@
+using LockscreenGif.Localization;
 using LockscreenGif.Models.Diagnostics;
 
 namespace LockscreenGif.ViewModels;
@@ -14,18 +15,9 @@ public sealed record DiagnosticSetupWarning(string Title, string Message)
 
         return check.Name switch
         {
-            "Session monitoring" => new(
-                "Lock and unlock detection is unavailable",
-                "Restart the app to try again. You can still run a test, but select Stop test after unlocking because the app may not detect your return."
-            ),
-            "Display-power monitoring" => new(
-                "Screen power changes cannot be detected",
-                "You can still test the animation, but the report will not record when your display turns off or wakes. Restart the app to try again."
-            ),
-            "Cache inventory" => new(
-                "Windows lock-screen images could not be checked",
-                "You can still start the test. It will request access if needed and report any problem applying the GIF."
-            ),
+            "Session monitoring" => new(Loc.Get("Diag_NoSession"), Loc.Get("Diag_NoSessionHelp")),
+            "Display-power monitoring" => new(Loc.Get("Diag_NoPower"), Loc.Get("Diag_NoPowerHelp")),
+            "Cache inventory" => new(Loc.Get("Diag_NoCache"), Loc.Get("Diag_NoCacheHelp")),
             // Source selection already has an explanation next to its controls.
             // Trace availability is established during the test and appears in Findings.
             _ => null,

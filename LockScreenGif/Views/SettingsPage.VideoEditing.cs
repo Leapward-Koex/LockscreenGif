@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using LockscreenGif.Localization;
 using LockscreenGif.Services;
 using Microsoft.UI.Xaml;
 
@@ -84,7 +85,13 @@ public sealed partial class SettingsPage
         {
             HardwareDecodingToggle.IsEnabled = state.IsEnabled;
             HardwareDecodingToggle.IsOn = state.IsOn;
-            HardwareDecodingAvailabilityText.Text = state.Description;
+            HardwareDecodingAvailabilityText.Text = state.Availability switch
+            {
+                HardwareDecodingAvailability.Checking => Loc.Get("Settings_HardwareChecking"),
+                HardwareDecodingAvailability.Available => Loc.Get("Settings_HardwareReady"),
+                HardwareDecodingAvailability.Unavailable => Loc.Get("Settings_HardwareUnavailable"),
+                _ => Loc.Get("Settings_HardwareUnknown"),
+            };
         }
         finally
         {

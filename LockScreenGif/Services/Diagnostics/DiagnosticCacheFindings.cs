@@ -24,8 +24,11 @@ internal static class DiagnosticCacheFindings
                 changed.Add(
                     DiagnosticFileFindings.File(
                         target.Path,
-                        $"Different bytes were freshly read at {mismatch.HashReadAt:O}, after verification at {target.VerifiedAt:O}. "
-                            + "Windows' use of this image is unknown.",
+                        new(
+                            $"Different bytes were freshly read at {mismatch.HashReadAt:O}, after verification at {target.VerifiedAt:O}. "
+                                + "Windows' use of this image is unknown.",
+                            new("Diag_ChangedAt", mismatch.HashReadAt, target.VerifiedAt)
+                        ),
                         false,
                         target.Sha256,
                         mismatch.Sha256
@@ -44,7 +47,10 @@ internal static class DiagnosticCacheFindings
                 missing.Add(
                     DiagnosticFileFindings.File(
                         target.Path,
-                        $"The expected image was absent from a complete inventory at {absent.Timestamp:O}, after verification.",
+                        new(
+                            $"The expected image was absent from a complete inventory at {absent.Timestamp:O}, after verification.",
+                            new("Diag_MissingAt", absent.Timestamp)
+                        ),
                         false,
                         target.Sha256,
                         null
@@ -62,6 +68,7 @@ internal static class DiagnosticCacheFindings
                 "Warning"
             )
             {
+                Presentation = new("Diag_CacheChangedTitle", "Diag_CacheChangedDetail", changed.Count),
                 Children = changed.OrderBy(file => file.Title, StringComparer.OrdinalIgnoreCase).ToList(),
             };
         }
@@ -75,6 +82,7 @@ internal static class DiagnosticCacheFindings
                 "Warning"
             )
             {
+                Presentation = new("Diag_CacheMissingTitle", "Diag_CacheMissingDetail", missing.Count),
                 Children = missing.OrderBy(file => file.Title, StringComparer.OrdinalIgnoreCase).ToList(),
             };
         }
@@ -102,6 +110,7 @@ internal static class DiagnosticCacheFindings
                 "Inconclusive"
             )
             {
+                Presentation = new("Diag_VariantsTitle", "Diag_VariantsDetail", variants.Length),
                 Children = variants
                     .Select(file => new DiagnosticFinding(
                         file.Path,
@@ -109,7 +118,10 @@ internal static class DiagnosticCacheFindings
                             + $"\nSelected GIF SHA-256: {session.Gif!.Sha256}\nObserved SHA-256: {file.Sha256}",
                         "Info",
                         "Inconclusive"
-                    ))
+                    )
+                    {
+                        Presentation = new(null, "Diag_VariantFile", session.Gif!.Sha256, file.Sha256),
+                    })
                     .ToList(),
             };
         }

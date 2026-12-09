@@ -6,7 +6,7 @@ internal static class VideoEditingSettingsStateTests
     {
         var checking = VideoEditingSettingsState.Create(HardwareDecodingAvailability.Checking, true);
         Require(!checking.IsEnabled && !checking.IsOn, "Checking should disable the setting without advertising active hardware decoding.");
-        Require(checking.Description == "Checking hardware decoding availability…", "Checking should explain why the setting is disabled.");
+        Require(checking.Availability == HardwareDecodingAvailability.Checking, "Checking should remain distinct from a completed probe.");
 
         var available = VideoEditingSettingsState.Create(HardwareDecodingAvailability.Available, true);
         Require(available.IsEnabled && available.IsOn, "Supported machines should expose the enabled preference.");
@@ -16,14 +16,14 @@ internal static class VideoEditingSettingsStateTests
         var unavailable = VideoEditingSettingsState.Create(HardwareDecodingAvailability.Unavailable, true);
         Require(!unavailable.IsEnabled && !unavailable.IsOn, "Unsupported machines should disable the toggle and display it off.");
         Require(
-            unavailable.Description == "Hardware decoding isn’t available on this machine. Videos will use CPU decoding.",
-            "Unsupported machines should explain the CPU decoding behavior."
+            unavailable.Availability == HardwareDecodingAvailability.Unavailable,
+            "Unsupported machines should retain their confirmed availability state."
         );
 
         var failed = VideoEditingSettingsState.Create(HardwareDecodingAvailability.CheckFailed, true);
         Require(!failed.IsEnabled && !failed.IsOn, "An inconclusive capability check should disable the toggle.");
         Require(
-            failed.Description.Contains("could not be verified", StringComparison.Ordinal),
+            failed.Availability == HardwareDecodingAvailability.CheckFailed,
             "A failed check should be distinct from unsupported hardware."
         );
 

@@ -11,6 +11,19 @@ public sealed record DiagnosticEvent(
 public sealed record DiagnosticFinding(string Title, string Detail, string Severity = "Info", string Confidence = "Observed")
 {
     public List<DiagnosticFinding> Children { get; init; } = [];
+
+    // The report's original wording and evidence stay independent of the current UI language.
+    // Only in-memory display snapshots carry this description. Never serialize it into an export.
+    [System.Text.Json.Serialization.JsonIgnore]
+    internal DiagnosticPresentation? Presentation { get; init; }
+}
+
+internal sealed record DiagnosticMessage(string Key, params object?[] Arguments);
+
+internal sealed record DiagnosticPresentation(string? TitleKey, params DiagnosticMessage[] Messages)
+{
+    public DiagnosticPresentation(string? titleKey, string detailKey, params object?[] arguments)
+        : this(titleKey, new DiagnosticMessage(detailKey, arguments)) { }
 }
 
 public sealed record DiagnosticCheck(string Name, string Status, string Detail);

@@ -17,14 +17,13 @@ internal static class DiagnosticFileFindings
             .Files.Select(file =>
             {
                 var passed = file.Copied && file.Verified && file.Error is null && Matches(file.Sha256, expected);
-                var detail = passed
-                    ? "Matches the selected GIF."
-                    : file.Error
-                        ?? (
-                            !file.Copied ? "The image was not copied."
-                            : string.IsNullOrWhiteSpace(expected) ? "The source hash is unavailable; the copy cannot be verified."
-                            : "The destination did not verify against the selected GIF."
-                        );
+                FileDetail detail =
+                    passed ? new("Matches the selected GIF.", new("Diag_CopyMatch"))
+                    : file.Error is not null ? new(file.Error, new("Diag_CopyError"))
+                    : !file.Copied ? new("The image was not copied.", new("Diag_CopyAbsent"))
+                    : string.IsNullOrWhiteSpace(expected)
+                        ? new("The source hash is unavailable; the copy cannot be verified.", new("Diag_CopyNoHash"))
+                    : new("The destination did not verify against the selected GIF.", new("Diag_CopyMismatch"));
                 return File(file.Path, detail, passed, expected, file.Sha256);
             })
             .ToList();
@@ -44,6 +43,14 @@ internal static class DiagnosticFileFindings
             passed ? "Success" : "Warning"
         )
         {
+            Presentation = new(
+                apply.Cancelled ? "Diag_ApplyCancelled"
+                    : passed ? "Diag_ApplyVerified"
+                    : "Diag_ApplyPartial",
+                passed ? "Diag_ApplyCountVerified" : "Diag_ApplyCountPartial",
+                verified,
+                children.Count
+            ),
             Children = children,
         };
     }
@@ -69,8 +76,11 @@ internal static class DiagnosticFileFindings
                         && target.VerifiedAt is { } missingBoundary
                         && missingBoundary != default
                         && snapshot.Timestamp >= missingBoundary
-                            ? "The expected image was absent from the final inventory."
-                            : "Not verified: the final inventory was incomplete or its timing after verification is unavailable.",
+                            ? new("The expected image was absent from the final inventory.", new("Diag_FinalMissing"))
+                            : new(
+                                "Not verified: the final inventory was incomplete or its timing after verification is unavailable.",
+                                new("Diag_FinalIncomplete")
+                            ),
                         false,
                         expected,
                         null
@@ -81,7 +91,9 @@ internal static class DiagnosticFileFindings
                 {
                     return File(
                         target.Path,
-                        file.Error ?? "The image changed while being read; its contents could not be verified.",
+                        file.Error is null
+                            ? new("The image changed while being read; its contents could not be verified.", new("Diag_ReadUnstable"))
+                            : new(file.Error, new("Diag_CopyError")),
                         false,
                         expected,
                         null
@@ -97,10 +109,11 @@ internal static class DiagnosticFileFindings
                 var passed = fresh && Matches(file.Sha256, expected);
                 return File(
                     target.Path,
-                    !fresh ? "Not verified: a fresh read after verification and unlocking is required."
-                        : passed ? "Still matches the selected GIF after unlocking."
-                        : string.IsNullOrWhiteSpace(expected) ? "The source hash is unavailable; no comparison can be made."
-                        : "The image does not match the selected GIF after unlocking.",
+                    !fresh ? new("Not verified: a fresh read after verification and unlocking is required.", new("Diag_FreshNeeded"))
+                        : passed ? new("Still matches the selected GIF after unlocking.", new("Diag_FinalMatch"))
+                        : string.IsNullOrWhiteSpace(expected)
+                            ? new("The source hash is unavailable; no comparison can be made.", new("Diag_FinalNoHash"))
+                        : new("The image does not match the selected GIF after unlocking.", new("Diag_FinalMismatch")),
                     passed,
                     expected,
                     file.Sha256
@@ -121,6 +134,12 @@ internal static class DiagnosticFileFindings
             passed ? "Success" : "Warning"
         )
         {
+            Presentation = new(
+                passed ? "Diag_RetainedTitle" : "Diag_FinalWarningTitle",
+                complete ? "Diag_FinalCountComplete" : "Diag_FinalCountIncomplete",
+                verified,
+                children.Count
+            ),
             Children = children,
         };
     }
@@ -141,7 +160,7 @@ internal static class DiagnosticFileFindings
                 );
                 return File(
                     path,
-                    "Different bytes were observed after applying. Windows' use of this image is unknown.",
+                    new("Different bytes were observed after applying. Windows' use of this image is unknown.", new("Diag_BytesChanged")),
                     false,
                     expected,
                     file?.Sha256
@@ -150,8 +169,20 @@ internal static class DiagnosticFileFindings
             .ToList();
     }
 
-    public static DiagnosticFinding File(string path, string detail, bool passed, string? expected, string? actual) =>
-        new(path, detail + $"\nExpected SHA-256: {Value(expected)}\nObserved SHA-256: {Value(actual)}", passed ? "Success" : "Warning");
+    internal sealed record FileDetail(string Report, DiagnosticMessage Display);
+
+    public static DiagnosticFinding File(string path, FileDetail detail, bool passed, string? expected, string? actual) =>
+        new(
+            path,
+            detail.Report + $"\nExpected SHA-256: {Value(expected)}\nObserved SHA-256: {Value(actual)}",
+            passed ? "Success" : "Warning"
+        )
+        {
+            Presentation = new(null, detail.Display, new DiagnosticMessage("Diag_Hashes", DisplayValue(expected), DisplayValue(actual))),
+        };
+
+    private static object DisplayValue(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? new DiagnosticMessage("Diag_Unavailable") : value;
 
     private static string Value(string? value) => string.IsNullOrWhiteSpace(value) ? "Unavailable" : value;
 }

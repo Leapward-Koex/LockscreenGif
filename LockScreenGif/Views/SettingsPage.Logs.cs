@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using LockscreenGif.Localization;
 using LockscreenGif.Services;
 using LockscreenGif.Services.Analytics;
 using Microsoft.UI.Xaml;
@@ -35,7 +36,7 @@ public sealed partial class SettingsPage
         catch (Exception ex)
         {
             _analytics?.CaptureException(ex, AnalyticsErrorContext.LogFolderOpen);
-            ShowLogStatus("Could not open the log folder", ex.Message, InfoBarSeverity.Error);
+            ShowStatus(LogsStatus, InfoBarSeverity.Error, () => (Loc.Get("Settings_LogsOpenFailed"), Loc.Get("Settings_LogsOpenAdvice")));
         }
         finally
         {
@@ -61,7 +62,7 @@ public sealed partial class SettingsPage
                 SuggestedFileName = "LockscreenGif-logs-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture),
                 DefaultFileExtension = ".zip",
             };
-            picker.FileTypeChoices.Add("ZIP archive", new List<string> { ".zip" });
+            picker.FileTypeChoices.Add(Loc.Get("Settings_ZipType"), new List<string> { ".zip" });
             InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow));
             var destination = await picker.PickSaveFileAsync();
             if (destination is null)
@@ -71,7 +72,13 @@ public sealed partial class SettingsPage
             }
             if (!string.Equals(Path.GetExtension(destination.Name), ".zip", StringComparison.OrdinalIgnoreCase))
             {
-                throw new IOException("Choose a file name ending in .zip.");
+                ShowStatus(
+                    LogsStatus,
+                    InfoBarSeverity.Error,
+                    () => (Loc.Get("Settings_LogsSaveFailed"), Loc.Get("Settings_LogsZipRequired"))
+                );
+                TrackLogExport(AnalyticsOutcome.Failed, timer, new IOException("Log destination has the wrong extension."));
+                return;
             }
 
             timer = Stopwatch.StartNew();
@@ -79,19 +86,30 @@ public sealed partial class SettingsPage
             LogExportRing.IsActive = true;
             var logDirectory = await Task.Run(Logger.GetLogPath);
             temporaryPath = Path.Combine(Path.GetTempPath(), "LockscreenGif-logs-" + Guid.NewGuid().ToString("N") + ".zip");
-            var count = await LogArchiveWriter.WriteAsync(logDirectory, temporaryPath);
+            int count;
+            try
+            {
+                count = await LogArchiveWriter.WriteAsync(logDirectory, temporaryPath);
+            }
+            catch (NoApplicationLogsException ex)
+            {
+                ShowStatus(LogsStatus, InfoBarSeverity.Error, () => (Loc.Get("Settings_LogsSaveFailed"), Loc.Get("Settings_LogsMissing")));
+                TrackLogExport(AnalyticsOutcome.Failed, timer, ex);
+                return;
+            }
             var archive = await StorageFile.GetFileFromPathAsync(temporaryPath);
             await PickedFileWriter.CopyAsync(archive, destination);
-            ShowLogStatus(
-                "Logs saved",
-                $"Saved {count} log {(count == 1 ? "file" : "files")} to {destination.Path}",
-                InfoBarSeverity.Success
+            var archivePath = destination.Path;
+            ShowStatus(
+                LogsStatus,
+                InfoBarSeverity.Success,
+                () => (Loc.Get("Settings_LogsSaved"), Loc.Plural("Settings_LogsSavedCount", count, Loc.Isolate(archivePath)))
             );
             TrackLogExport(AnalyticsOutcome.Succeeded, timer);
         }
         catch (Exception ex)
         {
-            ShowLogStatus("Could not save logs", ex.Message, InfoBarSeverity.Error);
+            ShowStatus(LogsStatus, InfoBarSeverity.Error, () => (Loc.Get("Settings_LogsSaveFailed"), Loc.Get("Settings_LogsSaveAdvice")));
             TrackLogExport(ex is OperationCanceledException ? AnalyticsOutcome.Cancelled : AnalyticsOutcome.Failed, timer, ex);
         }
         finally
@@ -134,13 +152,5 @@ public sealed partial class SettingsPage
             LogExportRing.IsActive = false;
             LogExportProgress.Visibility = Visibility.Collapsed;
         }
-    }
-
-    private void ShowLogStatus(string title, string message, InfoBarSeverity severity)
-    {
-        LogsStatus.Title = title;
-        LogsStatus.Message = message;
-        LogsStatus.Severity = severity;
-        LogsStatus.IsOpen = true;
     }
 }

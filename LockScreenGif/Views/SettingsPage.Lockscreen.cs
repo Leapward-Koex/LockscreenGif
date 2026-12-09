@@ -1,5 +1,5 @@
 using LockscreenGif.Contracts.Services;
-using LockscreenGif.Helpers;
+using LockscreenGif.Localization;
 using LockscreenGif.Services.Analytics;
 using LockscreenGif.Services.Diagnostics;
 using Microsoft.UI.Xaml;
@@ -20,10 +20,10 @@ public sealed partial class SettingsPage
 
         if (_busy || App.GetService<LockscreenGif.Services.Lockscreen.WindowsImageFeatureService>().IsBusy)
         {
-            ShowRemovalStatus(
-                "A Windows feature action is running",
-                "Wait for the current operation to finish before changing the lock screen.",
-                InfoBarSeverity.Warning
+            ShowStatus(
+                RemovalStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_RemoveFeatureBusy"), Loc.Get("Settings_RemoveFeatureWait"))
             );
             return;
         }
@@ -31,28 +31,28 @@ public sealed partial class SettingsPage
         var lockscreen = App.GetService<ILockscreenService>();
         if (App.GetService<DiagnosticsSessionService>().IsRunning)
         {
-            ShowRemovalStatus(
-                "A diagnostic test is running",
-                "Finish or stop the test on the Diagnostics page before changing the lock screen.",
-                InfoBarSeverity.Warning
+            ShowStatus(
+                RemovalStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_RemoveTestBusy"), Loc.Get("Settings_RemoveTestWait"))
             );
             return;
         }
         if (App.GetService<LockscreenVerificationService>().IsRunning)
         {
-            ShowRemovalStatus(
-                "Checking the applied lock screen",
-                "Lock and unlock to finish the file-read check before changing the lock screen.",
-                InfoBarSeverity.Warning
+            ShowStatus(
+                RemovalStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_RemoveCheckBusy"), Loc.Get("Settings_RemoveCheckWait"))
             );
             return;
         }
         if (lockscreen.IsApplying)
         {
-            ShowRemovalStatus(
-                "The lock screen is being updated",
-                "Wait for the current lockscreen operation to finish, then try again.",
-                InfoBarSeverity.Warning
+            ShowStatus(
+                RemovalStatus,
+                InfoBarSeverity.Warning,
+                () => (Loc.Get("Settings_RemoveApplyBusy"), Loc.Get("Settings_RemoveApplyWait"))
             );
             return;
         }
@@ -62,7 +62,7 @@ public sealed partial class SettingsPage
         UpdatePreferenceControls();
         EnableWindowsImageFeatureButton.IsEnabled = false;
         RemoveLockscreenButton.IsEnabled = false;
-        RemoveLockscreenButton.Content = "Removing…";
+        RefreshRemovalText();
         RemovalStatus.IsOpen = false;
         try
         {
@@ -70,60 +70,54 @@ public sealed partial class SettingsPage
             var result = await lockscreen.RemoveAppliedGif();
             if (result is null)
             {
-                ShowRemovalStatus(
-                    "Could not remove the animated lockscreen",
-                    "Check the application logs for details and try again.",
-                    InfoBarSeverity.Error
+                ShowStatus(
+                    RemovalStatus,
+                    InfoBarSeverity.Error,
+                    () => (Loc.Get("Settings_RemoveFailed"), Loc.Get("Settings_RemoveFailedDetails"))
                 );
-                notifications.Show(string.Format("AppNotificationDeleteFailure".GetLocalized(), AppContext.BaseDirectory));
+                notifications.Show(Loc.Toast("Settings_RemoveFailed"));
             }
             else if (result.FailedDeletions != 0)
             {
-                ShowRemovalStatus(
-                    "Some lock-screen variants could not be removed",
-                    $"{result.SuccessfulDeletions} removed; {result.FailedDeletions} could not be removed. Check the application logs for details.",
-                    InfoBarSeverity.Warning
+                var removed = result.SuccessfulDeletions;
+                var failed = result.FailedDeletions;
+                ShowStatus(
+                    RemovalStatus,
+                    InfoBarSeverity.Warning,
+                    () => (Loc.Get("Settings_RemovePartial"), Loc.Get("Settings_RemoveCounts", removed, failed))
                 );
-                notifications.Show(
-                    string.Format(
-                        "AppNotificationDeletePartialFailure".GetLocalized(),
-                        AppContext.BaseDirectory,
-                        result.SuccessfulDeletions,
-                        result.FailedDeletions
-                    )
-                );
+                notifications.Show(Loc.Toast("Settings_RemovePartialToast", removed, failed));
             }
             else
             {
-                ShowRemovalStatus(
-                    "Animated lock-screen variants removed",
-                    "You may need to lock and unlock before applying another GIF.",
-                    InfoBarSeverity.Success
+                ShowStatus(
+                    RemovalStatus,
+                    InfoBarSeverity.Success,
+                    () => (Loc.Get("Settings_RemoveSuccess"), Loc.Get("Settings_RemoveSuccessDetails"))
                 );
-                notifications.Show(string.Format("AppNotificationDeleteSuccess".GetLocalized(), AppContext.BaseDirectory));
+                notifications.Show(Loc.Toast("Settings_RemoveSuccess"));
             }
         }
         catch (Exception ex)
         {
             _analytics?.CaptureException(ex, AnalyticsErrorContext.LockscreenRemoval);
             Logger.Error("Settings lockscreen removal failed", ex);
-            ShowRemovalStatus("Could not remove the animated lockscreen", ex.Message, InfoBarSeverity.Error);
+            ShowStatus(
+                RemovalStatus,
+                InfoBarSeverity.Error,
+                () => (Loc.Get("Settings_RemoveFailed"), Loc.Get("Settings_RemoveFailedDetails"))
+            );
         }
         finally
         {
             _removalPending = false;
             _busy = false;
             UpdatePreferenceControls();
-            RemoveLockscreenButton.Content = "Remove";
+            RefreshRemovalText();
             await RefreshFeatureAsync();
         }
     }
 
-    private void ShowRemovalStatus(string title, string message, InfoBarSeverity severity)
-    {
-        RemovalStatus.Title = title;
-        RemovalStatus.Message = message;
-        RemovalStatus.Severity = severity;
-        RemovalStatus.IsOpen = true;
-    }
+    private void RefreshRemovalText() =>
+        RemoveLockscreenButton.Content = _removalPending ? Loc.Get("Settings_Removing") : Loc.Get("Settings_Remove");
 }

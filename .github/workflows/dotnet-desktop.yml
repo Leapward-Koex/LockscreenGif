@@ -17,12 +17,17 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -33,7 +38,11 @@ jobs:
       - name: Compute build identity
         id: version
         shell: pwsh
-        run: ./scripts/Get-BuildVersion.ps1 -RunNumber $env:GITHUB_RUN_NUMBER -RunAttempt $env:GITHUB_RUN_ATTEMPT -Commit $env:GITHUB_SHA -OutputPath $env:GITHUB_OUTPUT
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PREVIEW_BUILD: ${{ github.ref != 'refs/heads/master' || github.event_name == 'pull_request' }}
+        run: ./scripts/Get-BuildVersion.ps1 -RunNumber $env:GITHUB_RUN_NUMBER -RunAttempt $env:GITHUB_RUN_ATTEMPT -Commit $env:GITHUB_SHA -Preview:($env:PREVIEW_BUILD -eq 'true') -OutputPath $env:GITHUB_OUTPUT
 
       - name: Test versioning
         shell: pwsh
@@ -43,10 +52,14 @@ jobs:
         shell: pwsh
         run: ./Tests/AnalyticsBuild.Tests.ps1
 
+      - name: Validate localization resources, UI text and language preferences
+        shell: pwsh
+        run: dotnet run --project Tests/Localization.Tests -c Release
+
       - name: Run regression checks
         shell: pwsh
         run: |
-          Get-ChildItem Tests -Recurse -Filter *.csproj | ForEach-Object {
+          Get-ChildItem Tests -Recurse -Filter *.csproj | Where-Object Name -ne 'Localization.Tests.csproj' | ForEach-Object {
             Write-Host "Running regression checks: $($_.FullName)"
             dotnet run --project $_.FullName -c Release
             $testExitCode = $LASTEXITCODE
@@ -86,13 +99,23 @@ jobs:
           aip-package-name: installLockscreenGif.msi
           aip-output-dir: ${{ github.workspace }}\setup
           aip-commands: |
-            SetVersion ${{ steps.version.outputs.version }}
+            SetVersion ${{ steps.version.outputs.version }} -noprodcode
+            SetProductCode -langid 1033 -guid ${{ steps.version.outputs.product_code }}
 
       - name: Package release assets
         env:
           BUILD_VERSION: ${{ steps.version.outputs.version }}
+          PRODUCT_CODE: ${{ steps.version.outputs.product_code }}
         shell: pwsh
         run: |
+          $installer = New-Object -ComObject WindowsInstaller.Installer
+          $db = $installer.OpenDatabase((Resolve-Path 'setup/installLockscreenGif.msi').Path, 0)
+          foreach ($property in @{ProductVersion=$env:BUILD_VERSION; ProductCode=$env:PRODUCT_CODE}.GetEnumerator()) {
+            $query = $db.OpenView("SELECT Value FROM Property WHERE Property='$($property.Key)'")
+            $query.Execute()
+            if ($query.Fetch().StringData(1) -ne $property.Value) { throw "Incorrect MSI $($property.Key)." }
+            $query.Close()
+          }
           New-Item -ItemType Directory -Force release-assets | Out-Null
           Compress-Archive -Path 'artifacts/app/*' -DestinationPath "release-assets/LockscreenGif-$env:BUILD_VERSION-win-x64.zip"
           Copy-Item 'setup/installLockscreenGif.msi' "release-assets/LockscreenGif-$env:BUILD_VERSION-x64.msi"
@@ -143,12 +166,14 @@ jobs:
           if git rev-parse --verify "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
             test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
           fi
-          previous_tag="$(git tag --merged "$GITHUB_SHA" --list 'build-*' --sort=-version:refname |
-            grep -E '^build-[0-9]+$' | grep -Fvx "$RELEASE_TAG" | head -n 1 || true)"
-          if [[ -n "$previous_tag" && "${previous_tag#build-}" -gt "$GITHUB_RUN_NUMBER" ]]; then
-            echo "::notice::Skipping build older than $previous_tag"
+          latest_tag="$(git tag --list 'build-*' --sort=-version:refname |
+            grep -E '^build-[0-9]+$' | head -n 1 || true)"
+          if [[ -n "$latest_tag" && "${latest_tag#build-}" -gt "$GITHUB_RUN_NUMBER" ]]; then
+            echo "::notice::Skipping build older than $latest_tag"
             exit 0
           fi
+          previous_tag="$(git tag --merged "$GITHUB_SHA" --list 'build-*' --sort=-version:refname |
+            grep -E '^build-[0-9]+$' | grep -Fvx "$RELEASE_TAG" | head -n 1 || true)"
           commit_range="$GITHUB_SHA"
           if [[ -n "$previous_tag" ]]; then commit_range="$previous_tag..$GITHUB_SHA"; fi
           notes="$RUNNER_TEMP/lockscreen-release-notes.md"

@@ -1,3 +1,4 @@
+using LockscreenGif.Localization;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -20,14 +21,7 @@ internal sealed class DiagnosticLockDialog
         {
             XamlRoot = root,
             RequestedTheme = (root.Content as FrameworkElement)?.RequestedTheme ?? ElementTheme.Default,
-            Title = "Locking screen in 5…",
-            Content = new TextBlock
-            {
-                Text = "Check whether the GIF animates, then unlock to review the results.",
-                TextWrapping = TextWrapping.Wrap,
-            },
-            PrimaryButtonText = "Lock now",
-            CloseButtonText = "Cancel",
+            Content = new TextBlock { TextWrapping = TextWrapping.Wrap },
             DefaultButton = ContentDialogButton.Close,
         };
         _timer = dispatcher.CreateTimer();
@@ -42,6 +36,8 @@ internal sealed class DiagnosticLockDialog
             return false;
         }
 
+        UpdateLanguage(null, EventArgs.Empty);
+        Loc.Changed += UpdateLanguage;
         _dialog.Opened += OnOpened;
         _dialog.Closing += OnClosing;
         _timer.Tick += OnTick;
@@ -52,12 +48,22 @@ internal sealed class DiagnosticLockDialog
         }
         finally
         {
+            Loc.Changed -= UpdateLanguage;
             _timer.Stop();
             _opened = false;
             _timer.Tick -= OnTick;
             _dialog.Opened -= OnOpened;
             _dialog.Closing -= OnClosing;
         }
+    }
+
+    private void UpdateLanguage(object? sender, EventArgs args)
+    {
+        _dialog.FlowDirection = Loc.IsRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        _dialog.Title = Loc.Get("Diag_Countdown", _seconds);
+        ((TextBlock)_dialog.Content).Text = Loc.Get("Diag_CountdownBody");
+        _dialog.PrimaryButtonText = Loc.Get("Diag_CountdownLock");
+        _dialog.CloseButtonText = Loc.Get("Diag_CountdownCancel");
     }
 
     public void Cancel()
@@ -98,7 +104,7 @@ internal sealed class DiagnosticLockDialog
 
         if (--_seconds > 0)
         {
-            _dialog.Title = $"Locking screen in {_seconds}…";
+            _dialog.Title = Loc.Get("Diag_Countdown", _seconds);
         }
         else
         {

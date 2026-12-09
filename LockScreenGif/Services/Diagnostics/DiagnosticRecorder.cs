@@ -27,6 +27,11 @@ internal sealed class DiagnosticRecorder
         var resolver = new DefaultJsonTypeInfoResolver();
         resolver.Modifiers.Add(info =>
         {
+            if (info.Type == typeof(DiagnosticSession))
+            {
+                info.Properties.Single(p => p.Name == nameof(DiagnosticSession.Findings)).ShouldSerialize = (_, _) => false;
+                return;
+            }
             if (info.Type != typeof(ProcessTraceEvidence))
             {
                 return;
@@ -45,11 +50,23 @@ internal sealed class DiagnosticRecorder
         // The page needs status and findings, never thousands of raw operations.
         lock (_gate)
         {
-            return JsonSerializer.Deserialize<DiagnosticSession>(
+            var snapshot = JsonSerializer.Deserialize<DiagnosticSession>(
                 JsonSerializer.Serialize(_session, includeTraceDetails ? null : DisplayOptions)
             )!;
+            if (!includeTraceDetails)
+            {
+                // Preserve the UI-only message descriptors without round-tripping them through the report schema.
+                snapshot.Findings = _session.Findings.Select(CopyForDisplay).ToList();
+            }
+            return snapshot;
         }
     }
+
+    private static DiagnosticFinding CopyForDisplay(DiagnosticFinding finding) =>
+        finding with
+        {
+            Children = finding.Children.Select(CopyForDisplay).ToList(),
+        };
 
     public void Update(Action<DiagnosticSession> update, bool notify = true)
     {

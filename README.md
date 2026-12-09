@@ -51,6 +51,11 @@ open `LockscreenGif.exe`.
 
 ## Help and privacy
 
+On first launch, Lockscreen Gif picks a supported language from your Windows
+preferences. Choose any of the 22 languages under **Settings → Language**.
+The interface updates immediately, and the choice is saved for the next launch.
+All translations work offline.
+
 See the [FAQ](FAQ.md) if the animation stays still, setup fails, or you want to
 remove the animation.
 
@@ -60,4 +65,5 @@ Usage analytics are enabled on first launch. You can turn them off under
 ## Development
 
 [Build and package](docs/build.md) · [Code style](docs/code-style.md) ·
-[Video editing](docs/video-editing.md) · [Diagnostics and logs](docs/diagnostics.md)
+[Video editing](docs/video-editing.md) · [Diagnostics and logs](docs/diagnostics.md) ·
+[Localization spec](docs/localization.md)
